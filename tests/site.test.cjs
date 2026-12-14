@@ -263,3 +263,33 @@ test('lyric inputs stay out of links and analytics',()=>{
     assert.equal(nodes.a.href,'https://tally.so/r/QK7l77');
     assert.equal(events.length,0);
 });
+
+test('private report separates confirmed payments, partial briefs, duplicates and unmatched payments', async () => {
+    const {report, catalog} = require('../scripts/order-report.cjs');
+    const links = [...catalog().keys()].map((url, i) => ({url, livemode: true, id: 'link_' + i}));
+    const tally = async url => {
+        assert.equal(url.searchParams.get('filter'), 'completed');
+        const page = Number(url.searchParams.get('page'));
+        return {page, hasMore: page === 1, submissions: [
+            {formId:'QK7l77', id:'one', isCompleted:true, responses:[{answer:'private name'}]},
+            {formId:'QK7l77', id:'partial', isCompleted:false},
+            {formId:'QK7l77', id:'two', isCompleted:page === 2}
+        ]};
+    };
+    const stripe = async url => {
+        if (url.pathname.endsWith('/payment_links')) return {has_more:false, data:links};
+        const id = url.searchParams.get('payment_link');
+        if (id !== 'link_0') return {has_more:false, data:[]};
+        const paid = {id:'one', livemode:true, payment_link:id, mode:'payment', status:'complete',
+            payment_status:'paid', client_reference_id:'brief_one'};
+        if (!url.searchParams.has('starting_after')) return {has_more:true, data:[paid]};
+        return {has_more:false, data:[paid, {...paid,id:'two'}, {...paid,id:'three',client_reference_id:'brief_partial'},
+            {...paid,id:'four',payment_status:'unpaid'}, {...paid,id:'five',livemode:false}, {...paid,id:'six',status:'open'}]};
+    };
+    assert.deepEqual(await report(tally, stripe), {
+        completedBriefs:2, paidCheckoutsBeforeRefunds:3,
+        byPackage:{essential:3,'simcha-special':0,'ldor-vdor':0},
+        briefsWithMatchingPayment:1, unmatchedPayments:1, additionalPaymentsForMatchedBriefs:1
+    });
+    await assert.rejects(report(tally, async () => ({has_more:false, data:[]})), /live package links/);
+});
