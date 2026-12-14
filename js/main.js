@@ -351,6 +351,30 @@ function initLyricPreview() {
     });
 }
 
+// Tally matches editable defaults against the exact labels in the published form.
+const occasionLabels = new Map([
+    ['wedding', 'Wedding Simcha'], ['henna', 'Henna'], ['engagement', 'Engagement'],
+    ['bar-mitzvah', 'Bar Mitzvah'], ['bat-mitzvah', 'Bat Mitzvah'],
+    ['birthday', 'Birthday'], ['anniversary', 'Anniversary']
+]);
+const voiceLabels = new Map([['male', 'Male Voice'], ['female', 'Female Voice']]);
+
+function syncBriefChoices(url) {
+    const params = url.searchParams;
+    for (const [source, target, labels] of [
+        ['occasion', 'occasion_choice', occasionLabels],
+        ['vocalist', 'voice_choice', voiceLabels]
+    ]) {
+        const label = labels.get(params.get(source));
+        if (label) params.set(target, label);
+        else params.delete(target);
+    }
+    const plan = getSongPlan(params.get('plan'));
+    if (plan.known) params.set('package_choice', plan.name + ' · $' + plan.price);
+    else params.delete('package_choice');
+    return url;
+}
+
 function initBriefStarter() {
     const starter = document.querySelector('[data-brief-starter]');
     if (!starter) return;
@@ -376,7 +400,7 @@ function initBriefStarter() {
         } else {
             nextUrl.searchParams.delete('vocalist');
         }
-        ctaLink.setAttribute('href', nextUrl.toString());
+        ctaLink.setAttribute('href', syncBriefChoices(nextUrl).toString());
         document.querySelectorAll('a[href^="https://tally.so/r/QK7l77"]').forEach(link => {
             const url = new URL(link.href);
             for (const key of ['occasion','vocalist']) {
@@ -384,10 +408,8 @@ function initBriefStarter() {
                 if (value) url.searchParams.set(key, value);
                 else url.searchParams.delete(key);
             }
-            link.href = url.toString();
+            link.href = syncBriefChoices(url).toString();
         });
-        const note = starter.querySelector('[data-henna-help]');
-        if (note) note.hidden = selectedOccasion?.dataset.occasionOption !== 'henna';
 
         if (selectedOccasion?.dataset.ctaLabel) {
             if (selectedOccasion.dataset.ctaLabel !== 'Start My Song') ctaLink.textContent = selectedOccasion.dataset.ctaLabel;
@@ -514,12 +536,12 @@ function initQuestionnairePage() {
     if (!questionnairePage) return;
 
     const params = new URLSearchParams(window.location.search);
-    const plan = getSongPlan(params.get('plan'));
+    const plan = getSongPlan(params.get('plan') || params.get('package'));
     const tallySection = document.querySelector('[data-tally-url]');
     const tallyLink = document.querySelector('[data-tally-link]');
     const tallyStatus = document.querySelector('[data-tally-status]');
     const rawTallyUrl = tallySection ? tallySection.dataset.tallyUrl : '';
-    const tallyUrl = buildQuestionnaireUrl(rawTallyUrl, plan);
+    const tallyUrl = buildQuestionnaireUrl(rawTallyUrl, plan, params);
 
     setText('[data-selected-plan-name]', plan.known ? plan.name : 'Choose after the brief');
     setText('[data-selected-plan-delivery]', plan.known ? plan.delivery : 'Based on package');
@@ -540,6 +562,8 @@ function initQuestionnairePage() {
     tallyLink.setAttribute('href', tallyUrl);
     tallyLink.setAttribute('target', '_self');
     tallyLink.removeAttribute('rel');
+    // Keep the legacy questionnaire URL working without forwarding arbitrary query data.
+    if (new URL(tallyUrl).origin === 'https://tally.so') window.location.replace(tallyUrl);
 
     if (tallyStatus) {
         tallyStatus.textContent = 'The questionnaire opens as a full page so Tally can redirect you cleanly to Stripe after you choose a package.';
@@ -554,7 +578,7 @@ function revealQuestionnairePackageSummary(questionnairePage, hasSelectedPlan) {
     });
 }
 
-function buildQuestionnaireUrl(rawUrl, plan) {
+function buildQuestionnaireUrl(rawUrl, plan, preferences = new URLSearchParams()) {
     const sanitizedUrl = sanitizeQuestionnaireUrl(rawUrl);
     if (!sanitizedUrl) return '';
 
@@ -565,7 +589,10 @@ function buildQuestionnaireUrl(rawUrl, plan) {
             parsedUrl.searchParams.set('package', plan.name);
         }
         parsedUrl.searchParams.set('source', 'lchaimlyrics');
-        return parsedUrl.toString();
+        const occasion = preferences.get('occasion'), voice = preferences.get('vocalist');
+        if (occasionLabels.has(occasion)) parsedUrl.searchParams.set('occasion', occasion);
+        if (voiceLabels.has(voice)) parsedUrl.searchParams.set('vocalist', voice);
+        return syncBriefChoices(parsedUrl).toString();
     } catch (error) {
         return '';
     }
@@ -614,18 +641,21 @@ function getSongPlan(rawPlan) {
     const plans = {
         essential: {
             key: 'essential',
+            price: '199.18',
             name: 'Essential',
             known: true,
             delivery: '48 hours'
         },
         'simcha-special': {
             key: 'simcha-special',
+            price: '289.36',
             name: 'Simcha Special',
             known: true,
             delivery: '48 hours'
         },
         'ldor-vdor': {
             key: 'ldor-vdor',
+            price: '389.54',
             name: "L'Dor V'Dor",
             known: true,
             delivery: '24-hour priority delivery'

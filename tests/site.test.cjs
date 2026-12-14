@@ -143,10 +143,12 @@ test('brief starter updates Tally parameters and celebration link without person
         document: { addEventListener() {}, querySelector(s) { return s === '[data-brief-starter]' ? starter : null; }, querySelectorAll() { return []; } }
     });
     context.initBriefStarter();
-    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=wedding');
+    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=wedding&occasion_choice=Wedding+Simcha');
     henna.handlers.click();
     male.handlers.click();
-    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=henna&vocalist=male');
+    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=henna&vocalist=male&occasion_choice=Henna&voice_choice=Male+Voice');
+    undecided.handlers.click();
+    assert.equal(new URL(ctaAttrs.get('href')).searchParams.has('voice_choice'), false);
     assert.equal(cta.textContent, 'Start My Henna Song');
     assert.equal(pageAttrs.get('href'), 'henna-party-song.html');
 });
@@ -292,4 +294,43 @@ test('private report separates confirmed payments, partial briefs, duplicates an
         briefsWithMatchingPayment:1, unmatchedPayments:1, additionalPaymentsForMatchedBriefs:1
     });
     await assert.rejects(report(tally, async () => ({has_more:false, data:[]})), /live package links/);
+});
+
+test('every static order link matches the editable Tally defaults, including with JS off', () => {
+    const {context} = runtime();
+    const catalog = require('../config/packages.json').packages;
+    const pages = require('../config/public-pages.json');
+    let priced = 0;
+    const occasions = new Set();
+    for (const file of pages) {
+        const page = fs.readFileSync(path.join(root, file), 'utf8');
+        for (const [,href] of page.matchAll(/href="(https:\/\/tally\.so\/r\/QK7l77[^"]+)"/g)) {
+            const url = new URL(href.replaceAll('&amp;', '&'));
+            const params = url.searchParams;
+            const expected = context.syncBriefChoices(new URL(url)).searchParams;
+            assert.equal(params.get('occasion_choice'), expected.get('occasion_choice'), file);
+            assert.equal(params.get('package_choice'), expected.get('package_choice'), file);
+            if (params.has('occasion')) occasions.add(params.get('occasion_choice'));
+            if (params.has('plan')) {
+                const plan = catalog[params.get('plan')];
+                assert.equal(params.get('package_choice'), plan.name + ' · $' + plan.price.toFixed(2));
+                priced++;
+            }
+        }
+    }
+    assert.equal(priced, 24);
+    assert.deepEqual([...occasions].sort(), ['Anniversary','Bar Mitzvah','Bat Mitzvah','Birthday','Engagement','Henna','Wedding Simcha']);
+});
+
+test('legacy links pass only valid selections to Tally and never include personal inputs', () => {
+    const {context} = runtime();
+    const base = 'https://tally.so/r/QK7l77';
+    const prefs = new URLSearchParams('occasion=bat-mitzvah&vocalist=female&name=PRIVATE&source=PRIVATE');
+    const url = new URL(context.buildQuestionnaireUrl(base, context.getSongPlan('ldor'), prefs));
+    assert.equal(url.searchParams.get('package_choice'), "L'Dor V'Dor · $389.54");
+    assert.equal(url.searchParams.get('occasion_choice'), 'Bat Mitzvah');
+    assert.equal(url.searchParams.get('voice_choice'), 'Female Voice');
+    assert.ok(!url.href.includes('PRIVATE'));
+    const bad = new URLSearchParams('occasion=unknown&vocalist=other&package_choice=changed');
+    assert.equal(context.buildQuestionnaireUrl(base, context.getSongPlan(null), bad), base + '?source=lchaimlyrics');
 });
