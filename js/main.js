@@ -26,6 +26,9 @@ function initAudioPlayers() {
         let reported = false;
         player.addEventListener('play', () => {
             players.forEach(other => { if (player !== other) other.pause(); });
+        });
+        // Only count a sample once playback actually begins, even on slow networks.
+        player.addEventListener('playing', () => {
             if (!reported && player.dataset.sampleId && typeof gtag === 'function') {
                 gtag('event', 'sample_play', { sample_id: player.dataset.sampleId });
                 reported = true;

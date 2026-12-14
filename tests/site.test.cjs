@@ -80,9 +80,10 @@ test('native samples pause one another and only report one play each', () => {
     const a = makePlayer('chuppah'), b = makePlayer('henna');
     const { context, events } = runtime({ document: { addEventListener() {},
         querySelectorAll(selector) { return selector === 'audio' ? [a, b] : []; } } });
-    context.initAudioPlayers(); a.events.play(); a.events.play();
+    context.initAudioPlayers(); a.events.play(); assert.equal(events.length, 0);
+    a.events.playing(); a.events.playing();
     assert.equal(b.paused, true); assert.equal(events.length, 1);
-    b.events.play(); assert.equal(a.paused, true); assert.equal(events.length, 2);
+    b.events.play(); b.events.playing(); assert.equal(a.paused, true); assert.equal(events.length, 2);
 });
 
 test('mobile navigation closes on Escape and restores toggle focus', () => {
@@ -208,7 +209,7 @@ function deckFixture() {
     const deck={...element(),querySelector:s=>controls[s]};
     const audio={...element(), controls:true, paused:true, readyState:1, duration:243, currentTime:0,
         dataset:{start:'67',duration:'20',sampleId:'chuppah-preview'},after(){},
-        async play(){this.paused=false;await this.emit('play');},
+        async play(){this.paused=false;await this.emit('play');await this.emit('playing');},
         pause(){if(!this.paused){this.paused=true;this.emit('pause');}}};
     const {context,events}=runtime({document:{querySelectorAll:()=>[audio],addEventListener(){},createElement:()=>deck,createElementNS:()=>element()}});
     context.initAudioPlayers();

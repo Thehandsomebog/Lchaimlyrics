@@ -24,6 +24,15 @@ class SEOReleaseTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn(expected, result.stdout)
 
+    def test_price_label_drift(self):
+        self.check_mutation('index.html', lambda text: text.replace(
+            'data-cost="essential">$', 'data-cost="essential">$9', 1),
+            'wrong displayed price for essential')
+
+    def test_search_price_drift(self):
+        self.check_mutation('custom-wedding-song.html', lambda text: text.replace(
+            '"price": "', '"price": "9', 1), 'incorrect structured offer prices')
+
     def test_social_url_drift(self):
         self.check_mutation('index.html', lambda text: text.replace(
             'property="og:url" content="https://lchaimlyrics.com/"',

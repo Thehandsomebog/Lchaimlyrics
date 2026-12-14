@@ -104,6 +104,25 @@ for path in paths:
         titles.append(p.title)
         descriptions.append(meta.get('description'))
         indexable.add(expected_url)
+    # Compare both visible price labels and search metadata with the checkout catalog.
+    for key, amount in re.findall(r'data-cost="([^"]+)">([^<]*)<', html):
+        plan = pricing['packages'].get(key)
+        require(plan and amount == f"${plan['price']}", f'{path}: wrong displayed price for {key}')
+    if 'class="offers"' in html:
+        for key, plan in pricing['packages'].items():
+            require(f'data-cost="{key}"' in html, f'{path}: missing package price for {key}')
+        expected = [(plan['name'] + ' Package', str(plan['price']), pricing['currency'])
+                    for plan in pricing['packages'].values()]
+        actual = []
+        for block in p.jsons:
+            try:
+                entries = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            for item in entries if isinstance(entries, list) else entries.get('@graph', [entries]):
+                for offer in item.get('hasOfferCatalog', {}).get('itemListElement', []):
+                    actual.append((offer.get('itemOffered', {}).get('name'), str(offer.get('price')), offer.get('priceCurrency')))
+        require(Counter(actual) == Counter(expected), f'{path}: incorrect structured offer prices')
     for key, body in re.findall(r'<!-- package-price:([a-z-]+) -->(.*?)<!-- /package-price -->', html, re.S):
         price = pricing['packages'][key]['price']
         require(f'${price}' in body and pricing['currency'] in body, f'{path}: wrong price for {key}')
