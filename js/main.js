@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initLanguageSwitcher();
     initBriefStarter();
+    initLyricPreview();
     initBlogFilters();
     initShareButtons();
     initQuestionnairePage();
@@ -18,158 +19,106 @@ document.addEventListener('DOMContentLoaded', () => {
     initFunnelTracking();
 });
 
-/**
- * Audio Player Functionality
- * Audio is lazy-loaded on first interaction for better performance
- */
+/** Native playback stays available without JavaScript. Only one recording may play. */
 function initAudioPlayers() {
-    const playButtons = document.querySelectorAll('.play-btn');
-    let currentAudio = null;
-    let playRequest = 0;
-    const players = new Set(document.querySelectorAll('audio'));
-    const activatePlayer = player => {
-        players.forEach(other => {
-            if (other !== player) other.pause();
-        });
-        currentAudio = player;
-    };
-
-    players.forEach(player => {
-        let sampleTracked = false;
+    const players = Array.from(document.querySelectorAll('audio'));
+    for (const player of players) {
+        let reported = false;
         player.addEventListener('play', () => {
-            playRequest += 1;
-            activatePlayer(player);
-            if (!sampleTracked && player.dataset.sampleId && typeof gtag === 'function') {
+            players.forEach(other => { if (player !== other) other.pause(); });
+            if (!reported && player.dataset.sampleId && typeof gtag === 'function') {
                 gtag('event', 'sample_play', { sample_id: player.dataset.sampleId });
-                sampleTracked = true;
+                reported = true;
             }
         });
-    });
+        if (player.controls) enhancePlayer(player);
+    }
+}
 
-    playButtons.forEach(button => {
-        const audioSrc = button.dataset.audio;
-        const songTitle = button.dataset.title || 'song preview';
-        let audio = null; // Lazy-loaded on first click
-        const card = button.closest('.song-card');
-        const progressInput = card?.querySelector('.progress-input');
-        const timeDisplay = card?.querySelector('.time-display');
-        if (!audioSrc || !card || !progressInput || !timeDisplay) return;
-        const playIcon = button.querySelector('.play-icon');
-        const pauseIcon = button.querySelector('.pause-icon');
-        const status = document.createElement('p');
-        status.className = 'audio-status';
-        status.setAttribute('role', 'status');
-        card.append(status);
-        let sampleTracked = false;
-        const showError = () => {
-            setButtonPlaying(button, false, songTitle);
-            button.removeAttribute('aria-busy');
-            status.textContent = 'This sample could not play. Please try again or choose another sample.';
-        };
-        setProgressVisual(progressInput, 0);
-        updateProgressAccessibility(progressInput, 0, 0, songTitle);
-
-        // Initialize audio on first interaction
-        function getAudio() {
-            if (!audio) {
-                audio = new Audio(encodeURI(audioSrc));
-                audio.preload = 'none';
-                players.add(audio);
-                audio.addEventListener('pause', () => setButtonPlaying(button, false, songTitle));
-                audio.addEventListener('error', showError);
-
-                audio.addEventListener('loadedmetadata', () => {
-                    updateProgressAccessibility(progressInput, audio.currentTime, audio.duration, songTitle);
-                    if (audio.duration && !isNaN(audio.duration)) {
-                        timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
-                    }
-                });
-
-                // Update progress bar as audio plays
-                audio.addEventListener('timeupdate', () => {
-                    const progress = (audio.currentTime / audio.duration) * 100;
-                    progressInput.value = progress || 0;
-                    setProgressVisual(progressInput, progress || 0);
-                    updateProgressAccessibility(progressInput, audio.currentTime, audio.duration, songTitle);
-                    timeDisplay.textContent = audio.duration && !isNaN(audio.duration)
-                        ? `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`
-                        : formatTime(audio.currentTime);
-                });
-
-                // Reset when audio ends
-                audio.addEventListener('ended', () => {
-                    resetButton(button, playIcon, pauseIcon, songTitle);
-                    progressInput.value = 0;
-                    setProgressVisual(progressInput, 0);
-                    updateProgressAccessibility(progressInput, 0, audio.duration, songTitle);
-                    timeDisplay.textContent = audio.duration && !isNaN(audio.duration)
-                        ? `0:00 / ${formatTime(audio.duration)}`
-                        : '0:00';
-                    if (currentAudio === audio) currentAudio = null;
-                });
-            }
-            return audio;
+function enhancePlayer(audio) {
+    const label = audio.getAttribute('aria-label') || 'recording';
+    const deck = document.createElement('div');
+    deck.className = 'deck';
+    deck.setAttribute('translate', 'no');
+    deck.innerHTML = '<button type="button" aria-pressed="false"></button>' +
+        '<div class="wave"><svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"></svg>' +
+        '<input type="range" value="0" min="0" max="100" step="0.1"></div>' +
+        '<output aria-live="off">0:00</output><span role="status"></span>';
+    const toggle = deck.querySelector('button');
+    const range = deck.querySelector('input');
+    const clock = deck.querySelector('output');
+    const status = deck.querySelector('[role=status]');
+    const svg = deck.querySelector('svg');
+    range.setAttribute('aria-label', 'Seek through ' + label);
+    // Decorative waveform with playback progress.
+    function draw(peaks) {
+        svg.replaceChildren();
+        peaks.forEach((height, i) => {
+            const bar = document.createElementNS(svg.namespaceURI, 'rect');
+            Object.entries({x: i * 5, y: 20 - height, width: 3, height: height * 2, rx: 1.5, fill: 'currentColor'})
+                .forEach(([key, value]) => bar.setAttribute(key, value));
+            svg.append(bar);
+        });
+    }
+    draw(Array.from({length:60}, (_,i) => 3+Math.abs(Math.sin(i*1.13)*Math.cos(i*.18))*15));
+    const start = Number(audio.dataset.start || 0);
+    const excerpt = Number(audio.dataset.duration || 0);
+    let seeking = null;
+    const resetClip = () => {
+        if (excerpt && audio.currentTime >= start + excerpt - 0.03) {
+            audio.pause();
+            audio.currentTime = start;
         }
-
-        // Handle play/pause click
-        button.addEventListener('click', async () => {
-            const playerAudio = getAudio();
-            const request = ++playRequest;
-            status.textContent = '';
-            if (!playerAudio.paused || button.hasAttribute('aria-busy')) {
-                playerAudio.pause();
-                button.removeAttribute('aria-busy');
-                setButtonPlaying(button, false, songTitle);
-                return;
-            }
-
-            activatePlayer(playerAudio);
-            button.setAttribute('aria-busy', 'true');
-            try {
-                await playerAudio.play();
-                if (request !== playRequest) {
-                    playerAudio.pause();
-                    return;
-                }
-                setButtonPlaying(button, true, songTitle);
-                if (!sampleTracked && typeof gtag === 'function') {
-                    gtag('event', 'sample_play', { sample_id: button.dataset.sampleId || 'preview' });
-                    sampleTracked = true;
-                }
-            } catch (error) {
-                if (request === playRequest) showError();
-            } finally {
-                button.removeAttribute('aria-busy');
-            }
-        });
-
-        progressInput.addEventListener('input', () => {
-            const playerAudio = getAudio();
-            if (playerAudio.duration) {
-                const percent = Number(progressInput.value) / 100;
-                playerAudio.currentTime = percent * playerAudio.duration;
-                setProgressVisual(progressInput, Number(progressInput.value));
-                updateProgressAccessibility(progressInput, playerAudio.currentTime, playerAudio.duration, songTitle);
-                timeDisplay.textContent = formatTime(playerAudio.currentTime);
-            }
-        });
+    };
+    audio.addEventListener('pause', resetClip);
+    const sync = () => {
+        resetClip();
+        const elapsed = Math.max(0, audio.currentTime - start);
+        const length = excerpt || audio.duration;
+        const progress = Number.isFinite(length) && length > 0 ? 100 * elapsed / length : 0;
+        range.value = progress;
+        deck.style.setProperty('--seek', progress + '%');
+        clock.textContent = formatTime(elapsed) + (Number.isFinite(length) ? ' / ' + formatTime(length) : '');
+        updateProgressAccessibility(range, elapsed, length, label);
+        Array.from(svg.children).forEach((bar, i) => bar.setAttribute('fill', i < progress * .6 ? '#D4AF37' : 'currentColor'));
+    };
+    const state = () => {
+        toggle.setAttribute('aria-label', (audio.paused ? 'Play ' : 'Pause ') + label);
+        toggle.setAttribute('aria-pressed', String(!audio.paused));
+    };
+    const fail = () => {
+        status.textContent = 'This recording could not play. Please try again.';
+        state();
+    };
+    toggle.addEventListener('click', async () => {
+        status.textContent = '';
+        if (!audio.paused) { audio.pause(); return; }
+        if (audio.error) audio.load();
+        if (excerpt && (audio.currentTime < start || audio.currentTime >= start + excerpt)) audio.currentTime = start;
+        try { await audio.play(); }
+        catch (error) { if (error.name !== 'AbortError') fail(); }
     });
-}
-
-/**
- * Reset play button to initial state
- */
-function setButtonPlaying(button, isPlaying, songTitle) {
-    const card = button.closest('.song-card');
-
-    button.classList.toggle('is-playing', isPlaying);
-    card?.classList.toggle('is-playing', isPlaying);
-    button.setAttribute('aria-pressed', String(isPlaying));
-    button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} preview of ${songTitle}`);
-}
-
-function resetButton(button, playIcon, pauseIcon, songTitle) {
-    setButtonPlaying(button, false, songTitle);
+    function seek() {
+        if (seeking === null || !Number.isFinite(audio.duration)) return;
+        audio.currentTime = start + (excerpt || audio.duration) * seeking;
+        seeking = null;
+        sync();
+    }
+    range.addEventListener('input', () => {
+        seeking = Number(range.value) / 100;
+        if (!audio.readyState && audio.networkState !== 2) audio.load();
+        seek();
+    });
+    audio.addEventListener('loadedmetadata', () => { seek(); sync(); });
+    audio.addEventListener('timeupdate', sync);
+    audio.addEventListener('error', fail);
+    ['play','pause','ended'].forEach(name => audio.addEventListener(name, state));
+    audio.addEventListener('ended', () => { audio.currentTime = start; sync(); });
+    state();
+    sync();
+    audio.after(deck);
+    audio.controls = false;
+    audio.hidden = true;
 }
 
 /**
@@ -180,11 +129,6 @@ function formatTime(seconds) {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
-function setProgressVisual(progressInput, percent) {
-    const clampedPercent = Math.max(0, Math.min(100, percent));
-    progressInput.style.background = `linear-gradient(to right, #D4AF37 0%, #D4AF37 ${clampedPercent}%, rgba(10, 36, 99, 0.12) ${clampedPercent}%, rgba(10, 36, 99, 0.12) 100%)`;
 }
 
 function updateProgressAccessibility(progressInput, currentTime, duration, songTitle) {
@@ -377,6 +321,33 @@ function initLanguageSwitcher() {
     });
 }
 
+function initLyricPreview() {
+    const box = document.getElementById('lyric-preview');
+    if (!box) return;
+    box.hidden = false;
+    document.querySelectorAll('[data-verse-link]').forEach(link => { link.hidden = false; });
+    const first = box.querySelector('#first'), place = box.querySelector('#place');
+    const result = box.querySelector('#verse-result');
+    const link = box.querySelector('a');
+    let version = 0;
+    box.querySelector('button').addEventListener('click', () => {
+        const name = first.value.trim(), where = place.value.trim();
+        if (!name || !where) {
+            result.textContent = 'Enter a first name and a place to try a verse.';
+            (name ? place : first).focus();
+            link.hidden = true;
+            return;
+        }
+        // Use text nodes only. No form action, storage, network call or analytics payload.
+        const drafts = [
+            [name + ', we still hear your laughter', 'When we think of ' + where + '.', 'Tonight we sing it back to you,', 'A room of voices, one sweet tune.'],
+            ['From ' + where + ' to this very night,', name + ', you’ve filled our days with light.', 'And as the music starts to play,', 'We’ll hold this moment all the way.']
+        ];
+        result.textContent = drafts[version++ % drafts.length].join('\n');
+        link.hidden = false;
+    });
+}
+
 function initBriefStarter() {
     const starter = document.querySelector('[data-brief-starter]');
     if (!starter) return;
@@ -388,7 +359,7 @@ function initBriefStarter() {
     if (!ctaLink) return;
 
     const baseHref = ctaLink.getAttribute('href') || 'https://tally.so/r/QK7l77?source=lchaimlyrics';
-    let selectedOccasion = occasionButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || occasionButtons[0];
+    let selectedOccasion = occasionButtons.find(btn => btn.getAttribute('aria-pressed') === 'true');
     let selectedVocalist = vocalistButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || vocalistButtons[0];
 
     const syncStarter = () => {
@@ -403,11 +374,23 @@ function initBriefStarter() {
             nextUrl.searchParams.delete('vocalist');
         }
         ctaLink.setAttribute('href', nextUrl.toString());
+        document.querySelectorAll('a[href^="https://tally.so/r/QK7l77"]').forEach(link => {
+            const url = new URL(link.href);
+            for (const key of ['occasion','vocalist']) {
+                const value = nextUrl.searchParams.get(key);
+                if (value) url.searchParams.set(key, value);
+                else url.searchParams.delete(key);
+            }
+            link.href = url.toString();
+        });
+        const note = starter.querySelector('[data-henna-help]');
+        if (note) note.hidden = selectedOccasion?.dataset.occasionOption !== 'henna';
 
         if (selectedOccasion?.dataset.ctaLabel) {
-            ctaLink.textContent = selectedOccasion.dataset.ctaLabel;
+            if (selectedOccasion.dataset.ctaLabel !== 'Start My Song') ctaLink.textContent = selectedOccasion.dataset.ctaLabel;
         }
         if (pageLink && selectedOccasion?.dataset.pageHref && selectedOccasion?.dataset.pageLabel) {
+            pageLink.hidden = false;
             pageLink.setAttribute('href', selectedOccasion.dataset.pageHref);
             pageLink.textContent = selectedOccasion.dataset.pageLabel;
         }
@@ -601,9 +584,11 @@ function initFunnelTracking() {
         if (!isBrief && !isCheckout) return;
         link.addEventListener('click', () => {
             if (typeof gtag !== 'function') return;
-            const plan = getSongPlan(link.dataset.paymentPlan || destination.searchParams.get('plan'));
-            gtag('event', isCheckout ? 'begin_checkout' : 'questionnaire_started', {
-                plan: plan.known ? plan.key : 'undecided'
+            const plan = getSongPlan(link.dataset.paymentPlan || new URL(link.href, window.location.origin).searchParams.get('plan'));
+            gtag('event', isCheckout ? 'begin_checkout' : 'brief_link_click', {
+                plan: plan.known ? plan.key : 'undecided',
+                placement: link.closest?.('nav') ? 'navigation' : link.closest?.('.offer') ? 'package' :
+                    link.closest?.('header') ? 'intro' : link.closest?.('article') ? 'guide' : 'other'
             });
         });
     });

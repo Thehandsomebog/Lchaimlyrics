@@ -57,7 +57,7 @@ test('direct brief clicks are tracked without personal data', () => {
         hasAttribute() { return false; }, addEventListener(event, fn) { handlers[event] = fn; } };
     const { context, events } = runtime({ document: { addEventListener() {}, querySelectorAll() { return [link]; } } });
     context.initFunnelTracking(); handlers.click();
-    assert.equal(events[0][1], 'questionnaire_started');
+    assert.equal(events[0][1], 'brief_link_click');
     assert.equal(events[0][2].plan, 'essential');
     assert.ok(!JSON.stringify(events).includes('private@'));
 });
@@ -72,42 +72,6 @@ test('smooth scroll respects reduced motion and focuses the destination', () => 
     });
     context.initSmoothScroll(); handler.call(anchor, { preventDefault() {} });
     assert.equal(scroll.behavior, 'auto'); assert.equal(focused, true);
-});
-
-function audioFixture(fail = false) {
-    const attrs = new Map(), handlers = {}, progress = { style: {}, value: 0, setAttribute() {}, addEventListener() {} };
-    const time = { textContent: '0:00' };
-    const status = { className: '', textContent: '', setAttribute() {} };
-    const card = { classList: { toggle() {} }, append() {}, querySelector(s) { return s === '.progress-input' ? progress : time; } };
-    const button = { dataset: { audio: 'sample.mp3', title: 'Public sample', sampleId: 'public-demo' },
-        classList: { toggle() {} }, closest() { return card; }, querySelector() { return {}; },
-        setAttribute(k, v) { attrs.set(k, v); }, removeAttribute(k) { attrs.delete(k); }, hasAttribute(k) { return attrs.has(k); },
-        addEventListener(k, fn) { handlers[k] = fn; } };
-    const audios = [];
-    class Audio {
-        constructor() { this.paused = true; this.events = {}; audios.push(this); }
-        addEventListener(k, fn) { this.events[k] = fn; }
-        async play() { if (fail) throw Error('offline'); this.paused = false; }
-        pause() { this.paused = true; this.events.pause?.(); }
-    }
-    const { context, events } = runtime({ Audio, document: { addEventListener() {}, createElement() { return status; }, querySelectorAll(s) { return s === '.play-btn' ? [button] : []; } } });
-    context.initAudioPlayers();
-    return { handlers, attrs, status, audios, events };
-}
-
-test('failed audio restores play state and gives an accessible error', async () => {
-    const f = audioFixture(true); await f.handlers.click();
-    assert.equal(f.attrs.get('aria-pressed'), 'false');
-    assert.equal(f.attrs.has('aria-busy'), false);
-    assert.match(f.status.textContent, /could not play/);
-    assert.deepEqual(f.events, []);
-});
-
-test('successful audio plays, pauses, and reports the sample only once', async () => {
-    const f = audioFixture(); await f.handlers.click();
-    assert.equal(f.attrs.get('aria-pressed'), 'true');
-    await f.handlers.click(); assert.equal(f.attrs.get('aria-pressed'), 'false');
-    await f.handlers.click(); assert.equal(f.events.length, 1);
 });
 
 test('native samples pause one another and only report one play each', () => {
@@ -230,4 +194,71 @@ test('blog filters narrow cards by category and search query', () => {
     searchInput.value = 'unmatched';
     searchHandlers.input();
     assert.equal(emptyState.hidden, false);
+});
+
+function deckFixture() {
+    function element() {
+        return { attributes:{}, children:[], handlers:{}, dataset:{}, style:{setProperty(){}},
+            append(x){this.children.push(x);}, replaceChildren(){this.children=[];},
+            getAttribute(k){return this.attributes[k];}, setAttribute(k,v){this.attributes[k]=v;},
+            addEventListener(k,fn){(this.handlers[k] ||= []).push(fn);},
+            async emit(k){for(const fn of this.handlers[k]||[]) await fn();} };
+    }
+    const controls={button:element(),input:element(),output:element(),svg:element(),'[role=status]':element()};
+    const deck={...element(),querySelector:s=>controls[s]};
+    const audio={...element(), controls:true, paused:true, readyState:1, duration:243, currentTime:0,
+        dataset:{start:'67',duration:'20',sampleId:'chuppah-preview'},after(){},
+        async play(){this.paused=false;await this.emit('play');},
+        pause(){if(!this.paused){this.paused=true;this.emit('pause');}}};
+    const {context,events}=runtime({document:{querySelectorAll:()=>[audio],addEventListener(){},createElement:()=>deck,createElementNS:()=>element()}});
+    context.initAudioPlayers();
+    return {audio,controls,events};
+}
+
+test('excerpt starts at the cue, seeks relatively, pauses, resets and only counts once', async () => {
+    const {audio,controls,events}=deckFixture();
+    await controls.button.emit('click');
+    assert.equal(audio.currentTime,67);
+    assert.equal(controls.button.attributes['aria-pressed'],'true');
+    controls.input.value=50;
+    await controls.input.emit('input');
+    assert.equal(audio.currentTime,77);
+    assert.equal(controls.output.textContent,'0:10 / 0:20');
+    audio.currentTime=87;
+    await audio.emit('timeupdate');
+    assert.equal(audio.paused,true);
+    assert.equal(audio.currentTime,67);
+    await controls.button.emit('click');
+    await controls.button.emit('click');
+    assert.equal(events.length,1);
+});
+
+test('failed playback leaves a usable control and accessible message', async () => {
+    const {audio,controls,events}=deckFixture();
+    audio.play=async()=>{throw Error('unavailable')};
+    await controls.button.emit('click');
+    assert.match(controls['[role=status]'].textContent,/could not play/);
+    assert.equal(controls.button.attributes['aria-pressed'],'false');
+    assert.equal(events.length,0);
+});
+
+test('all service pages retain occasion and package in every pricing link',()=>{
+    for(const file of fs.readdirSync(root).filter(name=>name.endsWith('-song.html'))){
+        const page=fs.readFileSync(path.join(root,file),'utf8');
+        const links=[...page.matchAll(/href="(https:\/\/tally.so\/r\/QK7l77[^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
+        assert.ok(links.every(url=>url.searchParams.has('occasion')),file);
+        assert.deepEqual(links.map(url=>url.searchParams.get('plan')).filter(Boolean),['essential','simcha-special','ldor-vdor'],file);
+    }
+});
+
+test('lyric inputs stay out of links and analytics',()=>{
+    const nodes={'#first':{value:'Maya'},'#place':{value:'<b>Miami</b>'},'#verse-result':{},a:{href:'https://tally.so/r/QK7l77'},button:{addEventListener(k,fn){this.click=fn;}}};
+    const box={querySelector:s=>nodes[s]};
+    const {context,events}=runtime({document:{addEventListener(){},getElementById:()=>box,querySelectorAll:()=>[]}});
+    context.initLyricPreview();
+    nodes.button.click();
+    assert.match(nodes['#verse-result'].textContent,/Maya/);
+    assert.match(nodes['#verse-result'].textContent,/<b>Miami/);
+    assert.equal(nodes.a.href,'https://tally.so/r/QK7l77');
+    assert.equal(events.length,0);
 });

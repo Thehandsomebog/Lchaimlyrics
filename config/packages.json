@@ -1,9 +1,18 @@
 {
   "currency": "USD",
-  "confirmedOn": "2026-09-06",
+  "confirmedOn": "2026-12-14",
   "packages": {
-    "essential": { "name": "Essential", "price": 199 },
-    "simcha-special": { "name": "Simcha Special", "price": 289 },
-    "ldor-vdor": { "name": "L'Dor V'Dor", "price": 389 }
+    "essential": {
+      "name": "Essential",
+      "price": 199.18
+    },
+    "simcha-special": {
+      "name": "Simcha Special",
+      "price": 289.36
+    },
+    "ldor-vdor": {
+      "name": "L'Dor V'Dor",
+      "price": 389.54
+    }
   }
 }
