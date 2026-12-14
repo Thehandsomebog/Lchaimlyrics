@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initHowItWorksMotion();
     initMobileNav();
     initLanguageSwitcher();
+    initBriefStarter();
+    initBlogFilters();
+    initShareButtons();
     initQuestionnairePage();
     initThankYouPage();
     initFunnelTracking();
@@ -77,6 +80,9 @@ function initAudioPlayers() {
 
                 audio.addEventListener('loadedmetadata', () => {
                     updateProgressAccessibility(progressInput, audio.currentTime, audio.duration, songTitle);
+                    if (audio.duration && !isNaN(audio.duration)) {
+                        timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+                    }
                 });
 
                 // Update progress bar as audio plays
@@ -85,7 +91,9 @@ function initAudioPlayers() {
                     progressInput.value = progress || 0;
                     setProgressVisual(progressInput, progress || 0);
                     updateProgressAccessibility(progressInput, audio.currentTime, audio.duration, songTitle);
-                    timeDisplay.textContent = formatTime(audio.currentTime);
+                    timeDisplay.textContent = audio.duration && !isNaN(audio.duration)
+                        ? `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`
+                        : formatTime(audio.currentTime);
                 });
 
                 // Reset when audio ends
@@ -94,7 +102,9 @@ function initAudioPlayers() {
                     progressInput.value = 0;
                     setProgressVisual(progressInput, 0);
                     updateProgressAccessibility(progressInput, 0, audio.duration, songTitle);
-                    timeDisplay.textContent = '0:00';
+                    timeDisplay.textContent = audio.duration && !isNaN(audio.duration)
+                        ? `0:00 / ${formatTime(audio.duration)}`
+                        : '0:00';
                     if (currentAudio === audio) currentAudio = null;
                 });
             }
@@ -363,6 +373,139 @@ function initLanguageSwitcher() {
         });
         switcher.addEventListener('keydown', event => {
             if (event.key === 'Escape') { close(); toggle.focus(); }
+        });
+    });
+}
+
+function initBriefStarter() {
+    const starter = document.querySelector('[data-brief-starter]');
+    if (!starter) return;
+
+    const occasionButtons = Array.from(starter.querySelectorAll('[data-occasion-option]'));
+    const vocalistButtons = Array.from(starter.querySelectorAll('[data-vocalist-option]'));
+    const ctaLink = starter.querySelector('[data-starter-cta]');
+    const pageLink = starter.querySelector('[data-starter-page-link]');
+    if (!ctaLink) return;
+
+    const baseHref = ctaLink.getAttribute('href') || 'https://tally.so/r/QK7l77?source=lchaimlyrics';
+    let selectedOccasion = occasionButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || occasionButtons[0];
+    let selectedVocalist = vocalistButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || vocalistButtons[0];
+
+    const syncStarter = () => {
+        const nextUrl = new URL(baseHref, window.location.origin);
+        nextUrl.searchParams.set('source', 'lchaimlyrics');
+        if (selectedOccasion?.dataset.occasionOption) {
+            nextUrl.searchParams.set('occasion', selectedOccasion.dataset.occasionOption);
+        }
+        if (selectedVocalist?.dataset.vocalistOption && selectedVocalist.dataset.vocalistOption !== 'undecided') {
+            nextUrl.searchParams.set('vocalist', selectedVocalist.dataset.vocalistOption);
+        } else {
+            nextUrl.searchParams.delete('vocalist');
+        }
+        ctaLink.setAttribute('href', nextUrl.toString());
+
+        if (selectedOccasion?.dataset.ctaLabel) {
+            ctaLink.textContent = selectedOccasion.dataset.ctaLabel;
+        }
+        if (pageLink && selectedOccasion?.dataset.pageHref && selectedOccasion?.dataset.pageLabel) {
+            pageLink.setAttribute('href', selectedOccasion.dataset.pageHref);
+            pageLink.textContent = selectedOccasion.dataset.pageLabel;
+        }
+    };
+
+    occasionButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedOccasion = btn;
+            occasionButtons.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+            syncStarter();
+        });
+    });
+
+    vocalistButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedVocalist = btn;
+            vocalistButtons.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+            syncStarter();
+        });
+    });
+
+    syncStarter();
+}
+
+function initBlogFilters() {
+    const root = document.querySelector('[data-blog-filter-root]');
+    if (!root) return;
+
+    const searchInput = root.querySelector('[data-blog-search]');
+    const filterButtons = Array.from(root.querySelectorAll('[data-blog-category]'));
+    const cards = Array.from(root.querySelectorAll('.blog-card'));
+    const countLabel = root.querySelector('[data-blog-count]');
+    const emptyState = root.querySelector('[data-blog-empty]');
+    if (!cards.length) return;
+
+    let activeCategory = 'all';
+
+    const applyFilter = () => {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const categoryText = (card.querySelector('.blog-category')?.textContent || '').trim().toLowerCase();
+            const fullText = (card.textContent || '').toLowerCase();
+            const matchesCategory = activeCategory === 'all' || categoryText.includes(activeCategory);
+            const matchesQuery = !query || fullText.includes(query);
+            const show = matchesCategory && matchesQuery;
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+        });
+
+        if (countLabel) {
+            countLabel.textContent = `Showing ${visibleCount} of ${cards.length} guides`;
+        }
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+    };
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeCategory = (btn.dataset.blogCategory || 'all').toLowerCase();
+            filterButtons.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+            applyFilter();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+    }
+
+    applyFilter();
+}
+
+function initShareButtons() {
+    document.querySelectorAll('[data-copy-link]').forEach(button => {
+        const defaultLabel = button.dataset.copyLabel || 'Copy guide link';
+        button.addEventListener('click', async () => {
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const temp = document.createElement('input');
+                    temp.value = url;
+                    document.body.append(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    temp.remove();
+                }
+                const labelSpan = button.querySelector('[data-copy-text]');
+                if (labelSpan) labelSpan.textContent = 'Link copied!';
+                window.setTimeout(() => {
+                    if (labelSpan) labelSpan.textContent = defaultLabel;
+                }, 2200);
+            } catch (error) {
+                // Clipboard access may be restricted in some browsers.
+            }
         });
     });
 }

@@ -26,14 +26,17 @@
     <meta property="og:url" content="https://lchaimlyrics.com/blog/">
     <meta property="og:title" content="Jewish Celebration &amp; Music Guides | L'Chaim Lyrics">
     <meta property="og:description" content="Tips, ideas, and inspiration for making your Jewish celebration unforgettable.">
-    <meta property="og:image" content="https://lchaimlyrics.com/assets/images/logo.png">
+    <meta property="og:image" content="https://lchaimlyrics.com/assets/images/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="L'Chaim Lyrics — Custom studio-quality songs for Jewish celebrations">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://lchaimlyrics.com/blog/">
     <meta name="twitter:title" content="Jewish Celebration &amp; Music Guides | L'Chaim Lyrics">
     <meta name="twitter:description" content="Tips, ideas, and inspiration for making your Jewish celebration unforgettable.">
-    <meta name="twitter:image" content="https://lchaimlyrics.com/assets/images/logo.png">
+    <meta name="twitter:image" content="https://lchaimlyrics.com/assets/images/og-preview.jpg">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -183,8 +186,23 @@
     </section>
 
     <!-- Blog Posts -->
-    <section class="blog-section">
+    <section class="blog-section" data-blog-filter-root>
         <div class="container">
+            <div class="blog-controls">
+                <div class="blog-search-row">
+                    <input type="search" class="blog-search-input" data-blog-search placeholder="Search guides (e.g., first dance, montage, henna, vort...)" aria-label="Search celebration guides">
+                    <span class="blog-filter-count" data-blog-count aria-live="polite">Showing 19 of 19 guides</span>
+                </div>
+                <div class="blog-filter-pills" role="group" aria-label="Filter guides by celebration">
+                    <button type="button" class="blog-filter-btn" data-blog-category="all" aria-pressed="true">All Guides</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="weddings" aria-pressed="false">Weddings</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="mitzvah" aria-pressed="false">Bar &amp; Bat Mitzvah</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="henna" aria-pressed="false">Henna</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="engagements" aria-pressed="false">Engagements</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="birthdays" aria-pressed="false">Birthdays</button>
+                    <button type="button" class="blog-filter-btn" data-blog-category="anniversaries" aria-pressed="false">Anniversaries</button>
+                </div>
+            </div>
             <div class="blog-grid">
                 <article class="blog-card">
                     <a href="/blog/personalized-bat-mitzvah-gifts.html">
@@ -396,6 +414,7 @@
                     </a>
                 </article>
             </div>
+            <p class="blog-empty-state" data-blog-empty hidden>No guides matched your filter. Try a different keyword or select "All Guides."</p>
         </div>
     </section>
 
@@ -449,7 +468,7 @@
                 <p>Your custom song is created for you and delivered privately. We do not publish your song or personal story without your permission.</p>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 L'Chaim Lyrics. All rights reserved.</p>
+                <p>&copy; 2026 L'Chaim Lyrics. All rights reserved.</p>
             </div>
         </div>
     </footer>

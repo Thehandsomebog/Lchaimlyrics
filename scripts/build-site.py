@@ -26,6 +26,10 @@ class Assets(HTMLParser):
                 self.urls.add(attrs[key])
         if tag == 'link' and attrs.get('href'):
             self.urls.add(attrs['href'])
+        if tag == 'meta' and attrs.get('content') and (
+            attrs.get('property') == 'og:image' or attrs.get('name') == 'twitter:image'
+        ):
+            self.urls.add(attrs['content'])
 
 
 def build():

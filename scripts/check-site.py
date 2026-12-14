@@ -95,6 +95,11 @@ for path in paths:
         for key in ('og:title', 'og:description', 'og:image', 'twitter:card',
                     'twitter:title', 'twitter:description', 'twitter:image'):
             require(bool(social.get(key, '').strip()), f'{path}: missing {key}')
+        for img_key in ('og:image', 'twitter:image'):
+            img_url = urlparse(social.get(img_key, ''))
+            if img_url.netloc == 'lchaimlyrics.com':
+                rel_img = unquote(img_url.path).lstrip('/')
+                require((SITE / rel_img).is_file(), f'{path}: missing {img_key} file {rel_img}')
         require(bool(p.jsons), f'{path}: missing JSON-LD')
         titles.append(p.title)
         descriptions.append(meta.get('description'))

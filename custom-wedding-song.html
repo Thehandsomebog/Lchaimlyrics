@@ -26,14 +26,17 @@
     <meta property="og:url" content="https://lchaimlyrics.com/custom-wedding-song.html">
     <meta property="og:title" content="Custom Jewish Wedding Songs | L'Chaim Lyrics">
     <meta property="og:description" content="Create a personalized wedding song that tells your unique love story. Perfect for Jewish ceremonies, first dances, or surprise gifts.">
-    <meta property="og:image" content="https://lchaimlyrics.com/assets/images/logo.png">
+    <meta property="og:image" content="https://lchaimlyrics.com/assets/images/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="L'Chaim Lyrics — Custom studio-quality songs for Jewish celebrations">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://lchaimlyrics.com/custom-wedding-song.html">
     <meta name="twitter:title" content="Custom Jewish Wedding Songs | L'Chaim Lyrics">
     <meta name="twitter:description" content="Create a personalized wedding song that tells your unique love story. Perfect for Jewish ceremonies, first dances, or surprise gifts.">
-    <meta name="twitter:image" content="https://lchaimlyrics.com/assets/images/logo.png">
+    <meta name="twitter:image" content="https://lchaimlyrics.com/assets/images/og-preview.jpg">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -56,15 +59,30 @@
                     "itemListElement": [
                         {
                             "@type": "Offer",
-                            "itemOffered": {"@type": "Service", "name": "Essential Package"}
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Essential Package"
+                            },
+                            "price": "199",
+                            "priceCurrency": "USD"
                         },
                         {
                             "@type": "Offer",
-                            "itemOffered": {"@type": "Service", "name": "Simcha Special Package"}
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Simcha Special Package"
+                            },
+                            "price": "289",
+                            "priceCurrency": "USD"
                         },
                         {
                             "@type": "Offer",
-                            "itemOffered": {"@type": "Service", "name": "L'Dor V'Dor Package"}
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "L'Dor V'Dor Package"
+                            },
+                            "price": "389",
+                            "priceCurrency": "USD"
                         }
                     ]
                 }
@@ -72,8 +90,18 @@
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lchaimlyrics.com"},
-                    {"@type": "ListItem", "position": 2, "name": "Custom Wedding Songs", "item": "https://lchaimlyrics.com/custom-wedding-song.html"}
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://lchaimlyrics.com"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Custom Wedding Songs",
+                        "item": "https://lchaimlyrics.com/custom-wedding-song.html"
+                    }
                 ]
             },
             {
@@ -89,7 +117,7 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Can I choose a male or female vocalist for my wedding song?",
+                        "name": "Can I choose a male or female vocalist?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Yes, you can select your preferred vocalist gender. This is especially important for Orthodox Jewish weddings where Kol Isha considerations may apply."
@@ -101,6 +129,14 @@
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "We recommend ordering at least 2-3 weeks before your wedding to allow time for delivery and any revisions. Our L'Dor V'Dor package offers 24-hour priority delivery for last-minute orders."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What music styles are available?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "We create wedding songs in many styles including romantic ballad, acoustic, pop, oriental, folk, and more. Let us know your preference and we'll match your vision."
                         }
                     }
                 ]
@@ -138,7 +174,7 @@
                 <li><a href="/#listen">Listen</a></li>
                 <li><a href="/#how-it-works">How It Works</a></li>
                 <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#faq">FAQ</a></li>
+                <li><a href="/blog/">Blog</a></li>
             </ul>
             <div class="nav-actions">
                 <div class="language-switcher" data-language-switcher translate="no">
@@ -173,7 +209,7 @@
                 <a href="/#listen">Listen</a>
                 <a href="/#how-it-works">How It Works</a>
                 <a href="#pricing">Pricing</a>
-                <a href="#faq">FAQ</a>
+                <a href="/blog/">Blog</a>
             </div>
             <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary nav-mobile-cta">Start Your Song</a>
         </div>
@@ -232,7 +268,7 @@
                 <div class="feature-card">
                     <h3>Shir HaShirim: Chuppah Preview</h3>
                     <p>A gentle ceremony mood for a quieter moment beneath the chuppah.</p>
-                    <audio controls preload="none" data-sample-id="chuppah" aria-label="Listen to the Shir HaShirim chuppah preview" style="width: 100%;">
+                    <audio controls controlsList="nodownload" preload="metadata" data-sample-id="chuppah" aria-label="Listen to the Shir HaShirim chuppah preview" style="width: 100%;">
                         <source src="assets/audio/Shir HaShirim.mp3" type="audio/mpeg">
                         <a href="assets/audio/Shir HaShirim.mp3">Listen to the chuppah preview</a>.
                     </audio>
@@ -240,7 +276,7 @@
                 <div class="feature-card">
                     <h3>מֶנְדִי וְרִיבְקה: Wedding Dance Preview</h3>
                     <p>A lively Ashkenazi wedding sound for the reception and dance floor.</p>
-                    <audio controls preload="none" data-sample-id="ashkenazi-wedding" aria-label="Listen to the Ashkenazi wedding dance preview" style="width: 100%;">
+                    <audio controls controlsList="nodownload" preload="metadata" data-sample-id="ashkenazi-wedding" aria-label="Listen to the Ashkenazi wedding dance preview" style="width: 100%;">
                         <source src="assets/audio/מֶנְדִי וְרִיבְקה.mp3" type="audio/mpeg">
                         <a href="assets/audio/מֶנְדִי וְרִיבְקה.mp3">Listen to the wedding dance preview</a>.
                     </audio>
@@ -371,7 +407,7 @@
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            MP3 + WAV Formats
+                            MP3 + Venue/DJ-Ready WAV
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -399,7 +435,7 @@
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            MP3 + WAV Formats
+                            MP3 + Venue/DJ-Ready WAV
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -516,7 +552,7 @@
                 <p>Your custom song is created for you and delivered privately. We do not publish your song or personal story without your permission.</p>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 L'Chaim Lyrics. All rights reserved.</p>
+                <p>&copy; 2026 L'Chaim Lyrics. All rights reserved.</p>
             </div>
         </div>
     </footer>

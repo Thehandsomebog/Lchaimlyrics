@@ -134,3 +134,100 @@ test('mobile navigation closes on Escape and restores toggle focus', () => {
     handlers.keydown({ key: 'Escape' }); assert.equal(attrs.get('aria-expanded'), 'false');
     assert.equal(panelAttrs.get('inert'), true); assert.equal(focused, true);
 });
+
+test('brief starter updates Tally parameters and celebration link without personal data', () => {
+    const makeBtn = (dataset, pressed = false) => {
+        const attrs = new Map([['aria-pressed', String(pressed)]]);
+        const handlers = {};
+        return {
+            dataset,
+            handlers,
+            getAttribute(k) { return attrs.get(k); },
+            setAttribute(k, v) { attrs.set(k, v); },
+            addEventListener(k, fn) { handlers[k] = fn; }
+        };
+    };
+    const wedding = makeBtn({ occasionOption: 'wedding', ctaLabel: 'Start My Wedding Song', pageHref: 'custom-wedding-song.html', pageLabel: 'Explore Wedding Songs →' }, true);
+    const henna = makeBtn({ occasionOption: 'henna', ctaLabel: 'Start My Henna Song', pageHref: 'henna-party-song.html', pageLabel: 'Explore Henna Songs →' }, false);
+    const male = makeBtn({ vocalistOption: 'male' }, false);
+    const undecided = makeBtn({ vocalistOption: 'undecided' }, true);
+    const ctaAttrs = new Map([['href', 'https://tally.so/r/QK7l77?source=lchaimlyrics']]);
+    const cta = {
+        textContent: 'Start My Song',
+        getAttribute(k) { return ctaAttrs.get(k); },
+        setAttribute(k, v) { ctaAttrs.set(k, v); }
+    };
+    const pageAttrs = new Map();
+    const pageLink = {
+        textContent: '',
+        setAttribute(k, v) { pageAttrs.set(k, v); }
+    };
+    const starter = {
+        querySelectorAll(s) {
+            if (s === '[data-occasion-option]') return [wedding, henna];
+            if (s === '[data-vocalist-option]') return [undecided, male];
+            return [];
+        },
+        querySelector(s) {
+            if (s === '[data-starter-cta]') return cta;
+            if (s === '[data-starter-page-link]') return pageLink;
+            return null;
+        }
+    };
+    const { context } = runtime({
+        document: { addEventListener() {}, querySelector(s) { return s === '[data-brief-starter]' ? starter : null; }, querySelectorAll() { return []; } }
+    });
+    context.initBriefStarter();
+    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=wedding');
+    henna.handlers.click();
+    male.handlers.click();
+    assert.equal(ctaAttrs.get('href'), 'https://tally.so/r/QK7l77?source=lchaimlyrics&occasion=henna&vocalist=male');
+    assert.equal(cta.textContent, 'Start My Henna Song');
+    assert.equal(pageAttrs.get('href'), 'henna-party-song.html');
+});
+
+test('blog filters narrow cards by category and search query', () => {
+    const makeCard = (category, text) => ({
+        hidden: false,
+        textContent: `${category} ${text}`,
+        querySelector() { return { textContent: category }; }
+    });
+    const cards = [
+        makeCard('Weddings', 'First dance ideas'),
+        makeCard('Henna Parties', 'Moroccan henna music')
+    ];
+    const searchHandlers = {};
+    const searchInput = { value: '', addEventListener(k, fn) { searchHandlers[k] = fn; } };
+    const allAttrs = new Map([['aria-pressed', 'true']]);
+    const hennaAttrs = new Map([['aria-pressed', 'false']]);
+    const btnHandlers = {};
+    const allBtn = { dataset: { blogCategory: 'all' }, setAttribute(k, v) { allAttrs.set(k, v); }, addEventListener(k, fn) { btnHandlers.all = fn; } };
+    const hennaBtn = { dataset: { blogCategory: 'henna' }, setAttribute(k, v) { hennaAttrs.set(k, v); }, addEventListener(k, fn) { btnHandlers.henna = fn; } };
+    const countLabel = { textContent: '' };
+    const emptyState = { hidden: true };
+    const rootEl = {
+        querySelector(s) {
+            if (s === '[data-blog-search]') return searchInput;
+            if (s === '[data-blog-count]') return countLabel;
+            if (s === '[data-blog-empty]') return emptyState;
+            return null;
+        },
+        querySelectorAll(s) {
+            if (s === '[data-blog-category]') return [allBtn, hennaBtn];
+            if (s === '.blog-card') return cards;
+            return [];
+        }
+    };
+    const { context } = runtime({
+        document: { addEventListener() {}, querySelector(s) { return s === '[data-blog-filter-root]' ? rootEl : null; }, querySelectorAll() { return []; } }
+    });
+    context.initBlogFilters();
+    assert.equal(countLabel.textContent, 'Showing 2 of 2 guides');
+    btnHandlers.henna();
+    assert.equal(cards[0].hidden, true);
+    assert.equal(cards[1].hidden, false);
+    assert.equal(countLabel.textContent, 'Showing 1 of 2 guides');
+    searchInput.value = 'unmatched';
+    searchHandlers.input();
+    assert.equal(emptyState.hidden, false);
+});

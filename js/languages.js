@@ -381,7 +381,28 @@ function initHomepageLanguageSwitcher() {
         ['Your song and your story stay private. Customer examples are shared only with permission.', 'Votre chanson et votre histoire restent privées. Les exemples de clients sont partagés uniquement avec leur accord.', 'Tu canción y tu historia permanecen privadas. Los ejemplos de clientes se comparten solo con permiso.', 'השיר והסיפור שלכם נשארים פרטיים. דוגמאות של לקוחות משותפות רק ברשותם.'],
         ['Your song is created for you and delivered privately. We do not publish your song or personal story without your permission.', 'Votre chanson est créée pour vous et livrée en privé. Nous ne publions ni votre chanson ni votre histoire personnelle sans votre accord.', 'Tu canción se crea para ti y se entrega de forma privada. No publicamos tu canción ni tu historia personal sin tu permiso.', 'השיר נוצר עבורכם ונשלח אליכם באופן פרטי. לא נפרסם את השיר או את הסיפור האישי שלכם ללא רשותכם.'],
         ['Your custom song is created for you and delivered privately. We do not publish your song or personal story without your permission. Your celebration, your music, your privacy—always protected.', 'Votre chanson personnalisée est créée pour vous et livrée en privé. Nous ne publions ni votre chanson ni votre histoire sans votre accord. Votre célébration, votre musique, votre vie privée : toujours respectées.', 'Tu canción personalizada se crea para ti y se entrega de forma privada. No publicamos tu canción ni tu historia sin tu permiso. Tu celebración, tu música y tu privacidad: siempre protegidas.', 'השיר האישי נוצר עבורכם ונשלח באופן פרטי. לא נפרסם את השיר או את הסיפור שלכם ללא רשותכם. החגיגה שלכם, המוזיקה שלכם והפרטיות שלכם — תמיד מוגנות.'],
-        ['About', 'À propos', 'Sobre nosotros', 'אודות']
+        ['About', 'À propos', 'Sobre nosotros', 'אודות'],
+        ['Sample Preview', 'Extrait audio', 'Vista previa', 'דוגמת האזנה'],
+        ['Start Your Simcha Brief', 'Préparez votre brief de simcha', 'Prepara el brief de tu simcha', 'התחילו את בריף השמחה שלכם'],
+        ['Pick your celebration and vocalist preference to pre-fill your song brief. You pay only after sharing your story.', 'Choisissez votre célébration et la voix souhaitée pour pré-remplir votre brief. Vous ne payez qu’après avoir partagé votre histoire.', 'Elige tu celebración y preferencia de voz para preparar tu formulario. Solo pagas después de compartir tu historia.', 'בחרו את סוג השמחה והעדפת הקול כדי להכין את השאלון. משלמים רק אחרי שמשתפים את הסיפור.'],
+        ['1. What are you celebrating?', '1. Que célébrez-vous ?', '1. ¿Qué estás celebrando?', '1. מה אתם חוגגים?'],
+        ['2. Vocalist preference', '2. Préférence de voix', '2. Preferencia de voz', '2. העדפת קול'],
+        ['Decide in brief', 'Décider dans le brief', 'Decidir en el formulario', 'אחליט בשאלון'],
+        ['Male Vocalist', 'Voix masculine', 'Voz masculina', 'קול גברי'],
+        ['Female Vocalist', 'Voix féminine', 'Voz femenina', 'קול נשי'],
+        ['Start My Wedding Song', 'Commencer ma chanson de mariage', 'Comenzar mi canción de boda', 'התחילו את שיר החתונה שלי'],
+        ['Start My Bar Mitzvah Song', 'Commencer ma chanson de Bar Mitzvah', 'Comenzar mi canción de Bar Mitzvah', 'התחילו את שיר הבר מצווה שלי'],
+        ['Start My Bat Mitzvah Song', 'Commencer ma chanson de Bat Mitzvah', 'Comenzar mi canción de Bat Mitzvah', 'התחילו את שיר הבת מצווה שלי'],
+        ['Start My Henna Song', 'Commencer ma chanson de henné', 'Comenzar mi canción de henna', 'התחילו את שיר החינה שלי'],
+        ['Start My Engagement Song', 'Commencer ma chanson de fiançailles', 'Comenzar mi canción de compromiso', 'התחילו את שיר האירוסין שלי'],
+        ['Start My Anniversary Song', 'Commencer ma chanson d’anniversaire de mariage', 'Comenzar mi canción de aniversario', 'התחילו את שיר יום הנישואין שלי'],
+        ['Start My Birthday Song', 'Commencer ma chanson d’anniversaire', 'Comenzar mi canción de cumpleaños', 'התחילו את שיר יום ההולדת שלי'],
+        ['Explore Bar Mitzvah Songs →', 'Explorer les chansons de Bar Mitzvah →', 'Explorar canciones de Bar Mitzvah →', 'לשירי בר מצווה ←'],
+        ['Explore Bat Mitzvah Songs →', 'Explorer les chansons de Bat Mitzvah →', 'Explorar canciones de Bat Mitzvah →', 'לשירי בת מצווה ←'],
+        ['Explore Engagement Songs →', 'Explorer les chansons de fiançailles →', 'Explorar canciones de compromiso →', 'לשירי אירוסין ←'],
+        ['Explore Anniversary Songs →', 'Explorer les chansons d’anniversaire →', 'Explorar canciones de aniversario →', 'לשירי יום נישואין ←'],
+        ['Explore Birthday Songs →', 'Explorer les chansons d’anniversaire →', 'Explorar canciones de cumpleaños →', 'לשירי יום הולדת ←'],
+        ['MP3 + Venue/DJ-Ready WAV', 'MP3 + WAV prêt pour DJ et salle', 'MP3 + WAV listo para DJ y salón', 'MP3 + WAV מוכן לדיג׳יי ולאולם']
     ];
     ['fr', 'es', 'he'].forEach((lang, index) => {
         updatedCopy.forEach(row => { translations[lang][row[0]] = row[index + 1]; });
