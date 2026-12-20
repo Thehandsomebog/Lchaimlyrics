@@ -1,0 +1,63 @@
+.voucher { color:var(--color-primary); }
+.voucher * { min-width:0; overflow-wrap:anywhere; }
+.voucher [hidden] { display:none !important; }
+.voucher :is(.gift-top,main,footer) { width:min(92%,1080px); margin:auto; }
+.voucher :is(.gift-top,.gift-top a,footer,#deliver,#redeem div) {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.voucher .gift-top { justify-content:space-between; padding:14px 0; border-bottom:1px solid #0a246325; }
+.voucher .gift-top a:first-child { font:700 1.25rem var(--font-heading); }
+.voucher :is(footer a, #code-link) { text-decoration:underline; text-underline-offset:4px; }
+.voucher main { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:clamp(34px,6vw,72px); padding:44px 0; }
+#keepsake {
+    text-align:center;
+    border:1px solid var(--color-accent);
+    outline:1px solid var(--color-accent);
+    outline-offset:-12px;
+    border-radius:150px 150px 10px 10px;
+    box-shadow:var(--shadow-md);
+    padding:52px 36px 40px;
+    background:#fff;
+}
+#keepsake img { border-radius:50%; background:var(--color-background); }
+#keepsake .gold-title { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.17em; margin-top:8px; }
+#keepsake h2 { margin:26px 0; font-size:clamp(1.9rem,3.6vw,3.05rem); }
+#keepsake #note-label { font:italic 600 1.25rem/1.5 var(--font-heading); white-space:pre-line; }
+#keepsake #from-label { margin-top:12px; }
+#keepsake .includes { border-top:1px solid var(--color-accent); margin:32px auto 14px; padding-top:18px; font-weight:700; }
+#keepsake :is(#watermark, #ticket) { font-size:.88rem; }
+#ticket canvas { width:min(130px,95%); aspect-ratio:1; image-rendering:pixelated; }
+#ticket code { display:block; font-size:1rem; font-weight:700; margin:8px 0; }
+#voucher-controls, .voucher form, #ask, #payment { display:grid; gap:16px; }
+.voucher h1 { font-size:clamp(2.1rem,3.8vw,3.3rem); }
+.voucher label { display:block; font-weight:700; }
+.voucher :is(input:not([type=checkbox]),textarea) {
+    display:block; width:100%; font:inherit; color:inherit; font-weight:400;
+    border-radius:9px; border:1px solid #0a246340;
+    padding:11px 12px; margin-top:4px;
+}
+.voucher :is(input,button,textarea,a):focus-visible { outline:3px solid var(--color-primary); outline-offset:3px; }
+.voucher .permission { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+.voucher input[type=checkbox] { width:20px; height:20px; flex:none; margin-top:3px; accent-color:var(--color-primary); }
+.voucher .btn { padding:12px 18px; }
+#deliver { flex-wrap:wrap; }
+#redeem { padding-top:20px; border-top:1px solid #0a246325; gap:6px; }
+.voucher footer { border-top:1px solid #0a246325; flex-wrap:wrap; justify-content:center; padding:22px 0; font-size:.92rem; }
+@media (max-width:760px) {
+    .voucher main { grid-template-columns:1fr; max-width:510px; padding:24px 0; }
+    #keepsake { padding:30px 24px; border-radius:95px 95px 9px 9px; }
+    #keepsake h2 { margin:16px 0; }
+    #keepsake .includes { margin-top:16px; padding-top:12px; }
+    .voucher .gift-top a:first-child { gap:4px; font-size:1rem; }
+    .voucher .gift-top a:last-child { font-size:.89rem; }
+    .voucher .gift-top img { width:32px; }
+}
+@media print {
+    .voucher :is(.gift-top,#voucher-controls,footer,.skip-link) { display:none; }
+    .voucher main { display:block; width:100%; padding:0; }
+    #keepsake { box-shadow:none; max-width:600px; margin:0 auto; padding:36px; break-inside:avoid; }
+    #keepsake h2 { font-size:26pt; }
+    #keepsake #note-label { font-size:12pt; }
+}

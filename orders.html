@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Access your private L’Chaim Lyrics orders, check progress, approve the words and pronunciation, or download your completed songs.">
+    <link rel="canonical" href="https://lchaimlyrics.com/orders.html">
+    <title>My songs | L’Chaim Lyrics</title>
+    <link rel="icon" href="assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/gift.css">
+    <script defer src="js/service.js"></script>
+    <script defer src="js/gift-qr.js"></script>
+    <script defer src="js/gift.js"></script>
+</head>
+<body class="private-page" data-page="orders">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="mast">
+        <a class="wordmark" href="/"><img width="55" height="46" src="assets/images/logo.png" alt="">L’Chaim Lyrics</a>
+        <a href="gift.html">Open a gift</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <div class="intro">
+            <span class="kicker">Private access</span>
+            <h1>My songs</h1>
+            <p id="status" role="status"></p>
+        </div>
+        <div id="entry" hidden>
+            <form id="lookup" class="card narrow" hidden method="post">
+                <h2>Find your songs</h2>
+                <p>Use the email address from your order. We’ll send a private sign-in link if we find a match.</p>
+                <label>Your email address<input id="order-email" type="email" autocomplete="email" maxlength="254" required></label>
+                <button class="btn btn-primary" type="submit">Email my link</button>
+                <p role="status"></p>
+            </form>
+            <div class="card narrow">
+                <h2 id="manual-title">Ordered through our song brief?</h2>
+                <p>Search your inbox for your delivery email. For a new copy, an update or a change, email us from the address you used at checkout. Include your order date and song title.</p>
+                <a class="btn btn-secondary" href="mailto:hello@lchaimlyrics.com">Contact the studio</a>
+                <p class="fine">Have your recording already? <a href="gift.html">Make a private gift file</a> with lyrics and a dedication.</p>
+            </div>
+        </div>
+        <div id="songs"></div>
+        <noscript><p>Enable JavaScript to open your private link, or email the studio for your song.</p></noscript>
+    </main>
+    <footer class="private-foot"><a href="mailto:hello@lchaimlyrics.com">hello@lchaimlyrics.com</a><a href="/">Explore L’Chaim Lyrics</a></footer>
+</body>
+</html>

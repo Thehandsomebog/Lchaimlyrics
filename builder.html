@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a personal Jewish celebration song. Choose the sound, share your family memories and review names and lyrics before ordering.">
+    <meta name="robots" content="noindex,follow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="canonical" href="https://lchaimlyrics.com/builder.html">
+    <title>Make Your Celebration Song | L’Chaim Lyrics</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/builder.css">
+    <script src="js/service.js" defer></script>
+    <script src="js/builder.js" defer></script>
+</head>
+<body class="builder">
+    <a class="skip-link" id="skip" href="#main-content">Skip to song builder</a>
+    <header class="builder-bar">
+        <a class="builder-wordmark" href="/"><img src="/assets/images/logo.png" width="42" height="42" alt="">L’Chaim Lyrics</a>
+        <select id="locale" aria-label="Language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="he">עברית</option>
+        </select>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <aside id="cover" hidden>
+            <div class="record-art" aria-hidden="true"><span>♪</span></div>
+            <div class="gift-card">
+                <span id="gift-caption"></span>
+                <strong id="gift-recipient" dir="auto"></strong>
+                <span id="gift-from" dir="auto"></span>
+                <p id="gift-note" dir="auto"></p>
+            </div>
+            <figure id="proof" hidden><blockquote></blockquote><figcaption></figcaption></figure>
+        </aside>
+        <div class="builder-body">
+            <div id="tracker" hidden>
+                <div><span id="stage-label"></span><span id="stage-number"></span></div>
+                <progress id="progress" aria-labelledby="stage-label" value="1" max="6"></progress>
+            </div>
+            <h1 id="question" tabindex="-1">Create your song</h1>
+            <div id="fallback">
+                <p>You can always go directly to the studio’s English order form.</p>
+                <a href="https://tally.so/r/QK7l77?source=lchaimlyrics">Open the song brief</a>
+            </div>
+            <form id="brief" method="post" autocomplete="off" hidden>
+                <div id="fields"></div>
+                <p role="alert" id="problem" hidden></p>
+                <div class="builder-actions">
+                    <button type="button" id="back"></button>
+                    <button type="submit" class="btn btn-primary" id="next"></button>
+                </div>
+                <div id="alternatives"></div>
+            </form>
+            <div id="complete" hidden></div>
+        </div>
+    </main>
+    <footer class="builder-footer">
+        <a id="privacy" href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <a id="terms" href="/terms.html" target="_blank" rel="noopener">Terms</a>
+        <a id="refunds" href="/refund.html" target="_blank" rel="noopener">Refunds</a>
+        <a href="mailto:hello@lchaimlyrics.com">hello@lchaimlyrics.com</a>
+    </footer>
+</body>
+</html>

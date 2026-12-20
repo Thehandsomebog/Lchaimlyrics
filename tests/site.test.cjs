@@ -245,12 +245,44 @@ test('failed playback leaves a usable control and accessible message', async () 
     assert.equal(events.length,0);
 });
 
-test('all service pages retain occasion and package in every pricing link',()=>{
-    for(const file of fs.readdirSync(root).filter(name=>name.endsWith('-song.html'))){
+test('every service page routes both samples and orders to the builder with the correct defaults',()=>{
+    const oldPages={
+        'custom-wedding-song.html':'wedding', 'bar-mitzvah-song.html':'bar-mitzvah',
+        'bat-mitzvah-song.html':'bat-mitzvah','henna-party-song.html':'henna',
+        'custom-anniversary-song.html':'anniversary','custom-birthday-song.html':'birthday',
+        'jewish-engagement-song.html':'engagement'
+    };
+    const pages={...oldPages,'baby-naming-song.html':'brit','memorial-song.html':'memorial',
+        'just-because-song.html':'just-because','milestone-birthday-song.html':'milestone-birthday',
+        'jewish-holiday-song.html':'jewish-holiday','proposal-song.html':'proposal'};
+    assert.deepEqual(fs.readdirSync(root).filter(name=>name.endsWith('-song.html')).sort(),Object.keys(pages).sort());
+    for(const [file,occasion] of Object.entries(pages)){
         const page=fs.readFileSync(path.join(root,file),'utf8');
-        const links=[...page.matchAll(/href="(https:\/\/tally.so\/r\/QK7l77[^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
-        assert.ok(links.every(url=>url.searchParams.has('occasion')),file);
-        assert.deepEqual(links.map(url=>url.searchParams.get('plan')).filter(Boolean),['essential','simcha-special','ldor-vdor'],file);
+        assert.match(page,/30-second/,file);
+        assert.doesNotMatch(page,/private 20-second/,file);
+        const links=[...page.matchAll(/href="((?:https:\/\/tally\.so\/r\/(?:QK7l77|Eq17lA)|\/builder\.html)[^"]+)"/g)]
+            .map(m=>({href:m[1].replaceAll('&amp;','&'),dataset:{}}));
+        const location={origin:'https://lchaimlyrics.com',pathname:'/'+file,search:'?ref_code=d001&name=PRIVATE'};
+        if (oldPages[file]){
+            assert.match(page,/14 days of delivery/,file);
+            const orders=links.filter(link=>link.href.includes('QK7l77')).map(link=>new URL(link.href));
+            assert.ok(orders.every(url=>url.searchParams.get('occasion')===occasion),file);
+            assert.deepEqual(orders.map(url=>url.searchParams.get('plan')).filter(Boolean),['essential','simcha-special','ldor-vdor'],file);
+            assert.ok(links.some(link=>link.href.includes('Eq17lA')),file);
+        }
+        const {context}=runtime({location,document:{addEventListener(){},querySelectorAll(){return links;}}});
+        context.initBuilderLinks();
+        const routes=links.map(link=>new URL(link.href));
+        assert.ok(routes.some(url=>url.searchParams.get('mode')==='preview'),file);
+        assert.ok(routes.some(url=>!url.searchParams.has('mode')),file);
+        for(const url of routes) {
+            assert.equal(url.origin,location.origin,file);
+            assert.equal(url.pathname,'/builder.html',file);
+            assert.equal(url.searchParams.get('occasion'),occasion,file);
+            assert.equal(url.searchParams.get('ref_code'),'d001',file);
+            assert.doesNotMatch(url.href,/PRIVATE/);
+        }
+        if(oldPages[file])assert.deepEqual(routes.map(url=>url.searchParams.get('plan')).filter(Boolean),['essential','simcha-special','ldor-vdor'],file);
     }
 });
 
@@ -363,4 +395,23 @@ test('pilot is available on both mitzvah pages, the homepage and two related gui
         return links.map(m=>m[1]);
     });
     assert.deepEqual(placements.sort(), ['p01','p02','p03','p04','p05','p06']);
+});
+
+test('blog preview links reach the correct song builder without exposing arbitrary URL parameters',()=>{
+    for(const file of require('../config/public-pages.json').filter(name=>name.startsWith('blog/'))){
+        const page=fs.readFileSync(path.join(root,file),'utf8');
+        const links=[...page.matchAll(/href="(https:\/\/tally\.so\/r\/Eq17lA[^"]*)"/g)]
+            .map(m=>({href:m[1].replaceAll('&amp;','&'),dataset:{}}));
+        assert.equal(links.length,1,file);
+        assert.match(page,/30-second/,file);
+        const location={origin:'https://lchaimlyrics.com',pathname:'/'+file,search:'?name=PRIVATE'};
+        const {context}=runtime({location,document:{addEventListener(){},querySelectorAll(){return links;}}});
+        context.initBuilderLinks();
+        const dest=new URL(links[0].href);
+        assert.equal(dest.pathname,'/builder.html',file);
+        assert.equal(dest.searchParams.get('mode'),'preview',file);
+        if(file.includes('montage')) assert.equal(dest.searchParams.get('moment_choice'),'Montage');
+        else if(file!=='blog/index.html') assert.ok(dest.searchParams.get('occasion'),file);
+        assert.doesNotMatch(dest.href,/PRIVATE/);
+    }
 });

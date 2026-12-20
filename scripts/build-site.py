@@ -15,6 +15,58 @@ MARKER = OUTPUT / '.lchaim-build'
 ORIGIN = 'https://lchaimlyrics.com/'
 
 
+# Only the public release is served. Strip legacy tags before any script can
+# execute. main.js loads Analytics on indexable pages after explicit consent.
+LEGACY_ANALYTICS = re.compile(
+    r'(?:<!-- Google tag \(gtag\.js\) -->\s*)?<script async src="https://www\.googletagmanager\.com/gtag/js\?[^"]+"></script>\s*'
+    r'<script>[^<]*gtag\([^<]*</script>\s*'
+)
+RESOURCES = """
+            <div class="studio-resources">
+                <div>
+                    <strong>More occasions</strong>
+                    <a href="/baby-naming-song.html">Brit &amp; baby naming</a>
+                    <a href="/jewish-holiday-song.html">Jewish holidays</a>
+                    <a href="/proposal-song.html">Proposals</a>
+                    <a href="/milestone-birthday-song.html">Milestone birthdays</a>
+                    <a href="/memorial-song.html">Memorial songs</a>
+                    <a href="/just-because-song.html">Just because</a>
+                </div>
+                <div>
+                    <strong>Gifts and orders</strong>
+                    <a href="/builder.html">Start My Song</a>
+                    <a href="/voucher.html">Give a song voucher</a>
+                    <a href="/orders.html">Find your order</a>
+                    <a href="/partners.html">For DJs and planners</a>
+                    <a href="/compare.html">Compare song services</a>
+                </div>
+                <div>
+                    <strong>Studio policies</strong>
+                    <a href="/privacy.html">Privacy policy</a>
+                    <a href="/terms.html">Terms of service</a>
+                    <a href="/refund.html">Refunds and revisions</a>
+                </div>
+            </div>
+"""
+PREFERENCES = """
+            <div class="analytics-preference" id="analytics-preferences" hidden>
+                <label><input type="checkbox" autocomplete="off" data-analytics-consent> Allow optional Google Analytics cookies</label>
+                <p>Help us measure visits and sample plays. Change this choice here anytime.</p>
+            </div>
+"""
+
+
+def prepare_page(html, page):
+    html = LEGACY_ANALYTICS.sub('', html)
+    if 'googletagmanager.com' in html or 'gtag(' in html:
+        raise SystemExit(f'Unrecognized tracking tag in {page}')
+    marker = '<div class="footer-bottom">'
+    if marker in html:
+        controls = '' if 'noindex' in html else PREFERENCES
+        html = html.replace(marker, RESOURCES + controls + '            ' + marker, 1)
+    return html
+
+
 class Assets(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -49,7 +101,7 @@ def build():
     assets = set()
     for page in pages:
         source = ROOT / page
-        html = source.read_text()
+        html = prepare_page(source.read_text(), page)
 
         def price_block(match):
             key = match.group(1)
@@ -68,7 +120,7 @@ def build():
             path = ROOT / relpath
             version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
             return f'{prefix}{relpath}?v={version}'
-        html = re.sub(r'((?:\.\./)?)(css/styles\.css|js/(?:main|languages)\.js)(?:\?[^"\s]*)?', version_asset, html)
+        html = re.sub(r"""((?:href|src)=["'](?:\.\./|\./|/)?)(css/[\w.-]+\.css|js/[\w.-]+\.js)(?:\?[^"'\s]*)?(?=["'])""", version_asset, html)
         for plan, item in pricing['packages'].items():
             html = re.sub(r'(data-cost="' + plan + r'">)\$\d+(?:\.\d+)?', lambda m: m[1] + '$' + str(item['price']), html)
         parsed = Assets()

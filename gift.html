@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Open a private L’Chaim Lyrics song gift, listen with family, print the words or prepare a personal dedication for a recording you already have.">
+    <link rel="canonical" href="https://lchaimlyrics.com/gift.html">
+    <title>A song for you | L’Chaim Lyrics</title>
+    <link rel="icon" href="assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/gift.css">
+    <script defer src="js/service.js"></script>
+    <script defer src="js/gift-qr.js"></script>
+    <script defer src="js/gift.js"></script>
+</head>
+<body class="private-page" data-page="gift">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="mast">
+        <a class="wordmark" href="/"><img width="55" height="46" src="assets/images/logo.png" alt="">L’Chaim Lyrics</a>
+        <a href="orders.html">My songs</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <div class="intro">
+            <span class="kicker">L’Chaim Lyrics</span>
+            <h1>A song for you</h1>
+            <p id="status" role="status"></p>
+        </div>
+        <div id="entry" hidden>
+            <div class="card narrow">
+                <h2>Open a gift file</h2>
+                <p>Choose the L’Chaim Lyrics gift file you received. If someone sent you a private link instead, open the entire link from their message.</p>
+                <label>Gift file (.json)<input id="gift-file" type="file" accept=".json,application/json"></label>
+                <p id="file-status" role="status"></p>
+                <p class="fine">Gift files open on this device. We don’t upload your recording.</p>
+            </div>
+            <details id="create" class="card narrow">
+                <summary>Make a gift from your MP3</summary>
+                <form id="compose" method="post">
+                    <p>Add a dedication to a recording you have permission to share. Save a standalone page or a gift file to open here. Your recording stays on this device.</p>
+                    <label>Your recording (MP3, up to 20 MB)<input type="file" id="recording" required accept=".mp3,audio/mpeg"></label>
+                    <label>For<input id="recipient" maxlength="100" required placeholder="Name or nickname" dir="auto"></label>
+                    <label>From<input id="sender" maxlength="100" required dir="auto"></label>
+                    <label>Song title<input id="title" required maxlength="140" dir="auto"></label>
+                    <label>Dedication (optional)<textarea id="dedication" rows="3" maxlength="1000" dir="auto"></textarea></label>
+                    <label>Lyrics (optional)<textarea id="lyrics" rows="7" maxlength="20000" dir="auto"></textarea></label>
+                    <button type="submit" class="btn btn-primary">Preview my gift</button>
+                    <p role="status"></p>
+                </form>
+            </details>
+        </div>
+        <div id="songs"></div>
+        <noscript><p>Enable JavaScript to open your gift. You can also ask the sender for the recording.</p></noscript>
+    </main>
+    <footer class="private-foot"><a href="mailto:hello@lchaimlyrics.com">hello@lchaimlyrics.com</a><a href="/">Create a song for your simcha</a></footer>
+</body>
+</html>

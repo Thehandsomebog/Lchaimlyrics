@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://lchaimlyrics.com/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-20</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -173,5 +173,38 @@
         <lastmod>2026-11-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/baby-naming-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/jewish-holiday-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/proposal-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/memorial-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/milestone-birthday-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/just-because-song.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/compare.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/partners.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/refund.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/terms.html</loc>
+    </url>
+    <url>
+        <loc>https://lchaimlyrics.com/privacy.html</loc>
     </url>
 </urlset>

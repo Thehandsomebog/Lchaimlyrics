@@ -1,0 +1,112 @@
+/* Editorial pages and occasion guides. Shared colors, type, player and navigation come from styles.css. */
+.info-page {
+    color: var(--color-primary);
+    font-size: 1.07rem;
+    line-height: 1.65;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: clamp(120px, 11vw, 162px) 32px 72px;
+    overflow-wrap: anywhere;
+}
+.info-page h1 {
+    max-width: 20ch;
+    line-height: 1.12;
+    font-size: clamp(2.35rem, 4.6vw, 4rem);
+    letter-spacing: -.037em;
+    margin: 16px 0 21px;
+    text-wrap: balance;
+}
+.info-page h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    text-align: start;
+    letter-spacing: -.018em;
+}
+.info-page p + p { margin-top: 14px; }
+.info-page a:not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 700;
+}
+.info-page a:not(.btn):hover { text-decoration-color: var(--color-accent); }
+.info-lead { font-size: clamp(1.1rem, 1.65vw, 1.3rem); line-height: 1.5; max-width: 62ch; }
+.info-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(25px, 5vw, 72px);
+    padding-bottom: 48px;
+}
+.info-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.info-actions .btn { padding: 12px 20px; }
+.info-page .info-price { font-size: .95rem; margin-top: 12px; }
+.info-sheet {
+    align-self: center;
+    padding: clamp(25px, 3.2vw, 40px);
+    border-radius: 56px 12px 12px 12px;
+    background: var(--color-primary);
+    color: var(--color-background);
+}
+.info-sheet .eyebrow { color: var(--color-accent); letter-spacing: .1em; }
+.info-sheet p { margin: 14px 0; }
+.info-sheet blockquote {
+    text-wrap: balance;
+    border-top: 1px solid rgba(253,251,247,.3);
+    padding-top: 19px;
+    margin-top: 22px;
+    font: 600 clamp(1.3rem, 2vw, 1.67rem)/1.5 var(--font-heading);
+}
+.info-content {
+    border-top: 1px solid rgba(10,36,99,.18);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(245px, .52fr);
+    gap: clamp(24px, 7vw, 104px);
+    margin-top: 36px;
+    padding-top: 38px;
+}
+.info-opening + .info-content { margin-top: 0; }
+.info-page section { padding: 0; }
+.info-content section + section { margin-top: 34px; }
+.info-content aside {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 24px;
+    align-self: start;
+    font-size: 1rem;
+}
+.info-content aside h2 { font-size: 1.42rem; }
+.info-content aside li + li { margin-top: 12px; }
+.info-sample { border-top: 1px solid rgba(10,36,99,.18); padding-top: 20px; margin-top: 24px; }
+.info-sample .deck, .info-sample audio { margin-top: 10px; }
+.info-sample .deck { gap: 10px; }
+.info-sample small { display: block; margin-top: 12px; }
+.info-page summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.info-page details { border-top: 1px solid rgba(10,36,99,.18); }
+.info-page details[open] { padding-bottom: 14px; }
+.info-page table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1rem; margin-top: 24px; }
+.info-page caption { font-weight: 700; text-align: left; padding-bottom: 12px; }
+.info-page th, .info-page td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid rgba(10,36,99,.2); }
+.info-page thead { background: var(--color-primary); color: var(--color-background); }
+.info-page th:first-child { width: 25%; }
+.info-page tbody tr:nth-child(odd) { background: var(--color-white); }
+.info-page .info-tools { margin-top: 36px; }
+.info-tools label, .info-tools output { display: block; margin: 14px 0; font-weight: 700; }
+.info-tools input { font: inherit; color: inherit; padding: 10px; width: 100%; border: 1px solid var(--color-primary); border-radius: 8px; }
+.info-tools button { display: block; margin-top: 12px; padding: 10px 16px; }
+.info-tools button:disabled { cursor: default; opacity: .64; }
+@media (max-width: 810px) {
+    .info-page { padding: 110px 20px 45px; font-size: 1rem; }
+    .info-opening, .info-content { grid-template-columns: minmax(0, 1fr); }
+    .info-page h1 { font-size: clamp(2.08rem, 7.4vw, 3rem); }
+    .info-opening { padding-bottom: 30px; }
+    .info-page .eyebrow { justify-content: start; }
+    .info-page th, .info-page td { padding: 12px 9px; }
+}
+@media (max-width: 550px) {
+    .info-page table, .info-page tbody, .info-page tr, .info-page th, .info-page td { display: block; }
+    .info-page thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .info-page caption { display: block; }
+    .info-page th:first-child { background: var(--color-primary); color: var(--color-background); width: 100%; }
+    .info-page th, .info-page td { padding: 10px 14px; border: 0; }
+    .info-page tr { margin-bottom: 16px; background: var(--color-white); }
+    .info-page td::before { content: attr(data-label); display: block; font-size: .88rem; font-weight: 700; }
+}

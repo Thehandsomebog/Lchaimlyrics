@@ -4,7 +4,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initAnalyticsPreference();
     initAudioPlayers();
+    initBuilderLinks();
     initBriefStarter();
     initSmoothScroll();
     initNavbarScroll();
@@ -18,6 +20,67 @@ document.addEventListener('DOMContentLoaded', () => {
     initThankYouPage();
     initFunnelTracking();
 });
+
+// The release build adds this control only to public, indexable pages.
+// No remote tag, analytics event queue or cookies before an explicit opt-in.
+function initAnalyticsPreference() {
+    const control = document.querySelector('[data-analytics-consent]');
+    if (!control) return;
+    const key = 'lchaimlyrics-analytics';
+    const id = 'G-ND48VMKB6V';
+    const live = ['lchaimlyrics.com', 'www.lchaimlyrics.com'].includes(location.hostname);
+    let loaded = false;
+    const readChoice = () => {
+        try { return localStorage.getItem(key) === 'allow'; }
+        catch { return false; }
+    };
+    const apply = allowed => {
+        control.checked = allowed;
+        if (!live) return;
+        window['ga-disable-' + id] = !allowed;
+        if (!allowed) {
+            if (loaded) {
+                delete window.gtag;
+                for (const pair of document.cookie.split(';')) {
+                    const name = pair.trim().split('=')[0];
+                    if (!/^_ga(?:_[A-Z0-9]+)?$/.test(name)) continue;
+                    for (const domain of ['', '; Domain=lchaimlyrics.com']) {
+                        document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+                    }
+                }
+            }
+            return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        if (loaded) return;
+        loaded = true;
+        window.gtag('consent', 'default', {
+            analytics_storage: 'granted', ad_storage: 'denied',
+            ad_user_data: 'denied', ad_personalization: 'denied'
+        });
+        window.gtag('js', new Date());
+        window.gtag('config', id, {
+            page_location: location.origin + location.pathname, page_referrer: '',
+            allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.append(tag);
+    };
+    control.closest('.analytics-preference').hidden = false;
+    apply(readChoice());
+    control.addEventListener('change', () => {
+        try { localStorage.setItem(key, control.checked ? 'allow' : 'deny'); }
+        catch { /* Current page only if browser storage is disabled. */ }
+        apply(control.checked);
+    });
+    window.addEventListener('storage', event => {
+        if (!event.key || event.key === key) apply(readChoice());
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) apply(readChoice()); });
+}
 
 /** Native playback stays available without JavaScript. Only one recording may play. */
 function initAudioPlayers() {
@@ -333,21 +396,45 @@ function initLyricPreview() {
     const result = box.querySelector('#verse-result');
     const link = box.querySelector('a');
     let version = 0;
-    box.querySelector('button').addEventListener('click', () => {
+    const render = () => {
+        const lang = document.documentElement?.lang || 'en';
         const name = first.value.trim(), where = place.value.trim();
         if (!name || !where) {
-            result.textContent = 'Enter a first name and a place to try a verse.';
+            result.textContent = ({
+                fr: 'Indiquez un prénom et un lieu pour essayer un couplet.',
+                es: 'Escribe un nombre y un lugar para probar una estrofa.',
+                he: 'הזינו שם פרטי ומקום לדוגמה של בית מהשיר.'
+            })[lang] || 'Enter a first name and a place to try a verse.';
             (name ? place : first).focus();
             link.hidden = true;
             return;
         }
         // Use text nodes only. No form action, storage, network call or analytics payload.
-        const drafts = [
+        const drafts = ({
+            fr: [
+                [name + ', on entend encore ton rire', 'Quand on repense à ce lieu, ' + where + '.', 'Ce soir tout le monde reprend', 'Ta mélodie, tout doucement.'],
+                ['Un souvenir de ' + where + ',', 'Une lumière qui ne part pas.', name + ', dès les premières notes,', 'Nos voix s’élèvent avec la tienne.']
+            ],
+            es: [
+                [name + ', aún se oye tu risa', 'Al recordar ' + where + '.', 'Esta noche te cantamos', 'Con mil voces a la vez.'],
+                ['Desde aquel día en ' + where + ',', name + ', nos llenas de luz.', 'Y al sonar la primera nota,', 'Toda la sala canta por ti.']
+            ],
+            he: [
+                [name + ', עוד שומעים את הצחוק שלך', 'כשנזכרים במקום ההוא, ' + where + '.', 'הלילה נשיר לך יחד', 'בקול אחד, במנגינה אחת.'],
+                ['מאז אותו יום ב' + where + ',', name + ', הכנסת אור לחיינו.', 'ועם הצליל הראשון', 'כולנו שרים לך היום.']
+            ]
+        })[lang] || [
             [name + ', we still hear your laughter', 'When we think of ' + where + '.', 'Tonight we sing it back to you,', 'A room of voices, one sweet tune.'],
             ['From ' + where + ' to this very night,', name + ', you’ve filled our days with light.', 'And as the music starts to play,', 'We’ll hold this moment all the way.']
         ];
         result.textContent = drafts[version++ % drafts.length].join('\n');
         link.hidden = false;
+    };
+    box.querySelector('button').addEventListener('click', render);
+    document.addEventListener('homepage-language', () => {
+        if (!result.textContent) return;
+        if (version) version--;
+        render();
     });
 }
 
@@ -355,9 +442,12 @@ function initLyricPreview() {
 const occasionLabels = new Map([
     ['wedding', 'Wedding Simcha'], ['henna', 'Henna'], ['engagement', 'Engagement'],
     ['bar-mitzvah', 'Bar Mitzvah'], ['bat-mitzvah', 'Bat Mitzvah'],
-    ['birthday', 'Birthday'], ['anniversary', 'Anniversary']
+    ['birthday', 'Birthday'], ['anniversary', 'Anniversary'],
+    ['milestone-birthday', 'Milestone birthday'], ['brit', 'Brit'], ['baby-naming', 'Brit'],
+    ['jewish-holiday', 'Jewish holiday'], ['proposal', 'Proposal'], ['memorial', 'Memorial'],
+    ['just-because', 'Just Because']
 ]);
-const voiceLabels = new Map([['male', 'Male Voice'], ['female', 'Female Voice']]);
+const voiceLabels = new Map([['male', 'Male Voice'], ['female', 'Female Voice'], ['duet', 'Duet (Male & Female)']]);
 
 function syncBriefChoices(url) {
     const params = url.searchParams;
@@ -375,6 +465,54 @@ function syncBriefChoices(url) {
     return url;
 }
 
+// Preserve the direct form in HTML. Enhanced links carry only known preferences.
+function initBuilderLinks() {
+    const campaign = referralCode(new URLSearchParams(location.search).get('ref_code'));
+    const page = location.pathname.split('/').pop();
+    const occasions = {
+        'bar-mitzvah-song.html':'bar-mitzvah', 'bat-mitzvah-song.html':'bat-mitzvah',
+        'parent-tribute-song-for-bar-mitzvah.html':'bar-mitzvah',
+        'bat-mitzvah-entrance-song-ideas.html':'bat-mitzvah',
+        'custom-wedding-song.html':'wedding', 'custom-anniversary-song.html':'anniversary',
+        'custom-birthday-song.html':'birthday', 'henna-party-song.html':'henna',
+        'jewish-engagement-song.html':'engagement', 'baby-naming-song.html':'brit',
+        'jewish-holiday-song.html':'jewish-holiday', 'proposal-song.html':'proposal',
+        'memorial-song.html':'memorial', 'milestone-birthday-song.html':'milestone-birthday',
+        'just-because-song.html':'just-because'
+    };
+    const moments = ['Entrance','Montage','Chuppah','First dance','Family tribute','Private gift'];
+    if (page === 'builder.html' || page === 'questionnaire.html') return;
+    document.querySelectorAll('a[href]').forEach(link => {
+        const url = new URL(link.href, location.origin);
+        const form = url.origin === 'https://tally.so' && ['/r/QK7l77','/r/Eq17lA'].includes(url.pathname);
+        const local = url.origin === location.origin;
+        if (!form && !(local && url.pathname === '/builder.html')) {
+            if (campaign && local && (url.pathname.endsWith('-song.html') ||
+                (url.pathname === '/' && location.pathname !== '/'))) {
+                url.searchParams.set('ref_code', campaign);
+                link.href = url.href;
+            }
+            return;
+        }
+        const source = url.searchParams;
+        const next = new URL('/builder.html', location.origin);
+        const prefs = next.searchParams;
+        const occasion = source.get('occasion') || occasions[page];
+        const voice = source.get('vocalist');
+        const moment = source.get('moment_choice');
+        const plan = getSongPlan(source.get('plan'));
+        const ref = campaign || referralCode(source.get('ref_code'));
+        if (occasionLabels.has(occasion)) prefs.set('occasion', occasion);
+        if (voiceLabels.has(voice)) prefs.set('vocalist', voice);
+        if (plan.known) prefs.set('plan', plan.key);
+        if (moments.includes(moment)) prefs.set('moment_choice', moment);
+        if (ref) prefs.set('ref_code', ref);
+        if (url.pathname === '/r/Eq17lA' || source.get('mode') === 'preview') prefs.set('mode', 'preview');
+        link.href = next.href;
+        link.dataset.builderLink = '';
+    });
+}
+
 function initBriefStarter() {
     const starter = document.querySelector('[data-brief-starter]');
     if (!starter) return;
@@ -386,8 +524,6 @@ function initBriefStarter() {
     if (!ctaLink) return;
 
     starter.hidden = false;
-    // Without JavaScript, these links still open the full order form.
-    document.querySelectorAll('[data-start-song]').forEach(link => link.setAttribute('href', '#start'));
     const moments = Array.from(starter.querySelectorAll('[data-moment]'));
     const preview = starter.querySelector('[data-starter-preview]');
     let selectedMoment;
@@ -398,7 +534,8 @@ function initBriefStarter() {
 
     const syncStarter = () => {
         const nextUrl = new URL(baseHref, window.location.origin);
-        nextUrl.searchParams.set('source', 'lchaimlyrics');
+        const hosted = nextUrl.origin === 'https://tally.so';
+        if (hosted) nextUrl.searchParams.set('source', 'lchaimlyrics');
         if (campaign) nextUrl.searchParams.set('ref_code', campaign);
         if (selectedOccasion?.dataset.occasionOption) {
             nextUrl.searchParams.set('occasion', selectedOccasion.dataset.occasionOption);
@@ -408,20 +545,29 @@ function initBriefStarter() {
         } else {
             nextUrl.searchParams.delete('vocalist');
         }
+        // Match the options the builder can honor for this occasion.
+        const occasion = nextUrl.searchParams.get('occasion');
+        moments.forEach(button => {
+            const value = button.dataset.moment;
+            button.hidden = (value === 'Chuppah' && occasion !== 'wedding') ||
+                (value === 'First dance' && !['wedding','henna','engagement','anniversary','proposal'].includes(occasion)) ||
+                (value === 'Entrance' && ['brit','baby-naming','memorial'].includes(occasion));
+            if (button.hidden && selectedMoment === button) {
+                selectedMoment = null;
+                button.setAttribute('aria-pressed', 'false');
+            }
+        });
         if (selectedMoment) nextUrl.searchParams.set('moment_choice', selectedMoment.dataset.moment);
-        if (preview) {
-            const mitzvah = ['bar-mitzvah', 'bat-mitzvah'].includes(nextUrl.searchParams.get('occasion'));
-            preview.hidden = !mitzvah || (selectedMoment?.dataset.moment ?? 'Entrance') !== 'Entrance';
-        }
-        ctaLink.setAttribute('href', syncBriefChoices(nextUrl).toString());
-        document.querySelectorAll('a[href^="https://tally.so/r/QK7l77"]').forEach(link => {
+        if (preview) preview.hidden = false;
+        ctaLink.setAttribute('href', (hosted ? syncBriefChoices(nextUrl) : nextUrl).toString());
+        document.querySelectorAll('a[data-builder-link]').forEach(link => {
             const url = new URL(link.href);
             for (const key of ['occasion','vocalist','moment_choice']) {
                 const value = nextUrl.searchParams.get(key);
                 if (value) url.searchParams.set(key, value);
                 else url.searchParams.delete(key);
             }
-            link.href = syncBriefChoices(url).toString();
+            link.href = url.href;
         });
 
         if (selectedOccasion?.dataset.ctaLabel) {
@@ -429,8 +575,10 @@ function initBriefStarter() {
         }
         if (pageLink && selectedOccasion?.dataset.pageHref && selectedOccasion?.dataset.pageLabel) {
             pageLink.hidden = false;
-            pageLink.setAttribute('href', selectedOccasion.dataset.pageHref);
+            pageLink.setAttribute('href', selectedOccasion.dataset.pageHref + (campaign ? '?ref_code=' + campaign : ''));
             pageLink.textContent = selectedOccasion.dataset.pageLabel;
+            pageLink.setAttribute('data-page-label', selectedOccasion.dataset.pageLabel);
+            window.refreshHomepageLinks?.();
         }
     };
 
@@ -636,8 +784,10 @@ function initFunnelTracking() {
     document.querySelectorAll('a[href]').forEach(link => {
         let destination;
         try { destination = new URL(link.href, window.location.origin); } catch { return; }
-        const isBrief = destination.origin === 'https://tally.so' && destination.pathname === '/r/QK7l77';
-        const isPreview = destination.origin === 'https://tally.so' && destination.pathname === '/r/Eq17lA';
+        const local = destination.origin === window.location.origin && destination.pathname === '/builder.html';
+        const isBrief = local || (destination.origin === 'https://tally.so' && destination.pathname === '/r/QK7l77');
+        const isPreview = (local && destination.searchParams.get('mode') === 'preview') ||
+            (destination.origin === 'https://tally.so' && destination.pathname === '/r/Eq17lA');
         if ((isBrief || isPreview) && campaign) {
             destination.searchParams.set('ref_code', campaign);
             link.href = destination.href;

@@ -364,9 +364,95 @@ function initHomepageLanguageSwitcher() {
 
     // New homepage copy; keep language changes out of English service pages.
     const updatedCopy = [
-        ["What will the room sing when your child walks in?", "Que chanteront les invités à l’entrée de votre enfant ?", "¿Qué cantarán los invitados cuando entre tu hijo o hija?", "מה ישירו האורחים ברגע הכניסה של ילדכם?"],
-        ["Bar & Bat Mitzvah · 10 free previews", "Bar et Bat Mitsva · 10 extraits offerts", "Bar y Bat Mitzvá · 10 muestras gratis", "בר ובת מצווה · 10 דוגמאות בחינם"],
-        ["Share a first name, how to say it and one family memory. We’ll email a private 20-second entrance sample.", "Indiquez un prénom, sa prononciation et un souvenir de famille. Nous vous enverrons un extrait privé de 20 secondes par e-mail.", "Comparte un nombre, su pronunciación y un recuerdo familiar. Te enviaremos por correo una muestra privada de 20 segundos para la entrada.", "שתפו שם פרטי, הגייה וזיכרון משפחתי. נשלח לכם במייל דוגמה פרטית של 20 שניות לשיר הכניסה."],
+        ["More occasions", "Autres occasions", "Más ocasiones", "אירועים נוספים"],
+        ["Gifts and orders", "Cadeaux et commandes", "Regalos y pedidos", "מתנות והזמנות"],
+        ["Give a song voucher", "Offrir un bon cadeau", "Regalar un vale para una canción", "שובר מתנה לשיר"],
+        ["Find your order", "Retrouver votre commande", "Busca tu pedido", "איתור ההזמנה"],
+        ["Compare song services", "Comparer les services", "Comparar servicios", "השוואת שירותים"],
+        ["Studio policies", "Conditions du studio", "Políticas del estudio", "מדיניות הסטודיו"],
+        ["Privacy policy", "Confidentialité", "Privacidad", "פרטיות"],
+        ["Terms of service", "Conditions d’utilisation", "Condiciones de servicio", "תנאי שימוש"],
+        ["Refunds and revisions", "Remboursements et retouches", "Reembolsos y revisiones", "החזרים ותיקונים"],
+        ["Allow optional Google Analytics cookies", "Autoriser les cookies facultatifs de Google Analytics", "Permitir cookies opcionales de Google Analytics", "אישור עוגיות אופציונליות של Google Analytics"],
+        ["Help us measure visits and sample plays. Change this choice here anytime.", "Aidez-nous à compter les visites et les écoutes. Vous pouvez modifier ce choix ici à tout moment.", "Ayúdanos a contar las visitas y reproducciones. Puedes cambiar esta opción aquí cuando quieras.", "עזרו לנו למדוד ביקורים והאזנות. אפשר לשנות את ההעדפה כאן בכל עת."],
+        ["Approve lyrics and pronunciation before recording.","Validez les paroles et la prononciation avant l’enregistrement.","Aprueba la letra y la pronunciación antes de grabar.","אשרו את המילים וההגייה לפני ההקלטה."],
+        ["14-day guarantee","Garantie de 14 jours","Garantía de 14 días","אחריות ל־14 יום"],
+        ["Free 30-second sample","Extrait gratuit de 30 secondes","Muestra gratis de 30 segundos","דוגמה חינם באורך 30 שניות"],
+        ["The homepage and song builder are translated. Guides and external forms are in English.","L’accueil et l’outil de création sont traduits. Les guides et les formulaires externes sont en anglais.","La página de inicio y el creador de canciones están traducidos. Las guías y los formularios externos están en inglés.","עמוד הבית וכלי יצירת השיר מתורגמים. המדריכים והטפסים החיצוניים באנגלית."],
+        ["— Raquel, Wedding Henna","— Raquel, henné de mariage","— Raquel, henna de boda","— רקל, חינה"],
+        ["10 free samples across all occasions","10 extraits offerts, toutes occasions confondues","10 muestras gratis en total para todas las ocasiones","10 דוגמאות חינם בסך הכול לכל סוגי האירועים"],
+        ["What would your story sound like?","Et si votre histoire devenait une chanson ?","¿Cómo sonaría tu historia?","איך יישמע הסיפור שלכם?"],
+        ["Share a first name, how to say it and a favorite memory. We’ll email you a private 30-second sample.","Indiquez un prénom, sa prononciation et un souvenir qui vous est cher. Vous recevrez un extrait privé de 30 secondes par e-mail.","Comparte un nombre, su pronunciación y un recuerdo especial. Recibirás una muestra privada de 30 segundos por correo electrónico.","שתפו שם פרטי, את ההגייה שלו וזיכרון אהוב. נשלח לכם במייל דוגמה פרטית באורך 30 שניות."],
+        ["Chuppah ↗","Houppa ↗","Jupá ↗","חופה ↗"],
+        ["Wedding dance ↗","Danse de mariage ↗","Baile de boda ↗","ריקוד חתונה ↗"],
+        ["Henna ↗","Henné ↗","Henna ↗","חינה ↗"],
+        ["Engagement ↗","Fiançailles ↗","Compromiso ↗","אירוסין ↗"],
+        ["Instrumental demo · 0:20","Démo instrumentale · 0:20","Demo instrumental · 0:20","דוגמה אינסטרומנטלית · 0:20"],
+        ["Bar Mitzvah ↗","Bar Mitsva ↗","Bar Mitzvá ↗","בר מצווה ↗"],
+        ["Bat Mitzvah ↗","Bat Mitsva ↗","Bat Mitzvá ↗","בת מצווה ↗"],
+        ["Optional extras","Options à la carte","Extras opcionales","תוספות לבחירה"],
+        ["Printable lyric PDF","Paroles en PDF à imprimer","Letra en PDF para imprimir","מילים להדפסה בקובץ PDF"],
+        ["Instrumental track","Version instrumentale","Pista instrumental","גרסה אינסטרומנטלית"],
+        ["Second vocal version","Seconde version chantée","Segunda versión vocal","גרסה קולית נוספת"],
+        ["24-hour rush for Essential or Simcha Special","Express 24 h pour Essential ou Simcha Special","Entrega en 24 h para Essential o Simcha Special","מסירה תוך 24 שעות לחבילות Essential או Simcha Special"],
+        ["Photo montage video","Montage vidéo de vos photos","Videomontaje de fotos","סרטון תמונות"],
+        ["Our 14-day guarantee","Notre garantie de 14 jours","Nuestra garantía de 14 días","אחריות ל־14 יום"],
+        ["Review the lyrics and name pronunciations before recording. We fix our mistakes free of charge, outside your revision count.","Validez les paroles et la prononciation des prénoms avant l’enregistrement. Nous corrigeons nos erreurs sans frais et sans déduire de retouche.","Revisa la letra y la pronunciación de los nombres antes de grabar. Corregimos nuestros errores gratis, sin descontar revisiones.","אשרו את המילים והגיית השמות לפני ההקלטה. נתקן טעויות שלנו בחינם ובלי לנצל סבב תיקונים."],
+        ["Contact us within 14 days of delivery. We’ll revise the song first and give you a full refund if you’re still unhappy.","Contactez-nous dans les 14 jours suivant la livraison. Nous retravaillerons la chanson. Si elle ne vous convient toujours pas, nous vous rembourserons intégralement.","Escríbenos dentro de los 14 días posteriores a la entrega. Primero revisaremos la canción. Si aún no te convence, te devolveremos el importe completo.","פנו אלינו תוך 14 יום ממסירת השיר. נבצע קודם תיקון ואם עדיין לא תהיו מרוצים, תקבלו החזר מלא."],
+        ["Read our refund policy","Consulter les conditions de remboursement","Consulta nuestra política de reembolso","למדיניות ההחזרים"],
+        ["Pay securely through Stripe after the brief.","Paiement sécurisé via Stripe après le questionnaire.","Paga de forma segura con Stripe tras el formulario.","תשלום מאובטח דרך Stripe לאחר מילוי השאלון."],
+        ["Payment options vary by device and availability at checkout.","Les modes de paiement varient selon votre appareil et leur disponibilité au moment du règlement.","Las opciones de pago varían según el dispositivo y la disponibilidad al pagar.","אפשרויות התשלום תלויות במכשיר ובזמינות בזמן התשלום."],
+        ["Brit & baby naming","Brit Mila et prénom du bébé","Brit Milá y ceremonia del nombre","ברית וטקס מתן שם"],
+        ["Jewish holidays","Fêtes juives","Fiestas judías","חגי ישראל"],
+        ["Proposals","Demandes en mariage","Propuestas de matrimonio","הצעות נישואין"],
+        ["Milestone birthdays","Anniversaires marquants","Cumpleaños especiales","ימי הולדת עגולים"],
+        ["Memorial songs","Chansons du souvenir","Canciones en memoria","שירי זיכרון"],
+        ["Just because","Pour le plaisir","Porque sí","סתם כך"],
+        ["Review & Receive","Validez et recevez votre chanson","Revisa y recibe","אישור וקבלת השיר"],
+        ["Approve the lyrics and pronunciation. We’ll email your recording privately.","Validez les paroles et la prononciation. Nous vous enverrons l’enregistrement en privé par e-mail.","Aprueba la letra y la pronunciación. Te enviaremos la grabación en privado por correo.","אשרו את המילים וההגייה. נשלח לכם את ההקלטה במייל פרטי."],
+        ["A brit or baby naming","Une Brit Mila ou un prénom de bébé","Brit Milá o ceremonia del nombre","ברית או טקס מתן שם"],
+        ["A holiday host","La personne qui reçoit pour la fête","Quien nos recibe en la fiesta","המארחים בחג"],
+        ["My future spouse","Ma moitié","Mi futura pareja de vida","למי שאיתו או איתה אתחתן"],
+        ["A milestone birthday","Un anniversaire marquant","Un cumpleaños especial","יום הולדת עגול"],
+        ["Someone we remember","Une personne disparue","Alguien que recordamos","לזכר אדם אהוב"],
+        ["Duet","Duo","Dúo","דואט"],
+        ["Try a lyric for free","Essayez un couplet gratuit","Prueba una estrofa gratis","נסו בית לדוגמה בחינם"],
+        ["Try a first name and a favorite place in a sample verse. This template stays in your browser. Your finished lyrics are written from your full story.","Essayez un prénom et un lieu favori dans un couplet. Cet exemple reste dans votre navigateur. Les paroles finales s’inspireront de toute votre histoire.","Prueba un nombre y un lugar especial en una estrofa. Este ejemplo se queda en tu navegador. La letra definitiva nace de tu historia completa.","נסו שם פרטי ומקום אהוב בבית לדוגמה. הדוגמה נשארת בדפדפן שלכם. את השיר המלא נכתוב לפי הסיפור שלכם."],
+        ["First name","Prénom","Nombre","שם פרטי"],
+        ["A special place","Un lieu qui vous est cher","Un lugar especial","מקום מיוחד"],
+        ["Preview lyrics","Voir le couplet","Ver la letra","הצגת המילים"],
+        ["Maya","Maya","Maya","מאיה"],
+        ["the beach in Miami","la plage de Miami","la playa de Miami","חוף הים במיאמי"],
+        ["How does the free sample work?","Comment recevoir l’extrait gratuit ?","¿Cómo funciona la muestra gratis?","איך מקבלים את הדוגמה בחינם?"],
+        ["An adult can request one private 30-second sample per email. We’re accepting ten requests in total across all occasions. A sample does not place an order or reserve a date.","Un adulte peut demander un extrait privé de 30 secondes par adresse e-mail. Nous acceptons dix demandes au total, toutes occasions confondues. Cela ne vaut ni commande ni réservation de date.","Un adulto puede solicitar una muestra privada de 30 segundos por dirección de correo. Aceptamos diez solicitudes en total para todas las ocasiones. La muestra no implica un pedido ni reserva una fecha.","מבוגר יכול לבקש דוגמה פרטית אחת של 30 שניות לכל כתובת מייל. נקבל בסך הכול עשר בקשות לכל סוגי האירועים. בקשה לדוגמה אינה הזמנה ואינה שומרת תאריך."],
+        ["Plan for 48 hours from payment and a complete brief, or 24 hours for priority delivery. Delayed approval and revisions can add time. Contact us before ordering if your date is close.","Prévoyez 48 h après paiement et questionnaire complet, ou 24 h en priorité. Une validation tardive ou des retouches peuvent prolonger ce délai. Contactez-nous avant de commander si la date est proche.","Calcula 48 h desde el pago y el formulario completo, o 24 h para la entrega prioritaria. Las revisiones o una aprobación tardía pueden alargar el plazo. Si queda poco tiempo, escríbenos antes de pedir.","זמן המסירה הוא 48 שעות מרגע התשלום ומילוי השאלון, או 24 שעות במסלול המהיר. עיכוב באישור ותיקונים עשויים להאריך את הזמן. אם המועד קרוב, פנו אלינו לפני ההזמנה."],
+        ["Send one list of changes per round. We correct our mistakes for free without using a revision. Ask about a new style or rewrite before ordering.","Envoyez une liste de changements par tour. Nous corrigeons nos erreurs gratuitement, sans déduire de retouche. Pour un nouveau style ou une réécriture, consultez-nous avant de commander.","Envía una lista de cambios por ronda. Corregimos nuestros errores gratis sin descontar una revisión. Consulta antes de pedir si quieres otro estilo o una nueva letra.","שלחו רשימה אחת של שינויים לכל סבב. נתקן טעויות שלנו בחינם בלי לנצל סבב. לגבי סגנון חדש או כתיבה מחדש, פנו אלינו לפני ההזמנה."],
+        ["You can play the song at your celebration and send it to your DJ. Contact us within 14 days of delivery for a revision and a full refund if you’re still unhappy. For other uses, email","Vous pouvez passer la chanson pendant votre fête et l’envoyer au DJ. Contactez-nous dans les 14 jours suivant la livraison pour une retouche et un remboursement intégral si elle ne vous convient toujours pas. Pour d’autres usages, écrivez à","Puedes poner la canción en tu fiesta y enviársela al DJ. Escríbenos en los 14 días posteriores a la entrega para una revisión y el reembolso completo si aún no te convence. Para otros usos, escribe a","אפשר להשמיע את השיר באירוע ולשלוח לתקליטן. פנו אלינו תוך 14 יום מהמסירה לתיקון ולהחזר מלא אם עדיין לא תהיו מרוצים. לשימושים אחרים כתבו אל"],
+        ["For DJs and planners","Pour les DJ et les organisateurs","Para DJ y organizadores","לתקליטנים ומפיקי אירועים"],
+        ["Planning a simcha? Share our samples with the family. For a venue-ready WAV, choose Simcha Special or L’Dor V’Dor.","Vous préparez une simcha ? Partagez nos extraits avec la famille. Pour un fichier WAV à diffuser en salle, choisissez Simcha Special ou L’Dor V’Dor.","¿Organizas una simjá? Comparte las muestras con la familia. Para un archivo WAV listo para el evento, elige Simcha Special o L’Dor V’Dor.","מתכננים שמחה? שתפו את הדוגמאות עם המשפחה. לקובץ WAV מוכן להשמעה באולם, בחרו בחבילת Simcha Special או L’Dor V’Dor."],
+        ["Get a referral link","Obtenir un lien de parrainage","Obtener un enlace de recomendación","לקבלת קישור להפניה"],
+        ["Share samples on WhatsApp","Partager les extraits sur WhatsApp","Compartir muestras por WhatsApp","שיתוף דוגמאות בוואטסאפ"],
+        ["Choose language","Choisir la langue","Elegir idioma","בחירת שפה"],
+        ["Open navigation menu","Ouvrir le menu","Abrir menú de navegación","פתיחת תפריט"],
+        ["Illustration of newlyweds laughing together under a chuppah","Illustration de jeunes mariés riant sous la houppa","Ilustración de novios riendo bajo la jupá","איור של זוג טרי צוחק מתחת לחופה"],
+        ["Shir HaShirim excerpt","Extrait de Shir HaShirim","Fragmento de Shir HaShirim","קטע משיר השירים"],
+        ["Choose celebration type","Choisissez le type de fête","Elige el tipo de celebración","בחירת סוג האירוע"],
+        ["Song timing","Moment de diffusion","Momento de la canción","מועד השמעת השיר"],
+        ["Choose vocalist preference","Choisissez la voix","Elige el tipo de voz","בחירת סוג קול"],
+        ["Follow us on Facebook","Suivez-nous sur Facebook","Síguenos en Facebook","עקבו אחרינו בפייסבוק"],
+        ["© 2026 L'Chaim Lyrics. All rights reserved.","© 2026 L'Chaim Lyrics. Tous droits réservés.","© 2026 L'Chaim Lyrics. Todos los derechos reservados.","© 2026 L'Chaim Lyrics. כל הזכויות שמורות."],
+        ["Brit & baby naming →","Brit Mila et prénom du bébé →","Brit Milá y ceremonia del nombre →","ברית וטקס מתן שם →"],
+        ["Jewish holidays →","Fêtes juives →","Fiestas judías →","חגי ישראל →"],
+        ["Proposals →","Demandes en mariage →","Propuestas de matrimonio →","הצעות נישואין →"],
+        ["Milestone birthdays →","Anniversaires marquants →","Cumpleaños especiales →","ימי הולדת עגולים →"],
+        ["Memorial songs →","Chansons du souvenir →","Canciones en memoria →","שירי זיכרון →"],
+        ["Just because →","Pour le plaisir →","Porque sí →","סתם כך →"],
+        ["Full song · 4:03","Chanson complète · 4:03","Canción completa · 4:03","שיר מלא · 4:03"],
+        ["Full song · 3:17","Chanson complète · 3:17","Canción completa · 3:17","שיר מלא · 3:17"],
+        ["Full song · 3:40","Chanson complète · 3:40","Canción completa · 3:40","שיר מלא · 3:40"],
+        ["Start My Song, Essential","Créer ma chanson, Essential","Crear mi canción, Essential","יצירת השיר שלי, Essential"],
+        ["Start My Song, Simcha Special","Créer ma chanson, Simcha Special","Crear mi canción, Simcha Special","יצירת השיר שלי, Simcha Special"],
+        ["Start My Song, L’Dor V’Dor","Créer ma chanson, L’Dor V’Dor","Crear mi canción, L’Dor V’Dor","יצירת השיר שלי, L’Dor V’Dor"],
         ["Request a free sample", "Demander un extrait gratuit", "Pedir una muestra gratis", "בקשת דוגמה בחינם"],
         ["One per email while available. No card needed.", "Un extrait par e-mail selon les disponibilités. Sans carte bancaire.", "Una por correo según disponibilidad. Sin tarjeta.", "דוגמה אחת לכתובת מייל, בכפוף לזמינות. ללא כרטיס אשראי."],
         ["An example from the studio", "Exemple du studio", "Ejemplo del estudio", "דוגמה מהסטודיו"],
@@ -374,7 +460,6 @@ function initHomepageLanguageSwitcher() {
         ["Two silver spoons and a Friday-night beat,", "Deux cuillères d’argent, le rythme du vendredi,", "Dos cucharas de plata marcan el compás,", "שתי כפיות כסף, קצב של שבת,"],
         ["Maya, you’ve got the whole room on its feet.", "Maya, toute la salle danse avec toi ce soir !", "¡Maya, toda la sala te sigue el paso!", "מאיה, כל האולם קם בבת אחת."],
         ["5–10 minute brief. Pay once before recording.", "Questionnaire de 5 à 10 minutes. Paiement unique avant l’enregistrement.", "Formulario de 5 a 10 minutos. Un solo pago antes de grabar.", "שאלון של 5–10 דקות. תשלום חד־פעמי לפני ההקלטה."],
-        ["Free Bar or Bat Mitzvah sample", "Extrait gratuit de Bar ou Bat Mitsva", "Muestra gratis de Bar o Bat Mitzvá", "דוגמה בחינם לבר או בת מצווה"],
         ["Who’s the song for?", "À qui s’adresse la chanson ?", "¿Para quién es la canción?", "למי מיועד השיר?"],
         ["Choose a recipient", "Choisissez la personne", "Elige a la persona", "בחרו למי השיר מיועד"],
         ["The wedding couple", "Les mariés", "Los novios", "הזוג שמתחתן"],
@@ -393,10 +478,7 @@ function initHomepageLanguageSwitcher() {
         ["Private gift", "Cadeau privé", "Regalo privado", "מתנה אישית"],
         ["Vocalist preference", "Préférence vocale", "Preferencia de voz", "העדפת קול"],
         ["Continue to my brief", "Passer au questionnaire", "Continuar al formulario", "המשך לשאלון"],
-        ["One payment through Stripe after the brief.", "Paiement unique via Stripe après le questionnaire.", "Un solo pago por Stripe después del formulario.", "תשלום חד־פעמי דרך Stripe אחרי השאלון."],
         ["Check a deadline before ordering", "Vérifier une date avant de commander", "Consulta la fecha antes de pagar", "בדיקת מועד לפני הזמנה"],
-        ["How does the free entrance sample work?", "Comment fonctionne l’extrait d’entrée gratuit ?", "¿Cómo funciona la muestra de entrada gratis?", "איך מקבלים דוגמה לשיר הכניסה?"],
-        ["An adult can request one Bar or Bat Mitzvah sample per email. We take ten requests in total. This separate form does not place an order or reserve a date. For a tight deadline, check with us first.", "Un adulte peut demander un extrait par adresse e-mail pour une Bar ou Bat Mitsva. Nous acceptons dix demandes. Cela ne passe pas commande et ne réserve aucune date. Pour un délai court, contactez-nous.", "Un adulto puede pedir una muestra por correo para Bar o Bat Mitzvá. Aceptamos diez solicitudes. El formulario no crea un pedido ni reserva una fecha. Si queda poco tiempo, consúltanos.", "מבוגר יכול לבקש דוגמה אחת לכל כתובת מייל לבר או בת מצווה. נקבל עשר בקשות בסך הכול. הבקשה אינה הזמנה ואינה שומרת תאריך. אם האירוע קרוב, פנו אלינו תחילה."],
 
         ["Custom Jewish celebration songs", "Chansons pour vos fêtes juives", "Canciones para celebraciones judías", "שירים אישיים לשמחות יהודיות"],
         ["Your family’s story,", "L’histoire de votre famille,", "La historia de tu familia,", "הסיפור המשפחתי שלכם,"],
@@ -430,20 +512,16 @@ function initHomepageLanguageSwitcher() {
         ["How long will my song be?", "Quelle sera la durée du morceau ?", "¿Cuánto durará mi canción?", "מה יהיה אורך השיר?"],
         ["Our full wedding and henna examples run about three to four minutes. If your montage or entrance needs an exact length, include the timing in your brief.", "Nos exemples de mariage et de henné durent environ trois à quatre minutes. Précisez la durée souhaitée pour votre montage ou votre entrée.", "Los ejemplos de boda y henna duran de tres a cuatro minutos. Indica el tiempo exacto si lo necesitas para tu montaje o entrada.", "דוגמאות החתונה והחינה נמשכות כשלוש עד ארבע דקות. ציינו בשאלון את התזמון הדרוש לכניסה או למצגת."],
         ["When does the delivery time start?", "Quand commence le délai ?", "¿Cuándo empieza el plazo?", "מתי מתחיל זמן המסירה?"],
-        ["Plan for 48 hours from payment and a complete brief, or 24 hours for priority delivery. Leave extra time for revisions. Contact us before ordering if your date is close.", "Prévoyez 48 h après paiement et questionnaire complet, ou 24 h en priorité. Ajoutez du temps pour les corrections. Contactez-nous si la date est proche.", "Cuenta 48 horas desde el pago y el formulario completo, o 24 horas con prioridad. Deja tiempo para cambios. Si falta poco, contáctanos antes de pedir.", "הקצו 48 שעות ממילוי השאלון והתשלום, או 24 שעות במסלול המהיר. השאירו זמן לתיקונים. אם האירוע קרוב, פנו אלינו מראש."],
         ["What counts as one revision?", "Que comprend une retouche ?", "¿Qué incluye una revisión?", "מה נחשב סבב תיקונים?"],
-        ["Send one list of requested edits per round, such as a name pronunciation or lyric change. Ask us about a new style or a rewrite before ordering.", "Envoyez une liste par retouche, par exemple un prénom ou une parole à corriger. Consultez-nous pour changer de style ou réécrire la chanson.", "Envía una lista por ronda con cambios de pronunciación o letra. Consulta antes de pedir si quieres otro estilo o una nueva versión.", "שלחו רשימה אחת בכל סבב, למשל תיקון הגייה או מילים. שאלו מראש לגבי שינוי סגנון או כתיבה מחדש."],
         ["How do I request vocals and Hebrew pronunciation?", "Comment choisir la voix et la prononciation ?", "¿Cómo elijo la voz y la pronunciación?", "איך בוחרים קול והגייה בעברית?"],
         ["Choose your preferred voice in the brief. Spell each name as it sounds and mark the stressed syllable, for example, ri-VKA. Tell us about any observance or vocal production requirements before you pay.", "Choisissez la voix et écrivez chaque prénom phonétiquement en précisant l’accent, par exemple ri-VKA. Indiquez vos contraintes avant de payer.", "Elige la voz y escribe cada nombre como suena, con la sílaba tónica en mayúsculas, por ejemplo ri-VKA. Indica requisitos religiosos o vocales antes de pagar.", "בחרו קול בשאלון. ציינו הגייה והטעמה לכל שם, למשל ri-VKA. פרטו דרישות דתיות או קוליות לפני התשלום."],
         ["Can I share my song or request a refund?", "Puis-je partager ma chanson ou demander un remboursement ?", "¿Puedo compartir la canción o solicitar un reembolso?", "האם אפשר לשתף את השיר או לבקש החזר?"],
-        ["You can play the song at your celebration and send it to your DJ. For public posting, commercial use, cancellations or refund questions, email", "Vous pouvez la diffuser à votre fête et la transmettre au DJ. Pour la publication, l’usage commercial, les annulations ou remboursements, contactez", "Puedes reproducirla en la fiesta y enviarla al DJ. Para publicar, usarla comercialmente, cancelar o pedir un reembolso, escribe a", "אפשר להשמיע את השיר באירוע ולשלוח אותו לתקליטן. לפרסום, שימוש מסחרי, ביטולים או החזרים כתבו אל"],
         ["before ordering.", "avant de commander.", "antes de pedir.", "לפני ההזמנה."],
         ['Skip to content', 'Aller au contenu', 'Saltar al contenido', 'דילוג לתוכן'],
         ['A personal song for your Jewish wedding, Bar or Bat Mitzvah, or family celebration. Made from your story, Hebrew names, and favorite memories.', 'Une chanson personnelle pour votre mariage juif, Bar ou Bat Mitzvah, ou fête de famille. Créée à partir de votre histoire, des noms hébreux et de vos souvenirs préférés.', 'Una canción personal para tu boda judía, Bar o Bat Mitzvah o celebración familiar. Creada con tu historia, nombres hebreos y recuerdos favoritos.', 'שיר אישי לחתונה היהודית שלכם, לבר או בת מצווה או לחגיגה משפחתית. מבוסס על הסיפור שלכם, השמות בעברית והזיכרונות האהובים.'],
         ['Hear Customer Songs', 'Écouter les chansons des clients', 'Escuchar canciones de clientes', 'האזינו לשירי לקוחות'],
         ['Packages from $199 USD. Share your story first; pay after the brief.', 'Forfaits à partir de 199 USD. Racontez votre histoire, puis payez après le questionnaire.', 'Paquetes desde 199 USD. Comparte tu historia primero; paga después del cuestionario.', 'חבילות החל מ־199 דולר ארה״ב. קודם משתפים את הסיפור; משלמים אחרי השאלון.'],
         ["— a customer's chuppah song", '— une chanson de houppa créée pour un client', '— una canción de jupá de un cliente', '— שיר חופה שנוצר ללקוח'],
-        ['Only the homepage is translated. Guides and the song brief are in English.', 'Seule la page d’accueil est traduite. Les guides et le questionnaire sont en anglais.', 'Solo la página de inicio está traducida. Las guías y el cuestionario están en inglés.', 'רק דף הבית מתורגם. המדריכים והשאלון ליצירת השיר הם באנגלית.'],
         ['Real customer songs, shared with permission. Hear the range from the chuppah to the dance floor. Your song will be built around your own family and story.', 'De vraies chansons de clients, partagées avec leur accord. De la houppa à la piste de danse, découvrez les possibilités. Votre chanson racontera votre famille et votre histoire.', 'Canciones reales de clientes, compartidas con permiso. Escucha desde la jupá hasta la pista de baile. Tu canción se creará alrededor de tu propia familia e historia.', 'שירים אמיתיים של לקוחות, המשותפים ברשותם. האזינו למגוון מהחופה ועד רחבת הריקודים. השיר שלכם ייבנה סביב המשפחה והסיפור שלכם.'],
         ['Bar Mitzvahs', 'Bar Mitzvahs', 'Bar Mitzvahs', 'בר מצווה'],
         ['Bat Mitzvahs', 'Bat Mitzvahs', 'Bat Mitzvahs', 'בת מצווה'],
@@ -628,7 +706,7 @@ function initHomepageLanguageSwitcher() {
     };
 
     const translateAttributes = (lang, dictionary) => {
-        const attributes = ['alt', 'aria-label', 'title'];
+        const attributes = ['alt', 'aria-label', 'title', 'placeholder'];
         document.querySelectorAll(attributes.map(attribute => `[${attribute}]`).join(',')).forEach(element => {
             if (element.closest('[translate="no"]')) return;
 
@@ -659,6 +737,21 @@ function initHomepageLanguageSwitcher() {
         window.history.replaceState({}, '', nextUrl.toString());
     };
 
+    window.refreshHomepageLinks = () => {
+        const lang = document.documentElement.lang;
+        const page = document.querySelector('[data-starter-page-link]');
+        if (page?.dataset.pageLabel) {
+            const label = page.dataset.pageLabel;
+            page.textContent = translations[lang]?.[label] || label;
+        }
+        document.querySelectorAll('a[data-builder-link]').forEach(link => {
+            const url = new URL(link.href);
+            if (lang === 'en') url.searchParams.delete('lang');
+            else url.searchParams.set('lang', lang);
+            link.href = url.href;
+        });
+    };
+
     const applyLanguage = lang => {
         const normalizedLang = normalizeLanguage(lang);
         const dictionary = translations[normalizedLang] || {};
@@ -680,6 +773,8 @@ function initHomepageLanguageSwitcher() {
 
         translateTextNodes(normalizedLang, dictionary);
         translateAttributes(normalizedLang, dictionary);
+        window.refreshHomepageLinks();
+        document.dispatchEvent(new Event('homepage-language'));
         switchers.forEach(switcher => setSwitcherLanguage(switcher, normalizedLang));
     };
 

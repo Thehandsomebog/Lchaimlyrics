@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Give a family one custom celebration song with an Essential gift voucher. Add a dedication, print a keepsake and let them tell their story.">
+    <meta name="robots" content="noindex,follow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="canonical" href="https://lchaimlyrics.com/voucher.html">
+    <title>Gift a Custom Song | L’Chaim Lyrics</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/voucher.css">
+    <script src="js/service.js" defer></script>
+    <script src="js/gift-qr.js" defer></script>
+    <script src="js/voucher.js" defer></script>
+</head>
+<body class="voucher">
+    <a class="skip-link" href="#main-content">Skip to voucher</a>
+    <header class="gift-top">
+        <a href="/"><img src="/assets/images/logo.png" width="42" height="42" alt="">L’Chaim Lyrics</a>
+        <a href="#redeem" id="code-link" hidden>Have a code?</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <article id="keepsake">
+            <img src="/assets/images/logo.png" width="68" height="68" alt="">
+            <p class="gold-title">L’Chaim Lyrics</p>
+            <h2>A song for <bdi id="to-label">you</bdi></h2>
+            <p id="note-label" dir="auto"></p>
+            <p id="from-label" dir="auto"></p>
+            <p class="includes">One custom Essential song<br>MP3 · One revision</p>
+            <p id="watermark">Design preview · No monetary value</p>
+            <div id="ticket" hidden>
+                <canvas id="voucher-qr" aria-label="Scan to start your song with this code"></canvas>
+                <code id="code-label"></code>
+                <p>Scan or enter your code at lchaimlyrics.com/voucher.html</p>
+                <small>Single use · Subject to verification</small>
+            </div>
+        </article>
+        <div id="voucher-controls">
+            <h1>Give a song.<br>Let them tell the story.</h1>
+            <p id="how">One Essential recording for <strong data-cost="essential">$199.18</strong> before tax. The recipient chooses their occasion, names and music. We email the voucher to you after payment. Extras are separate.</p>
+            <form id="purchase" method="post" autocomplete="off" hidden>
+                <label>Who’s it for?<input type="text" maxlength="120" required id="recipient" dir="auto" placeholder="Maya &amp; Avi"></label>
+                <label>Your name<input type="text" maxlength="120" required id="sender" dir="auto" placeholder="Grandma"></label>
+                <label>Your message (optional)<textarea rows="3" maxlength="200" id="dedication" dir="auto" placeholder="For the two of you, with all my love."></textarea></label>
+                <div id="payment" hidden>
+                    <label>Your delivery email<input id="email" type="email" autocomplete="email" maxlength="200"></label>
+                    <label class="permission"><input type="checkbox" id="agree">I have permission to share these names and agree to the terms and privacy policy.</label>
+                    <button class="btn btn-primary" type="submit">Buy voucher with Stripe</button>
+                </div>
+            </form>
+            <div id="ask">
+                <p>Send the recipient’s first name, your name and a dedication to the studio. We’ll confirm availability and payment by email.</p>
+                <a class="btn btn-primary" href="mailto:hello@lchaimlyrics.com?subject=Essential%20gift%20voucher">Request a voucher by email</a>
+            </div>
+            <div id="deliver" hidden>
+                <a class="btn btn-primary" id="use">Redeem this gift</a>
+                <button class="btn btn-secondary" id="print" type="button">Print or save as PDF</button>
+                <button class="btn btn-secondary" id="copy" type="button">Copy private gift link</button>
+                <input id="manual-link" aria-label="Private gift link" readonly hidden>
+                <p role="status" id="copy-status"></p>
+            </div>
+            <form id="redeem" method="post" autocomplete="off" hidden>
+                <label for="code">Already have a voucher?</label>
+                <div>
+                    <input id="code" type="text" placeholder="Enter your gift code" required pattern="[A-Fa-f0-9]{32}" maxlength="32" title="Enter the 32 characters from your voucher, without spaces." spellcheck="false">
+                    <button type="submit" class="btn btn-secondary">Open</button>
+                </div>
+            </form>
+            <p id="gift-error" role="alert"></p>
+        </div>
+    </main>
+    <footer>
+        <a href="/terms.html" target="_blank" rel="noopener">Terms</a>
+        <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <a href="/refund.html" target="_blank" rel="noopener">Refunds</a>
+        <a href="mailto:hello@lchaimlyrics.com">hello@lchaimlyrics.com</a>
+    </footer>
+</body>
+</html>
