@@ -273,7 +273,7 @@
                     <button type="button" role="menuitem" data-language-option="es"><span aria-hidden="true">🇪🇸</span> Español</button>
                     </div>
                 </div>
-                <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="nav-cta">Start My Song</a>
+                <a data-start-song href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="nav-cta">Start My Song</a>
             </div>
             <button class="nav-toggle" type="button" aria-controls="mobile-navigation" aria-label="Open navigation menu" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -289,7 +289,7 @@
                 <a href="/blog/">Blog</a>
                 <a href="#lyric-preview" data-verse-link hidden>Try lyrics</a>
             </div>
-            <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary nav-mobile-cta">Start My Song</a>
+            <a data-start-song href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary nav-mobile-cta">Start My Song</a>
         </div>
     </nav>
 
@@ -310,12 +310,30 @@
             </div>
         </div>
         <div class="studio-actions">
-            <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary">Start My Song</a>
+            <a data-start-song href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary">Start My Song</a>
             <a href="#pricing" class="studio-link">Compare packages</a>
-            <p>Share your story in 5–10 minutes. Pay after.</p>
+            <p>5–10 minute brief. Pay once before recording.</p>
+            <a class="preview-jump" href="#entrance-preview">Free Bar or Bat Mitzvah sample <span aria-hidden="true">↓</span></a>
             <p class="language-scope-note" data-language-note hidden>Only the homepage is translated. Guides and the song brief are in English.</p>
         </div>
     </header>
+
+    <section class="entrance-preview" id="entrance-preview" aria-labelledby="entrance-title">
+        <div class="container">
+            <div class="entrance-copy">
+                <span class="eyebrow">Bar &amp; Bat Mitzvah · 10 free previews</span>
+                <h2 id="entrance-title">What will the room sing when your child walks in?</h2>
+                <p>Share a first name, how to say it and one family memory. We’ll email a private 20-second entrance sample.</p>
+                <a class="btn btn-primary" href="https://tally.so/r/Eq17lA?ref_code=p01">Request a free sample</a>
+                <small>One per email while available. No card needed.</small>
+            </div>
+            <div class="entrance-example">
+                <strong>An example from the studio</strong>
+                <p>Maya drums on the table with two spoons every Friday night.</p>
+                <div class="entrance-verse">Two silver spoons and a Friday-night beat,<br>Maya, you’ve got the whole room on its feet.</div>
+            </div>
+        </div>
+    </section>
 
     <section class="library" id="listen">
         <div class="container">
@@ -379,7 +397,7 @@
                     <p class="offer-use">Priority delivery</p><p>MP3 + WAV · 5 revisions · 24 hours</p><small>Dedicated support</small>
                     <a href="https://tally.so/r/QK7l77?source=lchaimlyrics&amp;plan=ldor-vdor&amp;package=L%27Dor%20V%27Dor&amp;package_choice=L%27Dor%20V%27Dor%20%C2%B7%20%24389.54" class="btn btn-secondary" aria-label="Start My Song, L’Dor V’Dor">Start My Song</a>
                 </article></div>
-            <p class="compare-note">Choose your package at the end of the brief. <a href="#faq">Questions before you order?</a></p>
+            <p class="compare-note">One payment through Stripe after the brief. <a href="mailto:hello@lchaimlyrics.com?subject=Song%20delivery%20date">Check a deadline before ordering</a></p>
         </div>
     </section>
 
@@ -478,23 +496,34 @@
                 <li><h3>Choose Your Package</h3>Pick a voice, music style and delivery time. Pay securely through Stripe.</li>
                 <li><h3>Receive Your Song</h3>Listen to your private recording and send us your revision notes.</li>
             </ol>
-            <div class="brief-starter" data-brief-starter>
-                <h3>Start Your Simcha Brief</h3>
+            <div class="brief-starter" id="start" data-brief-starter hidden>
+                <h3>Who’s the song for?</h3>
                 <p class="brief-starter-subtitle">Optional preferences. Confirm your choices in the questionnaire before payment.</p>
                 <div class="brief-starter-group">
-                    <span class="brief-starter-label">1. What are you celebrating?</span>
+                    <span class="brief-starter-label">Choose a recipient</span>
                     <div class="brief-chip-row" role="group" aria-label="Choose celebration type">
-                        <button type="button" class="brief-chip" data-occasion-option="wedding" data-cta-label="Start My Song" data-page-href="custom-wedding-song.html" data-page-label="Explore Wedding Songs →" aria-pressed="false">Weddings</button>
-                        <button type="button" class="brief-chip" data-occasion-option="bar-mitzvah" data-cta-label="Start My Song" data-page-href="bar-mitzvah-song.html" data-page-label="Explore Bar Mitzvah Songs →" aria-pressed="false">Bar Mitzvahs</button>
-                        <button type="button" class="brief-chip" data-occasion-option="bat-mitzvah" data-cta-label="Start My Song" data-page-href="bat-mitzvah-song.html" data-page-label="Explore Bat Mitzvah Songs →" aria-pressed="false">Bat Mitzvahs</button>
-                        <button type="button" class="brief-chip" data-occasion-option="henna" data-cta-label="Start My Song" data-page-href="henna-party-song.html" data-page-label="Explore Henna Songs →" aria-pressed="false">Henna Parties</button>
-                        <button type="button" class="brief-chip" data-occasion-option="engagement" data-cta-label="Start My Song" data-page-href="jewish-engagement-song.html" data-page-label="Explore Engagement Songs →" aria-pressed="false">Engagements</button>
-                        <button type="button" class="brief-chip" data-occasion-option="anniversary" data-cta-label="Start My Song" data-page-href="custom-anniversary-song.html" data-page-label="Explore Anniversary Songs →" aria-pressed="false">Anniversaries</button>
-                        <button type="button" class="brief-chip" data-occasion-option="birthday" data-cta-label="Start My Song" data-page-href="custom-birthday-song.html" data-page-label="Explore Birthday Songs →" aria-pressed="false">Birthdays</button>
+                        <button type="button" class="brief-chip" data-occasion-option="wedding" data-cta-label="Start My Song" data-page-href="custom-wedding-song.html" data-page-label="Explore Wedding Songs →" aria-pressed="false">The wedding couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="bar-mitzvah" data-cta-label="Start My Song" data-page-href="bar-mitzvah-song.html" data-page-label="Explore Bar Mitzvah Songs →" aria-pressed="false">A Bar Mitzvah boy</button>
+                        <button type="button" class="brief-chip" data-occasion-option="bat-mitzvah" data-cta-label="Start My Song" data-page-href="bat-mitzvah-song.html" data-page-label="Explore Bat Mitzvah Songs →" aria-pressed="false">A Bat Mitzvah girl</button>
+                        <button type="button" class="brief-chip" data-occasion-option="henna" data-cta-label="Start My Song" data-page-href="henna-party-song.html" data-page-label="Explore Henna Songs →" aria-pressed="false">The henna couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="engagement" data-cta-label="Start My Song" data-page-href="jewish-engagement-song.html" data-page-label="Explore Engagement Songs →" aria-pressed="false">The newly engaged</button>
+                        <button type="button" class="brief-chip" data-occasion-option="anniversary" data-cta-label="Start My Song" data-page-href="custom-anniversary-song.html" data-page-label="Explore Anniversary Songs →" aria-pressed="false">An anniversary couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="birthday" data-cta-label="Start My Song" data-page-href="custom-birthday-song.html" data-page-label="Explore Birthday Songs →" aria-pressed="false">A birthday celebrant</button>
                     </div>
                 </div>
                 <div class="brief-starter-group">
-                    <span class="brief-starter-label">2. Vocalist preference</span>
+                    <span class="brief-starter-label">When will you play it?</span>
+                    <div class="brief-chip-row" role="group" aria-label="Song timing">
+                        <button type="button" class="brief-chip" data-moment="Entrance" aria-pressed="false">Entrance</button>
+                        <button type="button" class="brief-chip" data-moment="Montage" aria-pressed="false">Montage</button>
+                        <button type="button" class="brief-chip" data-moment="Chuppah" aria-pressed="false">Chuppah</button>
+                        <button type="button" class="brief-chip" data-moment="First dance" aria-pressed="false">First dance</button>
+                        <button type="button" class="brief-chip" data-moment="Family tribute" aria-pressed="false">Family tribute</button>
+                        <button type="button" class="brief-chip" data-moment="Private gift" aria-pressed="false">Private gift</button>
+                    </div>
+                </div>
+                <div class="brief-starter-group">
+                    <span class="brief-starter-label">Vocalist preference</span>
                     <div class="brief-chip-row" role="group" aria-label="Choose vocalist preference">
                         <button type="button" class="brief-chip" data-vocalist-option="undecided" aria-pressed="true">Decide in brief</button>
                         <button type="button" class="brief-chip" data-vocalist-option="male" aria-pressed="false">Male Vocalist</button>
@@ -502,7 +531,8 @@
                     </div>
                 </div>
                 <div class="brief-starter-actions">
-                    <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary" data-starter-cta>Start My Song</a>
+                    <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary" data-starter-cta>Continue to my brief</a>
+                    <a class="studio-link" data-starter-preview hidden href="https://tally.so/r/Eq17lA?ref_code=p02">Request a free sample</a>
                     <p>Allow 5–10 minutes to complete</p>
                     <a href="custom-wedding-song.html" class="brief-starter-page-link" data-starter-page-link hidden>Explore Wedding Songs →</a>
                 </div>
@@ -514,7 +544,7 @@
 
     <section class="lyric" id="lyric-preview" lang="en" translate="no" hidden>
         <div class="container">
-            <div><h2>Try a lyric for free</h2><p>Use a first name and a place you remember together. This simple preview stays in your browser.</p></div>
+            <div><h2>Try a lyric for free</h2><p>Try a first name and a favorite place in a sample verse. This template stays in your browser. Your finished lyrics are written from your full story.</p></div>
             <div class="verse">
                 <label>First name<input maxlength="32" autocomplete="off" placeholder="Maya" id="first"></label>
                 <label>A special place<input maxlength="60" autocomplete="off" placeholder="the beach in Miami" id="place"></label>
@@ -531,7 +561,8 @@
             <h2>Frequently Asked Questions</h2>
             <p class="section-subtitle"><a class="studio-link" href="mailto:hello@lchaimlyrics.com">Ask us about your celebration</a></p>
 
-            <div class="faq-grid"><details><summary>How long will my song be?</summary><p>Our full wedding and henna examples run about three to four minutes. If your montage or entrance needs an exact length, include the timing in your brief.</p></details>
+            <div class="faq-grid"><details><summary>How does the free entrance sample work?</summary><p>An adult can request one Bar or Bat Mitzvah sample per email. We take ten requests in total. This separate form does not place an order or reserve a date. For a tight deadline, check with us first.</p></details>
+<details><summary>How long will my song be?</summary><p>Our full wedding and henna examples run about three to four minutes. If your montage or entrance needs an exact length, include the timing in your brief.</p></details>
 <details><summary>When does the delivery time start?</summary><p>Plan for 48 hours from payment and a complete brief, or 24 hours for priority delivery. Leave extra time for revisions. Contact us before ordering if your date is close.</p></details>
 <details><summary>What counts as one revision?</summary><p>Send one list of requested edits per round, such as a name pronunciation or lyric change. Ask us about a new style or a rewrite before ordering.</p></details>
 <details><summary>How do I request vocals and Hebrew pronunciation?</summary><p>Choose your preferred voice in the brief. Spell each name as it sounds and mark the stressed syllable, for example, ri-VKA. Tell us about any observance or vocal production requirements before you pay.</p></details>

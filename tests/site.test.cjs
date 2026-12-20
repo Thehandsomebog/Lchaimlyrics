@@ -334,3 +334,33 @@ test('legacy links pass only valid selections to Tally and never include persona
     const bad = new URLSearchParams('occasion=unknown&vocalist=other&package_choice=changed');
     assert.equal(context.buildQuestionnaireUrl(base, context.getSongPlan(null), bad), base + '?source=lchaimlyrics');
 });
+
+test('preview clicks are distinct from paid briefs and pass only permitted referral codes', () => {
+    for (const [code, expected] of [['d003','d003'], ['person@example.com','p01'], ['r01','r01'], ['p99','p01']]) {
+        let click;
+        const link = {href:'https://tally.so/r/Eq17lA?ref_code=p01',
+            addEventListener(name, handler) { click = handler; }};
+        const {context,events} = runtime({
+            document:{addEventListener(){},querySelectorAll(){return [link];}},
+            window:{location:{origin:'https://lchaimlyrics.com',search:'?ref_code='+code+'&name=PrivateName'}}
+        });
+        context.initFunnelTracking();
+        click();
+        assert.equal(link.href, 'https://tally.so/r/Eq17lA?ref_code='+expected);
+        assert.equal(events.length, 1);
+        assert.equal(events[0][1], 'preview_request_click');
+        assert.equal(events[0][2].placement, expected);
+        assert.doesNotMatch(JSON.stringify(events), /PrivateName|example.com/);
+    }
+});
+
+test('pilot is available on both mitzvah pages, the homepage and two related guides', () => {
+    const pages = require('../config/public-pages.json');
+    const placements = pages.flatMap(file => {
+        const html=fs.readFileSync(path.join(root,file),'utf8');
+        const links=[...html.matchAll(/href="https:\/\/tally\.so\/r\/Eq17lA\?ref_code=(p\d+)"/g)];
+        if (links.length) assert.match(html,/QK7l77|href="\/(bar|bat)-mitzvah-song.html"/);
+        return links.map(m=>m[1]);
+    });
+    assert.deepEqual(placements.sort(), ['p01','p02','p03','p04','p05','p06']);
+});

@@ -5,12 +5,12 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     initAudioPlayers();
+    initBriefStarter();
     initSmoothScroll();
     initNavbarScroll();
     initHowItWorksMotion();
     initMobileNav();
     initLanguageSwitcher();
-    initBriefStarter();
     initLyricPreview();
     initBlogFilters();
     initShareButtons();
@@ -385,6 +385,13 @@ function initBriefStarter() {
     const pageLink = starter.querySelector('[data-starter-page-link]');
     if (!ctaLink) return;
 
+    starter.hidden = false;
+    // Without JavaScript, these links still open the full order form.
+    document.querySelectorAll('[data-start-song]').forEach(link => link.setAttribute('href', '#start'));
+    const moments = Array.from(starter.querySelectorAll('[data-moment]'));
+    const preview = starter.querySelector('[data-starter-preview]');
+    let selectedMoment;
+    const campaign = referralCode(new URLSearchParams(window.location.search).get('ref_code'));
     const baseHref = ctaLink.getAttribute('href') || 'https://tally.so/r/QK7l77?source=lchaimlyrics';
     let selectedOccasion = occasionButtons.find(btn => btn.getAttribute('aria-pressed') === 'true');
     let selectedVocalist = vocalistButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || vocalistButtons[0];
@@ -392,6 +399,7 @@ function initBriefStarter() {
     const syncStarter = () => {
         const nextUrl = new URL(baseHref, window.location.origin);
         nextUrl.searchParams.set('source', 'lchaimlyrics');
+        if (campaign) nextUrl.searchParams.set('ref_code', campaign);
         if (selectedOccasion?.dataset.occasionOption) {
             nextUrl.searchParams.set('occasion', selectedOccasion.dataset.occasionOption);
         }
@@ -400,10 +408,15 @@ function initBriefStarter() {
         } else {
             nextUrl.searchParams.delete('vocalist');
         }
+        if (selectedMoment) nextUrl.searchParams.set('moment_choice', selectedMoment.dataset.moment);
+        if (preview) {
+            const mitzvah = ['bar-mitzvah', 'bat-mitzvah'].includes(nextUrl.searchParams.get('occasion'));
+            preview.hidden = !mitzvah || (selectedMoment?.dataset.moment ?? 'Entrance') !== 'Entrance';
+        }
         ctaLink.setAttribute('href', syncBriefChoices(nextUrl).toString());
         document.querySelectorAll('a[href^="https://tally.so/r/QK7l77"]').forEach(link => {
             const url = new URL(link.href);
-            for (const key of ['occasion','vocalist']) {
+            for (const key of ['occasion','vocalist','moment_choice']) {
                 const value = nextUrl.searchParams.get(key);
                 if (value) url.searchParams.set(key, value);
                 else url.searchParams.delete(key);
@@ -425,6 +438,14 @@ function initBriefStarter() {
         btn.addEventListener('click', () => {
             selectedOccasion = btn;
             occasionButtons.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+            syncStarter();
+        });
+    });
+
+    moments.forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedMoment = selectedMoment === btn ? null : btn;
+            moments.forEach(other => other.setAttribute('aria-pressed', String(other === selectedMoment)));
             syncStarter();
         });
     });
@@ -604,12 +625,31 @@ function highlightSelectedPlan(planKey) {
     });
 }
 
+// Only pass anonymous placement codes. Never copy arbitrary query strings into a brief.
+function referralCode(value) {
+    return /^(?:p0[1-6]|d[0-9]{3}|r01)$/.test(value) ? value : '';
+}
+
 function initFunnelTracking() {
+    const campaign = referralCode(new URLSearchParams(window.location.search).get('ref_code'));
     // Uses the existing GA4 tag; no personal details or complete query strings are sent.
     document.querySelectorAll('a[href]').forEach(link => {
         let destination;
         try { destination = new URL(link.href, window.location.origin); } catch { return; }
         const isBrief = destination.origin === 'https://tally.so' && destination.pathname === '/r/QK7l77';
+        const isPreview = destination.origin === 'https://tally.so' && destination.pathname === '/r/Eq17lA';
+        if ((isBrief || isPreview) && campaign) {
+            destination.searchParams.set('ref_code', campaign);
+            link.href = destination.href;
+        }
+        if (isPreview) {
+            link.addEventListener('click', () => {
+                if (typeof gtag === 'function') gtag('event', 'preview_request_click', {
+                    placement: referralCode(destination.searchParams.get('ref_code')) || 'other'
+                });
+            });
+            return;
+        }
         const isCheckout = destination.origin === 'https://buy.stripe.com' && link.hasAttribute('data-payment-plan');
         if (!isBrief && !isCheckout) return;
         link.addEventListener('click', () => {

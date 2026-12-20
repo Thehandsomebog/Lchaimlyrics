@@ -3012,3 +3012,67 @@ audio {width:100%;max-width:100%}
 [dir=rtl] .faq-grid summary {padding:18px 0 18px 38px}
 [dir=rtl] .faq-grid summary:after {left:6px;right:auto}
 [dir=rtl] .lyric {direction:ltr}
+
+/* The free entrance preview has a separate form and never enters checkout. */
+.entrance-preview {
+    padding: clamp(34px, 5vw, 68px) 0;
+    background: var(--color-primary);
+    color: var(--color-background);
+    scroll-margin-top: 95px;
+}
+.entrance-preview .container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(26px, 5vw, 72px);
+    max-width: 1170px;
+    align-items: center;
+}
+.entrance-copy, .entrance-example { min-width: 0; }
+.entrance-preview .eyebrow, .entrance-example strong {
+    color: var(--color-accent);
+    font: 700 .8rem/1.5 var(--font-body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.entrance-preview h2 {
+    font: 600 clamp(1.95rem, 3.2vw, 2.85rem)/1.16 var(--font-heading);
+    text-align: start;
+    color: inherit;
+    margin: 12px 0 18px;
+}
+.entrance-preview p { color: inherit; font-size: 1.05rem; line-height: 1.55; margin: 0; }
+.entrance-copy .btn { margin: 22px 0 9px; }
+.entrance-copy small { display: block; line-height: 1.5; }
+.entrance-example {
+    padding: clamp(22px, 3vw, 40px);
+    border: 1px solid var(--color-accent);
+    border-radius: 16px 56px 16px 16px;
+    background: rgba(253,251,247,.05);
+}
+.entrance-example p { margin: 12px 0 22px; }
+.entrance-verse {
+    padding-top: 20px;
+    border-top: 1px solid rgba(253,251,247,.3);
+    font: 600 clamp(1.24rem, 1.7vw, 1.55rem)/1.45 var(--font-heading);
+}
+.preview-jump {
+    display: block;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: .98rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.hero-landing .preview-jump { color: inherit; margin: 14px auto 0; }
+.sample-invite { padding: 18px; border-inline-start: 3px solid var(--color-accent); background: var(--color-background); }
+#start { scroll-margin-top: 100px; }
+#start .brief-chip { min-height: 44px; }
+#start .brief-chip:focus-visible, .preview-jump:focus-visible, .entrance-preview a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+@media (max-width: 760px) {
+    .entrance-preview .container { grid-template-columns: minmax(0,1fr); }
+    .entrance-preview .eyebrow { justify-content: flex-start; }
+    .entrance-copy .btn { width: 100%; }
+    .entrance-preview h2 { font-size: 1.85rem; }
+    .entrance-example { border-start-end-radius: 36px; }
+    #start .brief-chip { padding: 8px 12px; font-size: .86rem; }
+}
