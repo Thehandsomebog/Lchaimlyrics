@@ -74,7 +74,7 @@ class Assets(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        for key in ('src', 'data-audio'):
+        for key in ('src', 'data-audio', 'data-cover'):
             if attrs.get(key):
                 self.urls.add(attrs[key])
         if tag == 'link' and attrs.get('href'):

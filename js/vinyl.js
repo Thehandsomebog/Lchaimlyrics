@@ -6,6 +6,7 @@
     const art = find('#lp-art');
     const layers = Object.fromEntries(Array.from(art.querySelectorAll('g[id]'), el => [el.id, el]));
     const cover = layers.jacket.querySelector('text');
+    const sleeve = layers.jacket.querySelector('image');
     const pin = find('.lp-window');
     const intro = find('.lp-copy');
     const cue = find('.lp-down');
@@ -68,9 +69,13 @@
         selected = index;
         tracks.forEach((row,i) => row.classList.toggle('selected',i===selected));
         const track = tracks[selected];
-        const name = track.firstElementChild.textContent.replace('The Cohen Wedding Henna','Cohen Henna');
+        const name = track.querySelector('span').textContent;
         title.textContent = cover.textContent = mini.querySelector('span').textContent = name;
-        cover.setAttribute('font-size',name.length > 15 ? 39 : 44);
+        cover.setAttribute('font-size',name.length > 18 ? 28 : name.length > 15 ? 39 : 44);
+        if (sleeve.getAttribute('href') !== track.dataset.cover) {
+            sleeve.setAttribute('href',track.dataset.cover);
+            if (!reduced.matches) sleeve.animate?.([{opacity:.4},{opacity:1}],{duration:260});
+        }
         type.textContent = track.lastElementChild.textContent;
         audio.dataset.sampleId = track.dataset.audio.split('/').pop().split('.')[0];
         audio.src = track.dataset.audio;
@@ -95,6 +100,16 @@
         audio.play().catch(error => { if (error.name !== 'AbortError') failed(); });
     }
     tracks.forEach((row,i) => row.addEventListener('click',() => play(i)));
+    sleeve.addEventListener('error',() => {
+        const thumbnail = tracks[selected].querySelector('img').getAttribute('src');
+        if (sleeve.getAttribute('href') === tracks[selected].dataset.cover) sleeve.setAttribute('href',thumbnail);
+    });
+    document.querySelectorAll('.record audio').forEach(recording => {
+        recording.addEventListener('play',() => {
+            const index = tracks.findIndex(row => row.dataset.recording === recording.dataset.sampleId);
+            if (index >= 0 && index !== selected) choose(index);
+        });
+    });
     toggle.addEventListener('click',() => play());
     mini.addEventListener('click',() => audio.pause());
     find('#lp-prev').addEventListener('click',() => play((selected+tracks.length-1)%tracks.length));

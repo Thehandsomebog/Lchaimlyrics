@@ -27,7 +27,7 @@ class Page(HTMLParser):
         self.tags.append((tag, a))
         if a.get('id'):
             self.ids.append(a['id'])
-        for key in ('href', 'src', 'data-audio'):
+        for key in ('href', 'src', 'data-audio', 'data-cover'):
             if a.get(key):
                 self.links.append((key, a[key]))
         if tag == 'title':

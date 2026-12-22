@@ -64,7 +64,13 @@
 .in-room #lp-play {background:var(--paper);color:var(--ink)}
 .lp-room {position:absolute;top:18%;left:54.8%;width:38%;color:var(--paper)}
 .home .lp-room h2 {color:inherit;font:italic 400 4.15cqw/1.25 var(--font-heading);letter-spacing:-.035em;text-align:start;margin:0 0 2.4cqw}
-.lp-list button {width:100%;grid-template-columns:1.7em 1fr auto;justify-items:start;text-align:start;font-size:1.42cqw;font-weight:700;min-height:4.73cqw;border-top:1px solid #fdfbf746}
+.lp-list button {width:100%;grid-template-columns:1.55em 3.9cqw minmax(0,1fr) auto;justify-items:start;text-align:start;font-size:1.42cqw;font-weight:700;min-height:4.73cqw;border-top:1px solid #fdfbf746}
+.lp-list img {width:3.1cqw;height:auto;border-radius:6%;display:block}
+.lp-list .selected img {outline:1px solid var(--foil);outline-offset:1px}
+.record-name {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(10px,1.2vw,18px);align-items:center;justify-items:start}
+.record-name img {grid-row:1/3;width:clamp(48px,6vw,68px);height:auto;border-radius:5%}
+.record-name h3 {align-self:end}
+.record-name a {align-self:start}
 .lp-list button small {font-size:.77em;font-weight:400}
 .lp-list button::before {font-size:.62em}
 .lp-list button:hover,.lp-list .selected {color:var(--foil)}
@@ -148,7 +154,8 @@ html:not([lang=en]) .lp-links {font-size:1.08cqw}
     .lp-wave svg {height:7cqw}
     .lp-room {top:45.6%;left:5.5%;width:89%}
     .home .lp-room h2 {font-size:8.55cqw;margin-bottom:4cqw;text-align:center}
-    .lp-list button {font-size:3.85cqw;min-height:12.6cqw}
+    .lp-list img {width:8cqw}
+    .lp-list button {grid-template-columns:1.25em 10.5cqw minmax(0,1fr) auto;font-size:3.85cqw;min-height:12.6cqw}
     .lp-room .lp-links {margin-top:4cqw}
     .lp-room .lp-list small {font-size:2.95cqw}
 }

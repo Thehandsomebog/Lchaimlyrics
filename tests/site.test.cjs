@@ -415,3 +415,17 @@ test('blog preview links reach the correct song builder without exposing arbitra
         assert.doesNotMatch(dest.href,/PRIVATE/);
     }
 });
+
+test('Each song has its own sleeve and the same thumbnail in both players', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const tracks = [...html.matchAll(/<button [^>]*data-recording="([^"]+)"[^>]*data-cover="([^"]+)"[^>]*><img [^>]*src="([^"]+)"/g)];
+    const records = [...html.matchAll(/<div class="record-name"><img [^>]*src="([^"]+)"[^>]*>.*?<\/div>\s*<audio [^>]*data-sample-id="([^"]+)"/g)];
+    assert.equal(records.length, 6);
+    assert.equal(tracks.length, records.length);
+    for (const column of [1, 2, 3]) assert.equal(new Set(tracks.map(t => t[column])).size, tracks.length);
+    for (const [, id, cover, thumb] of tracks) {
+        assert.ok(fs.existsSync(path.join(root, cover)));
+        assert.ok(fs.existsSync(path.join(root, thumb)));
+        assert.equal(records.find(row => row[2] === id)?.[1], thumb);
+    }
+});
