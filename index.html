@@ -223,10 +223,14 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
+    <link rel="preload" as="image" href="/assets/images/song-sleeve.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/images/studio-vinyl.webp">
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css?v=self-hosted-lang">
+
+    <link rel="stylesheet" href="css/vinyl.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -244,9 +248,10 @@
                 <span class="nav-wordmark" translate="no">L’Chaim Lyrics</span>
             </a>
             <ul class="nav-links">
-                <li><a href="#listen">Listen</a></li>
+                <li><a href="#listen">Samples</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="#lyric-preview" data-verse-link hidden>Try lyrics</a></li>
             </ul>
@@ -280,7 +285,7 @@
         </div>
         <div class="nav-mobile-panel" id="mobile-navigation">
             <div class="nav-mobile-links">
-                <a href="#listen">Listen</a>
+                <a href="#listen">Samples</a>
                 <a href="#how-it-works">How It Works</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/blog/">Blog</a>
@@ -292,53 +297,61 @@
 
     <main id="main-content" tabindex="-1">
 
-    <header class="studio" id="hero">
-        <div class="studio-text">
-            <div class="eyebrow">Custom Jewish celebration songs</div>
-            <h1>Your family’s story,<br><em>set to music.</em></h1>
-            <p class="intro">A song for your wedding, Bar or Bat Mitzvah, or family simcha. Made from your memories, Hebrew names and the little details only you know.</p>
-            <p class="byline">From <strong data-cost="essential">$199.18</strong> · 48-hour delivery</p>
-        </div>
-        <div class="studio-art">
-            <img src="assets/images/chuppah.jpg" width="1250" height="833" alt="Illustration of newlyweds laughing together under a chuppah" fetchpriority="high">
-            <div class="featured-track">
-                <div class="track-heading"><strong translate="no">Shir HaShirim</strong><span>Chuppah · 20 sec</span></div>
-                <audio controls preload="none" data-sample-id="chuppah-preview" aria-label="Shir HaShirim excerpt" data-start="67" data-duration="20" src="/assets/audio/Shir%20HaShirim.mp3#t=67,87"></audio>
+    <header id="hero" class="vinyl">
+        <div class="lp-window">
+            <div class="lp-stage">
+                <svg id="lp-art" viewBox="0 0 1440 870" aria-hidden="true" translate="no" direction="ltr">
+                <defs><linearGradient id="foil" x2=".95" y2=".3"><stop stop-color="#b78922"/><stop offset=".35" stop-color="#f5dc85"/><stop offset=".72" stop-color="#D4AF37"/><stop offset="1" stop-color="#f4d577"/></linearGradient><linearGradient id="edge"><stop stop-color="#000" stop-opacity=".42"/><stop offset=".009" stop-color="#fff" stop-opacity=".38"/><stop offset=".018" stop-color="#000" stop-opacity=".14"/><stop offset=".04" stop-color="#fff" stop-opacity="0"/><stop offset=".985" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".21"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop offset=".6" stop-color="#071334" stop-opacity="0"/><stop offset="1" stop-color="#04102b" stop-opacity=".85"/></linearGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="210%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+                <g id="nightfall" ><circle cx="0" cy="0" r="1" fill="#0A2463" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.018" fill="none" stroke="#D4AF37" stroke-width="0.002"/><circle cx="0" cy="0" r="1.055" fill="none" stroke="#D4AF37" stroke-width="0.001"/></g>
+                <g id="staff" ><g ><path d="M-800 614 C-270 470 -200 640 55 713 C410 836 565 692 805 452 S1230 400 1500 172 S1900 30 2200 40" fill="none" stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M-800 614 C-270 470 -200 640 55 723 C410 848 565 706 805 464 S1230 418 1500 182 S1900 30 2200 40" fill="none" stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M-800 614 C-270 470 -200 640 55 733 C410 860 565 720 805 476 S1230 436 1500 192 S1900 30 2200 40" fill="none" stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M-800 614 C-270 470 -200 640 55 743 C410 872 565 734 805 488 S1230 454 1500 202 S1900 30 2200 40" fill="none" stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M-800 614 C-270 470 -200 640 55 753 C410 884 565 748 805 500 S1230 472 1500 212 S1900 30 2200 40" fill="none" stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><g transform="translate(56 734) rotate(19) scale(0.84)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g><g transform="translate(305 798) rotate(10) scale(1.02)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g><g transform="translate(594 665) rotate(-10) scale(0.8)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g><g transform="translate(694 602) rotate(11) scale(1.35)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g><g transform="translate(1284 308) rotate(20) scale(1)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g><g transform="translate(1385 274) rotate(7) scale(1.3)" ><path fill="#D4AF37" d="M0 0v-29q4 7 10 10q7 5 0 14q3 -10 -8 -14V1q-3 7 -12 5q-7 -4 1 -9q6 -3 9 -1Z"/></g></g></g>
+                <g id="sparks" ><g transform="translate(698 235) rotate(0) scale(1)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(721 212) rotate(0) scale(0.46)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(1284 164) rotate(0) scale(1.37)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(1321 191) rotate(0) scale(0.63)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(713 486) rotate(0) scale(0.58)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(1356 615) rotate(0) scale(0.82)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(579 745) rotate(0) scale(0.5)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(68 345) rotate(0) scale(0.46)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(1155 139) rotate(0) scale(0.34)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g></g>
+                <g id="platter" ><circle cx="0" cy="0" r="222" fill="#0A2463" stroke="#D4AF37" stroke-width="1.3"/><circle cx="0" cy="0" r="216" fill="none" stroke="#D4AF37" stroke-width="3"/><circle cx="0" cy="0" r="209" fill="none" stroke="#FDFBF7" stroke-width="0.6"/></g>
+                <g id="record" ><g opacity=".42" filter="url(#blur)"><circle cx="3" cy="16" r="203" fill="#030a1d" stroke="none" stroke-width="1"/></g><image x="-204" y="-204" width="408" height="408" href="/assets/images/studio-vinyl.webp" />
+                <g id="label" ><circle cx="0" cy="0" r="65" fill="url(#foil)" stroke="#0A2463" stroke-width="2"/><circle cx="0" cy="0" r="60" fill="none" stroke="#0A2463" stroke-width="0.8"/><circle cx="0" cy="0" r="57" fill="none" stroke="#0A2463" stroke-width="0.5"/><circle cx="0" cy="0" r="20" fill="none" stroke="#0A2463" stroke-width="0.6"/><circle cx="0" cy="0" r="5" fill="#0A2463" stroke="#FDFBF7" stroke-width="1"/><text x="0" y="-30" font-size="13" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="400" fill="#0A2463" text-anchor="middle" letter-spacing="0">L’Chaim</text><text x="0" y="36" font-size="7" font-family="Lato,sans-serif" font-weight="700" fill="#0A2463" text-anchor="middle" letter-spacing="0">L Y R I C S</text><g transform="translate(39 0) rotate(0) scale(0.63)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#0A2463"/></g><g transform="translate(-39 0) rotate(0) scale(0.63)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#0A2463"/></g></g></g>
+                <g id="jacket" ><g opacity=".38" filter="url(#blur)"><rect x="-199" y="-189" width="410" height="420" rx="4" fill="#030e28" stroke="none"/></g><rect x="-211" y="-208" width="420" height="422" rx="2" fill="#131c39" stroke="none"/><image x="-210" y="-210" width="420" height="420" href="/assets/images/song-sleeve.webp" /><rect x="-210" y="-210" width="420" height="420" rx="0" fill="url(#shade)" stroke="none"/><rect x="-210" y="-210" width="420" height="420" rx="0" fill="url(#edge)" stroke="none"/><text x="0" y="151" font-size="44" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="400" fill="#FDFBF7" text-anchor="middle" letter-spacing="-0.9">Shir HaShirim</text><text x="0" y="182" font-size="11" font-family="Lato,sans-serif" font-weight="700" fill="#FDFBF7" text-anchor="middle" letter-spacing="3.7">L’CHAIM LYRICS</text><path d="M-125 178h32 M91 178h32" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(-135 178) rotate(0) scale(0.39)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g><g transform="translate(135 178) rotate(0) scale(0.39)" ><path d="M0 -14 Q1 -1 10 0 Q1 1 0 14 Q-1 1 -10 0 Q-1 -1 0 -14" fill="#D4AF37"/></g></g>
+                <g id="arm" ><circle cx="0" cy="0" r="31" fill="#0A2463" stroke="#D4AF37" stroke-width="2"/><circle cx="0" cy="0" r="23" fill="url(#foil)" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="18" fill="#0A2463" stroke="none" stroke-width="1"/><path d="M0 -35V195Q0 216 -14 230L-53 269" fill="none" stroke="#091430" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M0 -35V195Q0 216 -14 230L-53 269" fill="none" stroke="url(#foil)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M-2 -35V195Q-2 216 -16 230L-55 269" fill="none" stroke="#FDFBF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/><g transform="translate(-56 272) rotate(45) scale(1)" ><rect x="-12" y="-21" width="24" height="52" rx="5" fill="url(#foil)" stroke="#0A2463"/><rect x="-7" y="-16" width="14" height="26" rx="2" fill="#0A2463" stroke="none"/><circle cx="0" cy="21" r="3" fill="#0A2463" stroke="none" stroke-width="1"/></g><rect x="-16" y="-49" width="32" height="26" rx="3" fill="url(#foil)" stroke="none"/><circle cx="0" cy="0" r="10" fill="url(#foil)" stroke="#0A2463" stroke-width="1"/></g>
+                </svg>
+                <div class="lp-copy">
+                    <div class="lp-eyebrow">Custom Jewish songs</div>
+                    <h1>Your story,<br><em>set to music.</em></h1>
+                    <p>A one-of-a-kind song for your Jewish wedding, Bar or Bat Mitzvah, or any simcha close to your heart.</p>
+                    <div class="lp-links">
+                        <a data-start-song href="/builder.html" class="lp-order">Create my song</a>
+                        <a href="#listen" class="lp-listen"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M2 14v4m4-8v12m4-15v18m4-22v26m4-21v16m4-14v12m4-8v4" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/></svg>Hear samples</a>
+                    </div>
+                </div>
+                <div class="lp-controls" dir="ltr" hidden>
+                    <button type="button" id="lp-play" aria-label="Play sample" aria-pressed="false"></button>
+                    <div class="lp-title" aria-live="polite"><strong translate="no">Shir HaShirim</strong><span>Chuppah</span></div>
+                    <div class="lp-wave">
+                        <svg viewBox="0 0 150 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+                        <input type="range" min="0" max="20" step=".1" value="0" aria-label="Seek in sample">
+                    </div>
+                    <span id="lp-clock">0:20</span>
+                    <button type="button" id="lp-prev" aria-label="Previous sample"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 1 4 10l14 9zM1 1h3v18H1z"/></svg></button>
+                    <button type="button" id="lp-next" aria-label="Next sample"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1l14 9-14 9zM16 1h3v18h-3z"/></svg></button>
+                    <span id="lp-message" role="status"></span>
+                    <audio preload="none" hidden></audio>
+                </div>
+                <div class="lp-room" hidden>
+                    <h2>The listening room</h2>
+                    <div class="lp-list">
+                        <button type="button" data-audio="/assets/audio/chuppah-clip.mp3" aria-pressed="false"><span translate="no" dir="ltr">Shir HaShirim</span><small>Chuppah</small></button>
+                        <button type="button" data-audio="/assets/audio/dance-clip.mp3" aria-pressed="false"><span translate="no" dir="ltr">Mendi &amp; Rivka</span><small>Wedding dance</small></button>
+                        <button type="button" data-audio="/assets/audio/henna-clip.mp3" aria-pressed="false"><span translate="no" dir="ltr">The Cohen Wedding Henna</span><small>Henna</small></button>
+                        <button type="button" data-audio="/assets/audio/bar-entrance.wav" aria-pressed="false"><span translate="no" dir="ltr">Into the Hora</span><small>Bar Mitzvah</small></button>
+                        <button type="button" data-audio="/assets/audio/bat-entrance.wav" aria-pressed="false"><span translate="no" dir="ltr">In Her Own Light</span><small>Bat Mitzvah</small></button>
+                        <button type="button" data-audio="/assets/audio/after-the-toast.wav" aria-pressed="false"><span translate="no" dir="ltr">After the Toast</span><small>Engagement</small></button>
+                    </div>
+                    <div class="lp-links"><a data-start-song href="/builder.html" class="lp-order">Start My Song</a><a href="#recordings">Full recordings ↓</a></div>
+                </div>
+                <a href="#listen" class="lp-down">Scroll to explore</a>
             </div>
-        </div>
-        <div class="studio-actions">
-            <a data-start-song href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary">Start My Song</a>
-            <a href="#pricing" class="studio-link">Compare packages</a>
-            <p>5–10 minute brief. Pay once before recording.</p>
-            <p class="studio-promise">Approve lyrics and pronunciation before recording. <a class="studio-link" href="/refund.html">14-day guarantee</a></p>
-            <a class="preview-jump" href="#entrance-preview">Free 30-second sample <span aria-hidden="true">↓</span></a>
-            <p class="language-scope-note" data-language-note hidden>The homepage and song builder are translated. Guides and external forms are in English.</p>
         </div>
     </header>
-
-    <blockquote class="song-quote">
-        <p>"A celebration of our Miami love story that had everyone at the henna dancing and singing along. It captured our spirits perfectly."</p>
-        <cite>— Raquel, Wedding Henna</cite>
-    </blockquote>
-
-    <section class="entrance-preview" id="entrance-preview" aria-labelledby="entrance-title">
-        <div class="container">
-            <div class="entrance-copy">
-                <span class="eyebrow">10 free samples across all occasions</span>
-                <h2 id="entrance-title">What would your story sound like?</h2>
-                <p>Share a first name, how to say it and a favorite memory. We’ll email you a private 30-second sample.</p>
-                <a class="btn btn-primary" href="https://tally.so/r/Eq17lA?ref_code=p01">Request a free sample</a>
-                <small>One per email while available. No card needed.</small>
-            </div>
-            <div class="entrance-example">
-                <strong>An example from the studio</strong>
-                <p>Maya drums on the table with two spoons every Friday night.</p>
-                <div class="entrance-verse">Two silver spoons and a Friday-night beat,<br>Maya, you’ve got the whole room on its feet.</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="library" id="listen">
+    <button type="button" class="lp-mini" hidden aria-label="Pause sample">Ⅱ <span translate="no"></span></button>
+    <section class="library" id="recordings">
+        <div id="listen" tabindex="-1"></div>
         <div class="container">
             <h2>Listen by Celebration</h2>
             <p class="section-subtitle">Customer songs shared with permission, plus three instrumental demos.</p>
@@ -373,6 +386,97 @@
                     <audio controls preload="none" data-sample-id="bat-entrance" aria-label="In Her Own Light" src="/assets/audio/bat-entrance.wav"></audio>
                     <small>Instrumental demo · 0:20</small>
                 </article></div>
+        </div>
+    </section>
+
+    <div class="lp-benefits">
+        <a href="#pricing">From <strong data-cost="essential">$199.18</strong> · 48-hour delivery</a>
+        <a href="/refund.html">14-day guarantee</a>
+        <a href="#entrance-preview">Free 30-second sample</a>
+        <p class="language-scope-note" data-language-note hidden>The homepage and song builder are translated. Guides and external forms are in English.</p>
+    </div>
+    <blockquote class="song-quote">
+        <p>"A celebration of our Miami love story that had everyone at the henna dancing and singing along. It captured our spirits perfectly."</p>
+        <cite>— Raquel, Wedding Henna</cite>
+    </blockquote>
+
+    <section class="entrance-preview" id="entrance-preview" aria-labelledby="entrance-title">
+        <div class="container">
+            <div class="entrance-copy">
+                <span class="eyebrow">10 free samples across all occasions</span>
+                <h2 id="entrance-title">What would your story sound like?</h2>
+                <p>Share a first name, how to say it and a favorite memory. We’ll email you a private 30-second sample.</p>
+                <a class="btn btn-primary" href="https://tally.so/r/Eq17lA?ref_code=p01">Request a free sample</a>
+                <small>One per email while available. No card needed.</small>
+            </div>
+            <div class="entrance-example">
+                <strong>An example from the studio</strong>
+                <p>Maya drums on the table with two spoons every Friday night.</p>
+                <div class="entrance-verse">Two silver spoons and a Friday-night beat,<br>Maya, you’ve got the whole room on its feet.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <svg class="lp-melody" viewBox="0 0 1100 86" aria-hidden="true">
+                <path pathLength="1" d="M0 47 Q98 -6 183 35 T555 38 T917 45 Q1010 80 1100 33" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                <g fill="#D4AF37"><ellipse rx="10" ry="7" transform="rotate(-22)"/><path d="M6 0v-37l17 9v6L9 -29V0Z"/></g>
+            </svg>
+            <ol class="process-steps">
+                <li><h3>Share Your Story</h3>Tell us who the song is for, how to say their name and one favorite memory.</li>
+                <li><h3>Choose Your Package</h3>Pick a voice, music style and delivery time. Pay securely through Stripe.</li>
+                <li><h3>Review &amp; Receive</h3>Approve the lyrics and pronunciation. We’ll email your recording privately.</li>
+            </ol>
+            <div class="brief-starter" id="start" data-brief-starter hidden>
+                <h3>Who’s the song for?</h3>
+                <p class="brief-starter-subtitle">Optional preferences. Confirm your choices in the questionnaire before payment.</p>
+                <div class="brief-starter-group">
+                    <span class="brief-starter-label">Choose a recipient</span>
+                    <div class="brief-chip-row" role="group" aria-label="Choose celebration type">
+                        <button type="button" class="brief-chip" data-occasion-option="wedding" data-cta-label="Start My Song" data-page-href="custom-wedding-song.html" data-page-label="Explore Wedding Songs →" aria-pressed="false">The wedding couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="bar-mitzvah" data-cta-label="Start My Song" data-page-href="bar-mitzvah-song.html" data-page-label="Explore Bar Mitzvah Songs →" aria-pressed="false">A Bar Mitzvah boy</button>
+                        <button type="button" class="brief-chip" data-occasion-option="bat-mitzvah" data-cta-label="Start My Song" data-page-href="bat-mitzvah-song.html" data-page-label="Explore Bat Mitzvah Songs →" aria-pressed="false">A Bat Mitzvah girl</button>
+                        <button type="button" class="brief-chip" data-occasion-option="henna" data-cta-label="Start My Song" data-page-href="henna-party-song.html" data-page-label="Explore Henna Songs →" aria-pressed="false">The henna couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="engagement" data-cta-label="Start My Song" data-page-href="jewish-engagement-song.html" data-page-label="Explore Engagement Songs →" aria-pressed="false">The newly engaged</button>
+                        <button type="button" class="brief-chip" data-occasion-option="anniversary" data-cta-label="Start My Song" data-page-href="custom-anniversary-song.html" data-page-label="Explore Anniversary Songs →" aria-pressed="false">An anniversary couple</button>
+                        <button type="button" class="brief-chip" data-occasion-option="birthday" data-cta-label="Start My Song" data-page-href="custom-birthday-song.html" data-page-label="Explore Birthday Songs →" aria-pressed="false">A birthday celebrant</button>
+                        <button type="button" class="brief-chip" data-occasion-option="brit" data-page-href="baby-naming-song.html" data-page-label="Brit &amp; baby naming →" aria-pressed="false">A brit or baby naming</button>
+                        <button type="button" class="brief-chip" data-occasion-option="jewish-holiday" data-page-href="jewish-holiday-song.html" data-page-label="Jewish holidays →" aria-pressed="false">A holiday host</button>
+                        <button type="button" class="brief-chip" data-occasion-option="proposal" data-page-href="proposal-song.html" data-page-label="Proposals →" aria-pressed="false">My future spouse</button>
+                        <button type="button" class="brief-chip" data-occasion-option="milestone-birthday" data-page-href="milestone-birthday-song.html" data-page-label="Milestone birthdays →" aria-pressed="false">A milestone birthday</button>
+                        <button type="button" class="brief-chip" data-occasion-option="memorial" data-page-href="memorial-song.html" data-page-label="Memorial songs →" aria-pressed="false">Someone we remember</button>
+                        <button type="button" class="brief-chip" data-occasion-option="just-because" data-page-href="just-because-song.html" data-page-label="Just because →" aria-pressed="false">Just because</button>
+                    </div>
+                </div>
+                <div class="brief-starter-group">
+                    <span class="brief-starter-label">When will you play it?</span>
+                    <div class="brief-chip-row" role="group" aria-label="Song timing">
+                        <button type="button" class="brief-chip" data-moment="Entrance" aria-pressed="false">Entrance</button>
+                        <button type="button" class="brief-chip" data-moment="Montage" aria-pressed="false">Montage</button>
+                        <button type="button" class="brief-chip" data-moment="Chuppah" aria-pressed="false">Chuppah</button>
+                        <button type="button" class="brief-chip" data-moment="First dance" aria-pressed="false">First dance</button>
+                        <button type="button" class="brief-chip" data-moment="Family tribute" aria-pressed="false">Family tribute</button>
+                        <button type="button" class="brief-chip" data-moment="Private gift" aria-pressed="false">Private gift</button>
+                    </div>
+                </div>
+                <div class="brief-starter-group">
+                    <span class="brief-starter-label">Vocalist preference</span>
+                    <div class="brief-chip-row" role="group" aria-label="Choose vocalist preference">
+                        <button type="button" class="brief-chip" data-vocalist-option="undecided" aria-pressed="true">Decide in brief</button>
+                        <button type="button" class="brief-chip" data-vocalist-option="male" aria-pressed="false">Male Vocalist</button>
+                        <button type="button" class="brief-chip" data-vocalist-option="female" aria-pressed="false">Female Vocalist</button>
+                        <button type="button" class="brief-chip" data-vocalist-option="duet" aria-pressed="false">Duet</button>
+                    </div>
+                </div>
+                <div class="brief-starter-actions">
+                    <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary" data-starter-cta>Continue to my brief</a>
+                    <a class="studio-link" data-starter-preview hidden href="https://tally.so/r/Eq17lA?ref_code=p02">Request a free sample</a>
+                    <p>Allow 5–10 minutes to complete</p>
+                    <a href="custom-wedding-song.html" class="brief-starter-page-link" data-starter-page-link hidden>Explore Wedding Songs →</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -517,67 +621,6 @@
 
 
 
-    <section class="process" id="how-it-works">
-        <div class="container">
-            <h2>How It Works</h2>
-            <ol class="process-steps">
-                <li><h3>Share Your Story</h3>Tell us who the song is for, how to say their name and one favorite memory.</li>
-                <li><h3>Choose Your Package</h3>Pick a voice, music style and delivery time. Pay securely through Stripe.</li>
-                <li><h3>Review &amp; Receive</h3>Approve the lyrics and pronunciation. We’ll email your recording privately.</li>
-            </ol>
-            <div class="brief-starter" id="start" data-brief-starter hidden>
-                <h3>Who’s the song for?</h3>
-                <p class="brief-starter-subtitle">Optional preferences. Confirm your choices in the questionnaire before payment.</p>
-                <div class="brief-starter-group">
-                    <span class="brief-starter-label">Choose a recipient</span>
-                    <div class="brief-chip-row" role="group" aria-label="Choose celebration type">
-                        <button type="button" class="brief-chip" data-occasion-option="wedding" data-cta-label="Start My Song" data-page-href="custom-wedding-song.html" data-page-label="Explore Wedding Songs →" aria-pressed="false">The wedding couple</button>
-                        <button type="button" class="brief-chip" data-occasion-option="bar-mitzvah" data-cta-label="Start My Song" data-page-href="bar-mitzvah-song.html" data-page-label="Explore Bar Mitzvah Songs →" aria-pressed="false">A Bar Mitzvah boy</button>
-                        <button type="button" class="brief-chip" data-occasion-option="bat-mitzvah" data-cta-label="Start My Song" data-page-href="bat-mitzvah-song.html" data-page-label="Explore Bat Mitzvah Songs →" aria-pressed="false">A Bat Mitzvah girl</button>
-                        <button type="button" class="brief-chip" data-occasion-option="henna" data-cta-label="Start My Song" data-page-href="henna-party-song.html" data-page-label="Explore Henna Songs →" aria-pressed="false">The henna couple</button>
-                        <button type="button" class="brief-chip" data-occasion-option="engagement" data-cta-label="Start My Song" data-page-href="jewish-engagement-song.html" data-page-label="Explore Engagement Songs →" aria-pressed="false">The newly engaged</button>
-                        <button type="button" class="brief-chip" data-occasion-option="anniversary" data-cta-label="Start My Song" data-page-href="custom-anniversary-song.html" data-page-label="Explore Anniversary Songs →" aria-pressed="false">An anniversary couple</button>
-                        <button type="button" class="brief-chip" data-occasion-option="birthday" data-cta-label="Start My Song" data-page-href="custom-birthday-song.html" data-page-label="Explore Birthday Songs →" aria-pressed="false">A birthday celebrant</button>
-                        <button type="button" class="brief-chip" data-occasion-option="brit" data-page-href="baby-naming-song.html" data-page-label="Brit &amp; baby naming →" aria-pressed="false">A brit or baby naming</button>
-                        <button type="button" class="brief-chip" data-occasion-option="jewish-holiday" data-page-href="jewish-holiday-song.html" data-page-label="Jewish holidays →" aria-pressed="false">A holiday host</button>
-                        <button type="button" class="brief-chip" data-occasion-option="proposal" data-page-href="proposal-song.html" data-page-label="Proposals →" aria-pressed="false">My future spouse</button>
-                        <button type="button" class="brief-chip" data-occasion-option="milestone-birthday" data-page-href="milestone-birthday-song.html" data-page-label="Milestone birthdays →" aria-pressed="false">A milestone birthday</button>
-                        <button type="button" class="brief-chip" data-occasion-option="memorial" data-page-href="memorial-song.html" data-page-label="Memorial songs →" aria-pressed="false">Someone we remember</button>
-                        <button type="button" class="brief-chip" data-occasion-option="just-because" data-page-href="just-because-song.html" data-page-label="Just because →" aria-pressed="false">Just because</button>
-                    </div>
-                </div>
-                <div class="brief-starter-group">
-                    <span class="brief-starter-label">When will you play it?</span>
-                    <div class="brief-chip-row" role="group" aria-label="Song timing">
-                        <button type="button" class="brief-chip" data-moment="Entrance" aria-pressed="false">Entrance</button>
-                        <button type="button" class="brief-chip" data-moment="Montage" aria-pressed="false">Montage</button>
-                        <button type="button" class="brief-chip" data-moment="Chuppah" aria-pressed="false">Chuppah</button>
-                        <button type="button" class="brief-chip" data-moment="First dance" aria-pressed="false">First dance</button>
-                        <button type="button" class="brief-chip" data-moment="Family tribute" aria-pressed="false">Family tribute</button>
-                        <button type="button" class="brief-chip" data-moment="Private gift" aria-pressed="false">Private gift</button>
-                    </div>
-                </div>
-                <div class="brief-starter-group">
-                    <span class="brief-starter-label">Vocalist preference</span>
-                    <div class="brief-chip-row" role="group" aria-label="Choose vocalist preference">
-                        <button type="button" class="brief-chip" data-vocalist-option="undecided" aria-pressed="true">Decide in brief</button>
-                        <button type="button" class="brief-chip" data-vocalist-option="male" aria-pressed="false">Male Vocalist</button>
-                        <button type="button" class="brief-chip" data-vocalist-option="female" aria-pressed="false">Female Vocalist</button>
-                        <button type="button" class="brief-chip" data-vocalist-option="duet" aria-pressed="false">Duet</button>
-                    </div>
-                </div>
-                <div class="brief-starter-actions">
-                    <a href="https://tally.so/r/QK7l77?source=lchaimlyrics" class="btn btn-primary" data-starter-cta>Continue to my brief</a>
-                    <a class="studio-link" data-starter-preview hidden href="https://tally.so/r/Eq17lA?ref_code=p02">Request a free sample</a>
-                    <p>Allow 5–10 minutes to complete</p>
-                    <a href="custom-wedding-song.html" class="brief-starter-page-link" data-starter-page-link hidden>Explore Wedding Songs →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
     <section class="lyric" id="lyric-preview" hidden>
         <div class="container">
             <div><h2>Try a lyric for free</h2><p>Try a first name and a favorite place in a sample verse. This template stays in your browser. Your finished lyrics are written from your full story.</p></div>
@@ -669,7 +712,7 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <a href="#listen">Listen</a>
+                    <a href="#listen">Samples</a>
                     <a href="#how-it-works">How It Works</a>
                     <a href="#pricing">Pricing</a>
                     <a href="/blog/">Blog</a>
@@ -700,5 +743,6 @@
 
     <script src="js/languages.js?v=site-review" defer></script>
     <script src="js/main.js?v=self-hosted-lang" defer></script>
+    <script src="js/vinyl.js" defer></script>
 </body>
 </html>
