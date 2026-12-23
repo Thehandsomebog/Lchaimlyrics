@@ -429,3 +429,39 @@ test('Each song has its own sleeve and the same thumbnail in both players', () =
         assert.equal(records.find(row => row[2] === id)?.[1], thumb);
     }
 });
+
+test('Mitzvah landing pages preserve the selected moment and occasion in the song builder', () => {
+    const {initialState} = require('../js/builder.js');
+    for (const moment of ['Montage','Entrance']) {
+        const name = 'mitzvah-' + moment.toLowerCase() + '-songs.html';
+        const html = fs.readFileSync(path.join(root, name), 'utf8');
+        const links = [...html.matchAll(/href="\/builder.html\?([^"]+)"/g)];
+        const choices = links.map(([, query]) => initialState('?' + query.replaceAll('&amp;', '&')));
+        assert.deepEqual(choices.map(s => [s.occasion, s.moment, s.mode]), [
+            ['bar-mitzvah', moment, 'order'], ['bat-mitzvah', moment, 'order'], ['', moment, 'preview']
+        ]);
+        for (const file of ['index.html', 'bar-mitzvah-song.html', 'bat-mitzvah-song.html']) {
+            assert.ok(fs.readFileSync(path.join(root, file), 'utf8').includes('href="/' + name + '"'));
+        }
+    }
+});
+
+test('Timing tools update minutes, cue points and invalid entries locally', () => {
+    const script = fs.readFileSync(path.join(root,'js/mitzvah-timing.js'), 'utf8');
+    for (const [timing,values,result] of [
+        ['montage', [100,3,9], '5:09 estimated runtime'],
+        ['entrance', [5,12,45], 'Doors at 0:05 · Dance floor at 0:17 · Next track at 1:02']
+    ]) {
+        const inputs = values.map(valueAsNumber => ({valueAsNumber,validity:{valid:true}}));
+        const output = {};
+        let update;
+        const planner = {dataset:{timing},hidden:true,querySelectorAll:()=>inputs,querySelector:()=>output,
+            addEventListener(type,handler) {assert.equal(type,'input'); update=handler;}};
+        vm.runInNewContext(script,{document:{querySelector:()=>planner}});
+        assert.equal(planner.hidden,false);
+        assert.equal(output.textContent,result);
+        inputs[0].validity.valid=false;
+        update();
+        assert.match(output.textContent,/whole number/);
+    }
+});
