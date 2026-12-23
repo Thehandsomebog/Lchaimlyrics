@@ -1,12 +1,12 @@
-/* Mitzvah song pages */
-.mitzvah {--ink:#0A2463;--gold:#D4AF37;--paper:#FDFBF7;color:var(--ink);background:var(--paper)}
-.mitzvah main {padding-top:80px}
-.mitzvah main :is(h1,h2,h3) {letter-spacing:-.032em;text-align:left;text-wrap:balance}
-.mitzvah main h2 {font-size:clamp(2rem,3.4vw,3rem);line-height:1.12;margin:14px 0 18px}
-.mitzvah main p {max-width:56ch;font-size:1.08rem}
-.mitzvah main a:not(.song-button) {text-decoration:underline;text-underline-offset:.23em;font-weight:700}
-.mitzvah main a:hover {text-decoration-color:var(--gold)}
-.mitzvah main :focus-visible {outline:3px solid var(--gold);outline-offset:4px}
+/* Shared Mitzvah and wedding song pages */
+:is(.mitzvah,.wedding) {--ink:#0A2463;--gold:#D4AF37;--paper:#FDFBF7;color:var(--ink);background:var(--paper)}
+:is(.mitzvah,.wedding) main {padding-top:80px}
+:is(.mitzvah,.wedding) main :is(h1,h2,h3) {letter-spacing:-.032em;text-align:left;text-wrap:balance}
+:is(.mitzvah,.wedding) main h2 {font-size:clamp(2rem,3.4vw,3rem);line-height:1.12;margin:14px 0 18px}
+:is(.mitzvah,.wedding) main p {max-width:56ch;font-size:1.08rem}
+:is(.mitzvah,.wedding) main a:not(.song-button) {text-decoration:underline;text-underline-offset:.23em;font-weight:700}
+:is(.mitzvah,.wedding) main a:hover {text-decoration-color:var(--gold)}
+:is(.mitzvah,.wedding) main :focus-visible {outline:3px solid var(--gold);outline-offset:4px}
 .song-grid {max-width:1210px;margin:auto;display:grid;grid-template-columns:1.09fr 1fr;align-items:center;gap:6%;padding:clamp(54px,6vw,86px) 5%}
 .song-intro h1 {font-size:clamp(2.65rem,4.9vw,4.5rem);line-height:1.07;margin:18px 0 22px}
 .song-intro h1 em {display:block;font-weight:400}
@@ -14,7 +14,7 @@
 .song-actions {display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin:26px 0 12px}
 .song-button {display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:12px 23px;background:var(--ink);color:var(--paper);border-radius:99px;font-weight:700;line-height:1.35}
 .song-button:hover {box-shadow:0 0 0 3px var(--gold)}
-.mitzvah main .song-price {font-size:.95rem}
+:is(.mitzvah,.wedding) main .song-price {font-size:.95rem}
 .song-grid figure {min-width:0;width:100%;max-width:480px;margin:auto}
 .song-jacket {position:relative;width:100%;margin:3% 0 7%;isolation:isolate}
 .song-jacket img {display:block;width:77%}
@@ -26,8 +26,8 @@
 .song-grid figcaption strong {font:600 1.36rem var(--font-heading)}
 .song-grid figcaption span {font-size:.9rem}
 .song-grid audio {width:100%}
-.mitzvah .song-plan {padding:0;background:var(--ink);color:var(--paper)}
-.mitzvah .song-plan h2 {color:inherit}
+:is(.mitzvah,.wedding) .song-plan {padding:0;background:var(--ink);color:var(--paper)}
+:is(.mitzvah,.wedding) .song-plan h2 {color:inherit}
 .song-plan .eyebrow {color:var(--gold)}
 .song-clock {border-block:1px solid #d4af3780;padding:22px 0}
 .song-clock label {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;font-weight:700}
@@ -35,23 +35,23 @@
 .song-clock input {width:88px;flex:none;min-height:44px;padding:6px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid transparent;text-align:center;font:700 1.1rem var(--font-body)}
 .song-clock input:invalid {border-color:var(--gold)}
 .song-clock output {display:block;color:var(--gold);font:700 1.28rem/1.45 var(--font-body);font-variant-numeric:tabular-nums;margin-top:20px;text-wrap:balance}
-.mitzvah .song-clock p {font-size:.94rem;margin-top:10px}
+:is(.mitzvah,.wedding) .song-clock p {font-size:.94rem;margin-top:10px}
 .song-note blockquote {font:italic 400 clamp(1.5rem,2.45vw,2.2rem)/1.42 var(--font-heading);margin:22px 0 14px}
 .song-note ul {margin:0 0 18px}
 .song-note li {border-top:1px solid #0a246329;padding:12px 0;line-height:1.53}
-.mitzvah .song-finish {max-width:1090px;margin:0 auto;border-top:1px solid var(--gold);padding:50px 5% 70px;text-align:center}
-.mitzvah .song-finish h2 {text-align:center}
+:is(.mitzvah,.wedding) .song-finish {max-width:1090px;margin:0 auto;border-top:1px solid var(--gold);padding:50px 5% 70px;text-align:center}
+:is(.mitzvah,.wedding) .song-finish h2 {text-align:center}
 .song-finish p {margin:0 auto}
 .song-finish .song-actions {justify-content:center;margin-bottom:22px}
 .song-button.alt {background:var(--gold);color:var(--ink)}
 @media(max-width:800px) {
-    .mitzvah main {padding-top:76px}
+    :is(.mitzvah,.wedding) main {padding-top:76px}
     .song-grid {grid-template-columns:1fr;gap:34px;padding:42px 6%}
     .song-grid figure {max-width:380px}
     .song-jacket {width:84%;margin:2% auto 8%}
     .song-intro h1 {font-size:clamp(2.2rem,8.9vw,3.5rem);margin:12px 0 16px}
     .song-actions {margin-top:20px;gap:14px 20px}
-    .mitzvah main p {font-size:1rem}
+    :is(.mitzvah,.wedding) main p {font-size:1rem}
     .song-button {padding:12px 18px}
 }
 @media(max-width:480px) {
@@ -65,3 +65,14 @@
     html {scroll-behavior:auto}
     .song-jacket img:first-child {animation:none}
 }
+
+.wedding .song-grid .wedding-hub {display:inline-block;font-size:.92rem;margin-top:14px}
+.wedding .song-plan a {display:inline-block;margin-top:14px}
+.wedding .song-grid .eyebrow {text-align:left}
+.wedding .song-jacket {max-width:420px;margin-inline:auto}
+.wedding #demo {scroll-margin-top:100px}
+@media (max-width:480px) {
+    .wedding .song-grid .wedding-hub {display:block;text-align:center}
+}
+.wedding .song-clock #units {margin:0 0 16px}
+.wedding .song-finish p + p {margin-top:12px}

@@ -13,6 +13,12 @@
         const [first, second, extra] = inputs.map(input => input.valueAsNumber);
         if (planner.dataset.timing === 'montage') {
             output.textContent = clock(first * second + extra) + ' estimated runtime';
+        } else if (planner.dataset.timing === 'ceremony') {
+            output.textContent = 'First step at ' + clock(first) + ' · Chuppah at ' + clock(first + second) +
+                ' · Music ends at ' + clock(first + second + extra);
+        } else if (planner.dataset.timing === 'reception') {
+            output.textContent = 'First dance at ' + clock(first) + ' · Invite guests at ' + clock(first + second) +
+                ' · Next track at ' + clock(first + second + extra);
         } else {
             output.textContent = 'Doors at ' + clock(first) + ' · Dance floor at ' + clock(first + second) +
                 ' · Next track at ' + clock(first + second + extra);

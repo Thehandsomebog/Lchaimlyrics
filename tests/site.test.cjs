@@ -450,6 +450,8 @@ test('Timing tools update minutes, cue points and invalid entries locally', () =
     const script = fs.readFileSync(path.join(root,'js/mitzvah-timing.js'), 'utf8');
     for (const [timing,values,result] of [
         ['montage', [100,3,9], '5:09 estimated runtime'],
+        ['ceremony', [8,37,5], 'First step at 0:08 · Chuppah at 0:45 · Music ends at 0:50'],
+        ['reception', [10,80,30], 'First dance at 0:10 · Invite guests at 1:30 · Next track at 2:00'],
         ['entrance', [5,12,45], 'Doors at 0:05 · Dance floor at 0:17 · Next track at 1:02']
     ]) {
         const inputs = values.map(valueAsNumber => ({valueAsNumber,validity:{valid:true}}));
@@ -464,4 +466,30 @@ test('Timing tools update minutes, cue points and invalid entries locally', () =
         update();
         assert.match(output.textContent,/whole number/);
     }
+});
+
+test('Wedding pages open the correct brief for the chuppah, dance and entrance', () => {
+    const { initialState } = require('../js/builder.js');
+    for (const [page, expected] of [
+        ['ceremony', [['Chuppah','order'],['Chuppah','preview']]],
+        ['reception', [['First dance','order'],['Entrance','order'],['First dance','preview']]]
+    ]) {
+        const file = 'jewish-wedding-' + page + '-songs.html';
+        const html = fs.readFileSync(path.join(root,file),'utf8');
+        const links = [...html.matchAll(/href="\/builder.html\?([^"]+)"/g)];
+        const choices = links.map(([, query]) => initialState('?' + query.replaceAll('&amp;', '&')));
+        assert.deepEqual(choices.map(s => [s.occasion, s.moment, s.mode]),
+            expected.map(([moment, mode]) => ['wedding', moment, mode]));
+        for (const from of ['index.html', 'custom-wedding-song.html']) {
+            assert.ok(fs.readFileSync(path.join(root,from),'utf8').includes('href="/'+file+'"'));
+        }
+    }
+});
+
+test('Every published blog article has a single card on the blog index', () => {
+    const articles = require('../config/public-pages.json').filter(f => f.startsWith('blog/') && f !== 'blog/index.html');
+    const index = fs.readFileSync(path.join(root,'blog/index.html'),'utf8');
+    const cards = [...index.matchAll(/<article class="blog-card">\s*<a href="\/([^"]+)"/g)];
+    assert.deepEqual(cards.map(m => m[1]).sort(),articles.sort());
+    assert.ok(index.includes('Showing ' + articles.length + ' of ' + articles.length + ' guides'));
 });
