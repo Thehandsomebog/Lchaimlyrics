@@ -31,7 +31,7 @@
 .song-plan .eyebrow {color:var(--gold)}
 .song-clock {border-block:1px solid #d4af3780;padding:22px 0}
 .song-clock label {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;font-weight:700}
-.song-clock small {font-weight:400}
+.song-clock small {font-weight:400;white-space:nowrap;margin-left:auto}
 .song-clock input {width:88px;flex:none;min-height:44px;padding:6px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid transparent;text-align:center;font:700 1.1rem var(--font-body)}
 .song-clock input:invalid {border-color:var(--gold)}
 .song-clock output {display:block;color:var(--gold);font:700 1.28rem/1.45 var(--font-body);font-variant-numeric:tabular-nums;margin-top:20px;text-wrap:balance}
