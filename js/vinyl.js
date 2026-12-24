@@ -33,7 +33,36 @@
         return t*t*(3-2*t);
     }
     let selected = 0, frame = 0, started = performance.now(), last = started;
-    let fullTrack = null;
+    const notes = [...room.querySelectorAll('.song-context')];
+    const songbook = document.getElementById('songbook');
+    room.querySelectorAll('.open-lyrics').forEach(button => {
+        button.addEventListener('click',() => {
+            songbook.querySelectorAll('[id^="text-"]').forEach(section => section.hidden = section.id !== button.dataset.text);
+            songbook.querySelector('h2').textContent = title.textContent;
+            songbook.showModal();
+            songbook.scrollTop = 0;
+        });
+    });
+    songbook.addEventListener('click',event => {
+        if (event.target === songbook) {
+            const r = songbook.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) songbook.close();
+        }
+    });
+    const menus = [...document.querySelectorAll('.occasion-menu')];
+    document.addEventListener('click', event => menus.forEach(menu => {
+        if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    }));
+    menus.forEach(menu => {
+        menu.addEventListener('keydown',event => {
+            if (event.key === 'Escape' && menu.open) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+                event.stopPropagation();
+            }
+        });
+        menu.addEventListener('focusout',event => {if (!menu.contains(event.relatedTarget)) menu.open = false;});
+    });
     let speed = 0, rotation = 0, dx = 0, dy = 0, aimX = 0, aimY = 0;
     let travel = 0, delay = 0, end = 0, compact = false, melodyStart = 0, melodyRange = 1;
     const melody = document.querySelector('.lp-melody path');
@@ -49,13 +78,19 @@
         return bar;
     });
 
+    function clock(seconds) {
+        const time = Math.floor(seconds);
+        return Math.floor(time/60) + ':' + String(time%60).padStart(2,'0');
+    }
     function reflectTime() {
-        const elapsed = Math.min(20,audio.currentTime || 0);
-        const t = Math.floor(elapsed || 20);
-        timer.textContent = '0:' + String(t).padStart(2,'0');
+        const [min,sec] = tracks[selected].querySelector('time').textContent.split(':').map(Number);
+        const length = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : min*60+sec;
+        const elapsed = Math.min(length,audio.currentTime || 0);
+        timer.textContent = clock(elapsed || length);
+        seek.max = length;
         seek.value = elapsed;
-        seek.setAttribute('aria-valuetext',Math.round(elapsed)+' / 20 s');
-        bars.forEach((bar,i) => bar.setAttribute('fill',i*0.4 < elapsed ? '#D4AF37' : 'currentColor'));
+        seek.setAttribute('aria-valuetext',clock(elapsed)+' / '+clock(length));
+        bars.forEach((bar,i) => bar.setAttribute('fill',i/bars.length < elapsed/length ? '#D4AF37' : 'currentColor'));
     }
 
     function sync() {
@@ -79,8 +114,9 @@
             image.setAttribute('href',track.dataset.cover);
             if (!reduced.matches) image.animate?.([{opacity:.4},{opacity:1}],{duration:260});
         }
-        type.textContent = track.lastElementChild.textContent;
-        audio.dataset.sampleId = track.dataset.audio.split('/').pop().split('.')[0];
+        type.textContent = track.querySelector('small').textContent;
+        notes.forEach((note,i) => note.hidden = i !== selected);
+        audio.dataset.sampleId = track.dataset.recording;
         audio.src = track.dataset.audio;
         bars.forEach((bar,i) => {
             const height = 40 * Math.pow(levels[selected][2*i]/100,.57);
@@ -92,7 +128,7 @@
     }
 
     function failed() {
-        status.textContent = 'Could not play this clip. Try the recordings below.';
+        status.textContent = 'Could not load this song. Press play to retry.';
     }
     function play(index = selected) {
         status.textContent = '';
@@ -111,40 +147,26 @@
             }
         });
     }
-    document.querySelectorAll('.record audio').forEach(recording => {
-        recording.addEventListener('play',() => {
-            const index = tracks.findIndex(row => row.dataset.recording === recording.dataset.sampleId);
-            if (index < 0) return;
-            if (index !== selected) choose(index);
-            fullTrack = recording;
-            wake();
-        });
-        recording.addEventListener('pause',() => {
-            if (fullTrack === recording) {
-                fullTrack = null;
-                wake();
-            }
-        });
-    });
     toggle.addEventListener('click',() => play());
     mini.addEventListener('click',() => audio.pause());
     find('#lp-prev').addEventListener('click',() => play((selected+tracks.length-1)%tracks.length));
     find('#lp-next').addEventListener('click',() => play((selected+1)%tracks.length));
     for (const layer of [layers.jacket,layers.record]) {
-        layer.addEventListener('click',() => fullTrack && !fullTrack.paused ? fullTrack.pause() : play());
+        layer.addEventListener('click',() => play());
     }
     seek.addEventListener('input',() => {
         if (audio.readyState === 0 && audio.networkState !== 2) audio.load();
-        audio.currentTime = Math.min(19.95,Number(seek.value));
+        audio.currentTime = Math.min(Number(seek.max),Number(seek.value));
         reflectTime();
     });
     audio.addEventListener('error',failed);
     audio.addEventListener('play',sync);
     audio.addEventListener('pause',sync);
+    audio.addEventListener('loadedmetadata',reflectTime);
     audio.addEventListener('timeupdate',reflectTime);
     audio.addEventListener('ended',() => {audio.currentTime=0;reflectTime();sync();});
     document.addEventListener('homepage-language',() => {
-        type.textContent = tracks[selected].lastElementChild.textContent;
+        type.textContent = tracks[selected].querySelector('small').textContent;
         measure();
     });
 
@@ -190,7 +212,7 @@
         const glide = 1-Math.exp(-dt*8);
         dx = still ? 0 : mix(dx,aimX,glide);
         dy = still ? 0 : mix(dy,aimY,glide);
-        const source = fullTrack && !fullTrack.paused ? fullTrack : audio;
+        const source = audio;
         const playing = !source.paused && !source.ended;
         const progressOnDisc = source.duration ? clamp(source.currentTime / source.duration) : 0;
         speed = still ? 0 : mix(speed,Number(playing),glide);
@@ -203,13 +225,13 @@
         const free = 1-eject;
         const size = m ? .52 : 1;
         const left = m ? 145 : 962, top = m ? 540 : 414;
-        const deckX = m ? 178 : 390, deckY = m ? 207 : 423, deckSize = m ? .46 : 1.26;
+        const deckX = m ? 178 : 390, deckY = m ? 179 : 408, deckSize = m ? .384 : 1.23;
         const rx = mix(left+(m?107:205)*slide+size*eject*103+dx*3*free,deckX,settle);
         const ry = mix(top+(m?-7:-13)+dy*3*free-(m?10:50)*Math.sin(Math.PI*settle),deckY,settle);
         move(layers.nightfall,rx,ry,0,night*(m?1500:2500)+.0001,night>0?1:0);
         pin.style.backgroundColor = night>.94 ? 'var(--ink)' : '';
         move(layers.record,rx,ry,0,mix(size,deckSize,settle));
-        move(layers.label,0,0,still?0:rotation+p*360);
+        move(layers.label,0,0,still?0:rotation+smooth(0,.93,p)*360);
         move(layers.jacket,left-eject*(m?287:713)+dx*10*free,top+dy*9*free-eject*(m?163:297),
             -6.5+dx*2*free-eject*19,size,1-smooth(.18,.43,p));
         layers.jacket.style.visibility = p>.43 ? 'hidden' : 'visible';
@@ -228,7 +250,7 @@
         host.classList.toggle('in-room',p>=.5);
         const change = smooth(.3,.72,p);
         controls.style.left = m ? '5%' : (54-45*change)+'%';
-        controls.style.top = (m ? 85.85-45*change : 81.25+6*change)+'%';
+        controls.style.top = (m ? 85.85-50.65*change : 81.25+3.4*change)+'%';
         show(controls,1-smooth(.15,.36,p)+smooth(.63,.84,p));
         if (!still && (slide<1 || playing || speed>.002 ||
             Math.abs(aimX-dx)+Math.abs(aimY-dy)>.002)) wake();

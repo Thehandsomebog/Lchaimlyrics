@@ -249,6 +249,18 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#listen">Samples</a></li>
+                <li><details class="occasion-menu">
+                        <summary>Celebrations</summary>
+                        <div>
+                            <a href="/jewish-wedding-ceremony-songs.html">Chuppah songs</a>
+                            <a href="/jewish-wedding-reception-songs.html">Wedding dance songs</a>
+                            <a href="/henna-party-song.html">Henna songs</a>
+                            <a href="/bar-mitzvah-song.html">Bar Mitzvah songs</a>
+                            <a href="/bat-mitzvah-song.html">Bat Mitzvah songs</a>
+                            <a href="/jewish-engagement-song.html">Engagement songs</a>
+                            <a href="#celebrations">All celebrations</a>
+                        </div>
+                    </details></li>
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="#faq">FAQ</a></li>
@@ -286,6 +298,18 @@
         <div class="nav-mobile-panel" id="mobile-navigation">
             <div class="nav-mobile-links">
                 <a href="#listen">Samples</a>
+                <details class="occasion-menu">
+                        <summary>Celebrations</summary>
+                        <div>
+                            <a href="/jewish-wedding-ceremony-songs.html">Chuppah songs</a>
+                            <a href="/jewish-wedding-reception-songs.html">Wedding dance songs</a>
+                            <a href="/henna-party-song.html">Henna songs</a>
+                            <a href="/bar-mitzvah-song.html">Bar Mitzvah songs</a>
+                            <a href="/bat-mitzvah-song.html">Bat Mitzvah songs</a>
+                            <a href="/jewish-engagement-song.html">Engagement songs</a>
+                            <a href="#celebrations">All celebrations</a>
+                        </div>
+                    </details>
                 <a href="#how-it-works">How It Works</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/blog/">Blog</a>
@@ -336,80 +360,63 @@
                     </div>
                 </div>
                 <div class="lp-controls" dir="ltr" hidden>
-                    <button type="button" id="lp-play" aria-label="Play sample" aria-pressed="false"></button>
+                    <button type="button" id="lp-play" aria-label="Play song" aria-pressed="false"></button>
                     <div class="lp-title" aria-live="polite"><strong translate="no">Shir HaShirim</strong><span>Chuppah</span></div>
                     <div class="lp-wave">
                         <svg viewBox="0 0 150 42" preserveAspectRatio="none" aria-hidden="true"></svg>
-                        <input type="range" min="0" max="20" step=".1" value="0" aria-label="Seek in sample">
+                        <input type="range" min="0" max="243" step=".1" value="0" aria-label="Seek in song">
                     </div>
-                    <span id="lp-clock">0:20</span>
-                    <button type="button" id="lp-prev" aria-label="Previous sample"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 1 4 10l14 9zM1 1h3v18H1z"/></svg></button>
-                    <button type="button" id="lp-next" aria-label="Next sample"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1l14 9-14 9zM16 1h3v18h-3z"/></svg></button>
+                    <span id="lp-clock">4:03</span>
+                    <button type="button" id="lp-prev" aria-label="Previous song"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18 1 4 10l14 9zM1 1h3v18H1z"/></svg></button>
+                    <button type="button" id="lp-next" aria-label="Next song"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1l14 9-14 9zM16 1h3v18h-3z"/></svg></button>
                     <span id="lp-message" role="status"></span>
                     <audio preload="none" hidden></audio>
                 </div>
-                <div class="lp-room" hidden>
-                    <h2>The listening room</h2>
+                <div class="lp-room" role="region" aria-labelledby="listening-title" hidden>
+                    <h2 id="listening-title">The listening room</h2>
                     <div class="lp-list">
-                        <button type="button" data-audio="/assets/audio/chuppah-clip.mp3" data-recording="chuppah" data-cover="/assets/images/song-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/chuppah-mini.webp"><span translate="no" dir="ltr">Shir HaShirim</span><small>Chuppah</small></button>
-                        <button type="button" data-audio="/assets/audio/dance-clip.mp3" data-recording="ashkenazi-wedding" data-cover="/assets/images/wedding-dance-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/wedding-dance-mini.webp"><span translate="no" dir="ltr">Mendi &amp; Rivka</span><small>Wedding dance</small></button>
-                        <button type="button" data-audio="/assets/audio/henna-clip.mp3" data-recording="henna" data-cover="/assets/images/henna-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/henna-mini.webp"><span translate="no" dir="ltr">The Cohen Wedding Henna</span><small>Henna</small></button>
-                        <button type="button" data-audio="/assets/audio/ari-grandpas-beat-clip.mp3" data-recording="ari-grandpas-beat" data-cover="/assets/images/hora-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/hora-mini.webp"><span translate="no" dir="ltr">Ari</span><small>Bar Mitzvah</small></button>
-                        <button type="button" data-audio="/assets/audio/sara-blue-notebook-clip.mp3" data-recording="sara-blue-notebook" data-cover="/assets/images/light-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/light-mini.webp"><span translate="no" dir="ltr">Sara</span><small>Bat Mitzvah</small></button>
-                        <button type="button" data-audio="/assets/audio/yonel-raquel-yellow-umbrella-clip.mp3" data-recording="yonel-raquel-yellow-umbrella" data-cover="/assets/images/toast-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/toast-mini.webp"><span translate="no" dir="ltr">Yonel &amp; Raquel</span><small>Engagement</small></button>
+                        <button type="button" data-audio="/assets/audio/Shir%20HaShirim.mp3" data-recording="chuppah" data-cover="/assets/images/song-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/chuppah-mini.webp"><span translate="no" dir="ltr">Shir HaShirim</span><small>Chuppah</small><time dir="ltr">4:03</time></button>
+                        <button type="button" data-audio="/assets/audio/מֶנְדִי וְרִיבְקה.mp3" data-recording="ashkenazi-wedding" data-cover="/assets/images/wedding-dance-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/wedding-dance-mini.webp"><span translate="no" dir="ltr">Mendi &amp; Rivka</span><small>Wedding dance</small><time dir="ltr">3:17</time></button>
+                        <button type="button" data-audio="/assets/audio/אַהֲרֹן וְלֵאָה (Aaron v'Lea).mp3" data-recording="henna" data-cover="/assets/images/henna-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/henna-mini.webp"><span translate="no" dir="ltr">The Cohen Wedding Henna</span><small>Henna</small><time dir="ltr">3:40</time></button>
+                        <button type="button" data-audio="/assets/audio/ari-grandpas-beat.mp3" data-recording="ari-grandpas-beat" data-cover="/assets/images/hora-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/hora-mini.webp"><span translate="no" dir="ltr">Ari</span><small>Bar Mitzvah</small><time dir="ltr">2:00</time></button>
+                        <button type="button" data-audio="/assets/audio/sara-blue-notebook.mp3" data-recording="sara-blue-notebook" data-cover="/assets/images/light-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/light-mini.webp"><span translate="no" dir="ltr">Sara</span><small>Bat Mitzvah</small><time dir="ltr">2:00</time></button>
+                        <button type="button" data-audio="/assets/audio/yonel-raquel-yellow-umbrella.mp3" data-recording="yonel-raquel-yellow-umbrella" data-cover="/assets/images/toast-sleeve.webp" aria-pressed="false"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/toast-mini.webp"><span translate="no" dir="ltr">Yonel &amp; Raquel</span><small>Engagement</small><time dir="ltr">2:00</time></button>
                     </div>
-                    <div class="lp-links"><a data-start-song href="/builder.html" class="lp-order">Start My Song</a><a href="#recordings">Full recordings ↓</a></div>
+                    <div class="song-notes" aria-live="polite" aria-atomic="true">
+                        <div class="song-context">
+                            <p class="song-story">Shir HaShirim follows the slow walk to the chuppah, from the first step down the aisle to the moment the couple stands together.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=wedding&amp;moment_choice=Chuppah" data-start-song class="lp-order">Create a song like this</a><a href="/jewish-wedding-ceremony-songs.html" class="related-song">Chuppah songs <span aria-hidden="true">↗</span></a></div>
+                        </div>
+                        <div class="song-context" hidden>
+                            <p class="song-story">Mendi and Rivka’s song is for the hora, when the newlyweds take center stage and their friends pull one more person into the circle.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=wedding" data-start-song class="lp-order">Create a song like this</a><a href="/jewish-wedding-reception-songs.html" class="related-song">Wedding dances <span aria-hidden="true">↗</span></a></div>
+                        </div>
+                        <div class="song-context" hidden>
+                            <p class="song-story">The Cohens turned their Miami love story into a song for their henna. By the chorus, the whole family was singing along.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=henna" data-start-song class="lp-order">Create a song like this</a><a href="/henna-party-song.html" class="related-song">Henna songs <span aria-hidden="true">↗</span></a></div>
+                        </div>
+                        <div class="song-context" hidden>
+                            <p class="song-story">Ari forgets the tune of his Torah reading. Then Grandpa taps twice on the bench, just like he did at the kitchen table.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=bar-mitzvah" data-start-song class="lp-order">Create a song like this</a><button type="button" class="open-lyrics" aria-haspopup="dialog" aria-controls="songbook" data-text="text-ari-grandpas-beat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>View lyrics</button></div>
+                        </div>
+                        <div class="song-context" hidden>
+                            <p class="song-story">Sara kept her song in a blue notebook. At her bat mitzvah, her little sister sings the first line from the front row.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=bat-mitzvah" data-start-song class="lp-order">Create a song like this</a><button type="button" class="open-lyrics" aria-haspopup="dialog" aria-controls="songbook" data-text="text-sara-blue-notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>View lyrics</button></div>
+                        </div>
+                        <div class="song-context" hidden>
+                            <p class="song-story">Yonel and Raquel met under a yellow umbrella in Haifa. On a sunny day at the beach, he opens it again. Inside is a ring.</p>
+                            <div class="lp-links"><a href="/builder.html?occasion=engagement" data-start-song class="lp-order">Create a song like this</a><button type="button" class="open-lyrics" aria-haspopup="dialog" aria-controls="songbook" data-text="text-yonel-raquel-yellow-umbrella"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>View lyrics</button></div>
+                        </div>
+                    </div>
                 </div>
                 <a href="#listen" class="lp-down">Scroll to explore</a>
             </div>
         </div>
     </header>
-    <button type="button" class="lp-mini" hidden aria-label="Pause sample">Ⅱ <span translate="no"></span></button>
-    <section class="library" id="recordings">
-        <div id="listen" tabindex="-1"></div>
-        <div class="container">
-            <h2>Listen by Celebration</h2>
-            <p class="section-subtitle">The first three songs are shared with permission. The Hebrew demos below tell fictional family stories.</p>
-            <div class="recordings">
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/chuppah-mini.webp"><h3 translate="no">Shir HaShirim</h3><a href="/custom-wedding-song.html">Chuppah ↗</a></div>
-                    <audio controls preload="none" data-sample-id="chuppah" aria-label="Shir HaShirim" src="/assets/audio/Shir%20HaShirim.mp3"></audio>
-                    <small>Full song · 4:03</small>
-                </article>
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/wedding-dance-mini.webp"><h3 translate="no">Mendi &amp; Rivka</h3><a href="/custom-wedding-song.html">Wedding dance ↗</a></div>
-                    <audio controls preload="none" data-sample-id="ashkenazi-wedding" aria-label="Mendi &amp; Rivka" src="/assets/audio/מֶנְדִי וְרִיבְקה.mp3"></audio>
-                    <small>Full song · 3:17</small>
-                </article>
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/henna-mini.webp"><h3 translate="no">The Cohen Wedding Henna</h3><a href="/henna-party-song.html">Henna ↗</a></div>
-                    <audio controls preload="none" data-sample-id="henna" aria-label="The Cohen Wedding Henna" src="/assets/audio/אַהֲרֹן וְלֵאָה (Aaron v'Lea).mp3"></audio>
-                    <small>Full song · 3:40</small>
-                </article>
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/toast-mini.webp"><h3 translate="no">Yonel &amp; Raquel</h3><a href="/jewish-engagement-song.html">Engagement ↗</a></div>
-                    <audio controls preload="none" data-sample-id="yonel-raquel-yellow-umbrella" aria-label="Yonel &amp; Raquel" src="/assets/audio/yonel-raquel-yellow-umbrella.mp3"></audio>
-                    <small>Hebrew demo · 2:00</small>
-                    <details class="song-lyrics">
-                        <summary>Read the Hebrew lyrics</summary>
-                        <div lang="he" dir="rtl" translate="no">
-                            <strong>המטרייה הצהובה</strong>
-                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה</p>
-                            <p>פספסתי רכבת, עמדתי בחוץ<br>את צחקת ואמרת, יש מקום אם נצטופף<br>כל הדרך לים נרטבתי עד העצם<br>כי החזקתי מעלייך את כל המטרייה</p>
-                            <p>ראיתי איך רעדת, הצעתי קפה<br>אמרת, רק בתנאי שניפגש גם מחר<br>מאז בכל חורף, כשטיפה ראשונה נופלת<br>אתה מחכה לי עם שתי כוסות קפה</p>
-                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה<br>כתף אל כתף, גם כשהשמש עולה<br>מתחת לשמיים נבנה לנו בית</p>
-                            <p>היום על החוף לא היה ענן<br>פתחתי אותה, ואת שאלת למה<br>ואז ראיתי טבעת קשורה בסרט לבן<br>עוד לפני ששאלת, כבר אמרתי כן</p>
-                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה<br>לחיים, לחיים, כל העיר שמחה<br>ממטרייה אחת עד לחופה</p>
-                        </div>
-                    </details>
-                </article>
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/hora-mini.webp"><h3 translate="no">Ari</h3><a href="/bar-mitzvah-song.html">Bar Mitzvah ↗</a></div>
-                    <audio controls preload="none" data-sample-id="ari-grandpas-beat" aria-label="Ari" src="/assets/audio/ari-grandpas-beat.mp3"></audio>
-                    <small>Hebrew demo · 2:00</small>
-                    <details class="song-lyrics">
-                        <summary>Read the Hebrew lyrics</summary>
-                        <div lang="he" dir="rtl" translate="no">
+    <button type="button" class="lp-mini" hidden aria-label="Pause song">Ⅱ <span translate="no"></span></button>
+    <dialog id="songbook" aria-labelledby="songbook-title">
+        <div class="songbook-bar"><h2 id="songbook-title" translate="no"></h2><form method="dialog"><button type="submit" aria-label="Close lyrics" autofocus>×</button></form></div>
+        <div id="text-ari-grandpas-beat" hidden><div lang="he" dir="rtl" translate="no">
                             <strong>הקצב של סבא</strong>
                             <p>אָרִי, אָרִי, תן לנו סימן<br>שתי דפיקות על השולחן<br>כל המשפחה כבר על הרגליים<br>בר מצווה לארי, כפיים, כפיים!</p>
                             <p>בכל יום שלישי, במטבח של סבא<br>כוס של תה עם נענע וחצי עוגה<br>ארי מתאמן על הפרשה<br>וסבא עם כפית נותן לו כניסה</p>
@@ -417,16 +424,8 @@
                             <p>אָרִי, אָרִי, תן לנו סימן<br>שתי דפיקות על השולחן<br>כל המשפחה כבר על הרגליים<br>בר מצווה לארי, כפיים, כפיים!</p>
                             <p>עכשיו אתה קורא, וסבא מקשיב<br>דמעה על הלחי, חיוך מסביב<br>וכשהרימו אותך גבוה על כיסא<br>צעקת לסבא, בוא נרקוד גם את זה!</p>
                             <p>אָרִי, אָרִי, תן לנו סימן<br>שתי דפיקות על השולחן<br>כל המשפחה כבר על הרגליים<br>בר מצווה לארי, כפיים, כפיים!</p>
-                        </div>
-                    </details>
-                </article>
-                <article class="record">
-                    <div class="record-name"><img width="68" height="68" alt="" loading="lazy" decoding="async" src="/assets/images/light-mini.webp"><h3 translate="no">Sara</h3><a href="/bat-mitzvah-song.html">Bat Mitzvah ↗</a></div>
-                    <audio controls preload="none" data-sample-id="sara-blue-notebook" aria-label="Sara" src="/assets/audio/sara-blue-notebook.mp3"></audio>
-                    <small>Hebrew demo · 2:00</small>
-                    <details class="song-lyrics">
-                        <summary>Read the Hebrew lyrics</summary>
-                        <div lang="he" dir="rtl" translate="no">
+                        </div></div>
+        <div id="text-sara-blue-notebook" hidden><div lang="he" dir="rtl" translate="no">
                             <strong>המחברת הכחולה</strong>
                             <p>שָׂרָה, מה כתבת שם בעיפרון<br>במחברת הכחולה ליד החלון?<br>בין ציור של ירח לפרח קטן<br>החבאת שיר שלא שמענו אף פעם</p>
                             <p>רק אחותך הקטנה ידעה<br>מתחת לשמיכה שרתן בשקט<br>כל לילה היא ביקשה עוד פעם אחת<br>וזכרה כל מילה כשנרדמה לאט</p>
@@ -434,22 +433,30 @@
                             <p>מול כל האור עמדת לבד<br>חיפשת בקהל יד קטנה אחת<br>ופתאום מהשורה הראשונה<br>אחותך התחילה לשיר במקומך</p>
                             <p>אז פתחת את הלב, הרמת את הראש<br>שתיים שרות, וכבר אנחנו שלוש<br>ועוד קול ועוד קול, עד השולחן האחרון<br>שרים את השיר שנולד ליד החלון</p>
                             <p>שָׂרָה, שָׂרָה, תראי מה קרה<br>כל האולם שר איתך בחזרה<br>מהמחברת הכחולה אל הבמה<br>שָׂרָה שלנו, היום בת מצווה</p>
-                        </div>
-                    </details>
-                </article></div>
-        </div>
-    </section>
-
+                        </div></div>
+        <div id="text-yonel-raquel-yellow-umbrella" hidden><div lang="he" dir="rtl" translate="no">
+                            <strong>המטרייה הצהובה</strong>
+                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה</p>
+                            <p>פספסתי רכבת, עמדתי בחוץ<br>את צחקת ואמרת, יש מקום אם נצטופף<br>כל הדרך לים נרטבתי עד העצם<br>כי החזקתי מעלייך את כל המטרייה</p>
+                            <p>ראיתי איך רעדת, הצעתי קפה<br>אמרת, רק בתנאי שניפגש גם מחר<br>מאז בכל חורף, כשטיפה ראשונה נופלת<br>אתה מחכה לי עם שתי כוסות קפה</p>
+                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה<br>כתף אל כתף, גם כשהשמש עולה<br>מתחת לשמיים נבנה לנו בית</p>
+                            <p>היום על החוף לא היה ענן<br>פתחתי אותה, ואת שאלת למה<br>ואז ראיתי טבעת קשורה בסרט לבן<br>עוד לפני ששאלת, כבר אמרתי כן</p>
+                            <p>יוֹנֶל וְרָקֶל, מטרייה צהובה<br>בחיפה ירד גשם, ובאה אהבה<br>לחיים, לחיים, כל העיר שמחה<br>ממטרייה אחת עד לחופה</p>
+                        </div></div>
+    </dialog>
+    <div id="listen" tabindex="-1"><span id="recordings"></span></div>
+    <div class="no-player"><h2>The listening room</h2><ul><li><a href="/assets/audio/Shir%20HaShirim.mp3">Shir HaShirim · 4:03</a></li>
+<li><a href="/assets/audio/מֶנְדִי וְרִיבְקה.mp3">Mendi &amp; Rivka · 3:17</a></li>
+<li><a href="/assets/audio/אַהֲרֹן וְלֵאָה (Aaron v'Lea).mp3">The Cohen Wedding Henna · 3:40</a></li>
+<li><a href="/assets/audio/ari-grandpas-beat.mp3">Ari · 2:00</a></li>
+<li><a href="/assets/audio/sara-blue-notebook.mp3">Sara · 2:00</a></li>
+<li><a href="/assets/audio/yonel-raquel-yellow-umbrella.mp3">Yonel &amp; Raquel · 2:00</a></li></ul></div>
     <div class="lp-benefits">
         <a href="#pricing">From <strong data-cost="essential">$199.18</strong> · 48-hour delivery</a>
         <a href="/refund.html">14-day guarantee</a>
         <a href="#entrance-preview">Free 30-second sample</a>
         <p class="language-scope-note" data-language-note hidden>The homepage and song builder are translated. Guides and external forms are in English.</p>
     </div>
-    <blockquote class="song-quote">
-        <p>"A celebration of our Miami love story that had everyone at the henna dancing and singing along. It captured our spirits perfectly."</p>
-        <cite>— Raquel, Wedding Henna</cite>
-    </blockquote>
 
     <section class="entrance-preview" id="entrance-preview" aria-labelledby="entrance-title">
         <div class="container">
@@ -770,6 +777,18 @@
                 </div>
                 <div class="footer-links">
                     <a href="#listen">Samples</a>
+                <details class="occasion-menu">
+                        <summary>Celebrations</summary>
+                        <div>
+                            <a href="/jewish-wedding-ceremony-songs.html">Chuppah songs</a>
+                            <a href="/jewish-wedding-reception-songs.html">Wedding dance songs</a>
+                            <a href="/henna-party-song.html">Henna songs</a>
+                            <a href="/bar-mitzvah-song.html">Bar Mitzvah songs</a>
+                            <a href="/bat-mitzvah-song.html">Bat Mitzvah songs</a>
+                            <a href="/jewish-engagement-song.html">Engagement songs</a>
+                            <a href="#celebrations">All celebrations</a>
+                        </div>
+                    </details>
                     <a href="#how-it-works">How It Works</a>
                     <a href="#pricing">Pricing</a>
                     <a href="/blog/">Blog</a>

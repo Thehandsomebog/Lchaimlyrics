@@ -129,6 +129,10 @@ def build():
         target = OUTPUT / page
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html)
+    # The order form loads short samples dynamically. The homepage uses full tracks.
+    builder = (ROOT / 'js/builder.js').read_text()
+    for clip in re.findall(r'''["']([a-z0-9-]+-clip\.mp3)["']''', builder):
+        assets.add('assets/audio/' + clip)
     public_files = assets | {'robots.txt', 'sitemap.xml', 'CNAME', 'favicon.ico',
                             'yandex_702d363d880036ae.html', 'd79f5111c7c09510f3352bee617ffae7.txt'}
     for rel in sorted(public_files):

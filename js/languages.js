@@ -364,6 +364,25 @@ function initHomepageLanguageSwitcher() {
 
     // New homepage copy; keep language changes out of English service pages.
     const updatedCopy = [
+        ["Shir HaShirim follows the slow walk to the chuppah, from the first step down the aisle to the moment the couple stands together.", "Pour leur marche vers la houppa, les mariés ont choisi le Cantique des Cantiques. Les dernières notes les réunissent.", "Shir HaShirim acompaña a la pareja desde el primer paso por el pasillo hasta el momento de reunirse bajo la jupá.", "שיר השירים מלווה את בני הזוג מהצעד הראשון בשביל ועד לרגע שבו הם עומדים יחד מתחת לחופה."],
+        ["Mendi and Rivka’s song is for the hora, when the newlyweds take center stage and their friends pull one more person into the circle.", "La hora de Mendi et Rivka réunit les mariés au centre. Autour d’eux, les amis agrandissent le cercle, main dans la main.", "En la hora de Mendi y Rivka, los novios bailan en el centro y sus amigos abren el círculo para que entre uno más.", "בהורה של מנדי ורבקה הזוג רוקד במרכז, והחברים מפנים מקום לעוד יד במעגל."],
+        ["The Cohens turned their Miami love story into a song for their henna. By the chorus, the whole family was singing along.", "Pour leur henné, les Cohen ont mis en chanson leur histoire d’amour à Miami. Au refrain, toute la famille chantait.", "Para su henna, los Cohen convirtieron su historia de amor en Miami en una canción que toda la familia cantó a coro.", "בני הזוג כהן הפכו את סיפור האהבה שלהם במיאמי לשיר לחינה. בפזמון כל המשפחה הצטרפה."],
+        ["Ari forgets the tune of his Torah reading. Then Grandpa taps twice on the bench, just like he did at the kitchen table.", "Ari oublie la mélodie de sa paracha. Son grand-père tape deux fois sur le banc, comme à la table de la cuisine.", "Ari olvida la melodía de su lectura de la Torá. Su abuelo da dos golpecitos en el banco, como en la mesa de la cocina.", "ארי שוכח את המנגינה של הפרשה. סבא מקיש פעמיים על הספסל, בדיוק כמו ליד השולחן במטבח."],
+        ["Sara kept her song in a blue notebook. At her bat mitzvah, her little sister sings the first line from the front row.", "Sara cachait sa chanson dans un cahier bleu. À sa bat mitsva, sa petite sœur chante la première phrase au premier rang.", "Sara guardaba su canción en un cuaderno azul. En su bat mitzvá, su hermanita canta el primer verso desde la primera fila.", "שרה שמרה את השיר במחברת כחולה. בבת המצווה שלה אחותה הקטנה שרה את השורה הראשונה מהקהל."],
+        ["Yonel and Raquel met under a yellow umbrella in Haifa. On a sunny day at the beach, he opens it again. Inside is a ring.", "Yonel et Raquel se sont rencontrés sous un parapluie jaune à Haïfa. Un jour de soleil, il l’ouvre sur la plage. Une bague les attend.", "Yonel y Raquel se conocieron bajo un paraguas amarillo en Haifa. Un día de sol, él lo abre en la playa. Dentro hay un anillo.", "יונל ורקל הכירו מתחת למטרייה צהובה בחיפה. ביום שמש בחוף יונל פותח אותה שוב. בפנים מחכה טבעת."],
+        ["Create a song like this", "Créer ma chanson", "Crear una canción así", "יצירת שיר כזה"],
+        ["View lyrics", "Voir les paroles", "Ver letra", "מילות השיר"],
+        ["Celebrations", "Célébrations", "Celebraciones", "שמחות"],
+        ["All celebrations", "Toutes les fêtes", "Todas las celebraciones", "כל השמחות"],
+        ["Chuppah songs", "Sous la houppa", "Para la jupá", "שירי חופה"],
+        ["Wedding dance songs", "Danses de mariage", "Bailes de boda", "שירי ריקודים לחתונה"],
+        ["Wedding dances", "Danses de mariage", "Bailes de boda", "ריקודי חתונה"],
+        ["Henna songs", "Chansons de henné", "Para la henna", "שירים לחינה"],
+        ["Bar Mitzvah songs", "Chansons de bar mitsva", "Para bar mitzvá", "שירי בר מצווה"],
+        ["Bat Mitzvah songs", "Chansons de bat mitsva", "Para bat mitzvá", "שירי בת מצווה"],
+        ["Engagement songs", "Chansons de fiançailles", "Para compromisos", "שירי אירוסין"],
+        ["Close lyrics", "Fermer les paroles", "Cerrar letra", "סגירת המילים"],
+
         ["More occasions", "Autres occasions", "Más ocasiones", "אירועים נוספים"],
         ["Gifts and orders", "Cadeaux et commandes", "Regalos y pedidos", "מתנות והזמנות"],
         ["Give a song voucher", "Offrir un bon cadeau", "Regalar un vale para una canción", "שובר מתנה לשיר"],

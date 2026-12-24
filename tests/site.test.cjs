@@ -85,6 +85,11 @@ test('native samples pause one another and only report one play each', () => {
     a.events.playing(); a.events.playing();
     assert.equal(b.paused, true); assert.equal(events.length, 1);
     b.events.play(); b.events.playing(); assert.equal(a.paused, true); assert.equal(events.length, 2);
+    a.dataset.sampleId = 'ari-grandpas-beat';
+    a.events.playing(); a.events.playing();
+    a.dataset.sampleId = 'chuppah';
+    a.events.playing();
+    assert.equal(events.length, 3);
 });
 
 test('mobile navigation closes on Escape and restores toggle focus', () => {
@@ -417,21 +422,40 @@ test('blog preview links reach the correct song builder without exposing arbitra
     }
 });
 
-test('Each song has its own sleeve and the same thumbnail in both players', () => {
+test('One listening room defaults to Shir HaShirim and pairs each full track with artwork, a story and an occasion', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const tracks = [...html.matchAll(/<button [^>]*data-recording="([^"]+)"[^>]*data-cover="([^"]+)"[^>]*><img [^>]*src="([^"]+)"/g)];
-    const records = [...html.matchAll(/<div class="record-name"><img [^>]*src="([^"]+)"[^>]*>.*?<\/div>\s*<audio [^>]*data-sample-id="([^"]+)"/g)];
+    const stories = [...html.matchAll(/<div class="song-context"( hidden)?>\s*<p class="song-story">([^<]+)<\/p>\s*<div class="lp-links"><a href="([^"]+)"/g)];
+    const recordings = [...html.matchAll(/data-audio="([^"]+)"/g)].map(row => row[1]);
+    assert.equal((html.match(/<audio\b/g) || []).length, 1);
+    assert.doesNotMatch(html, /class="library"/);
+    assert.equal(tracks.length, 6);
+    assert.equal(stories.length, tracks.length);
+    assert.equal(recordings.length, tracks.length);
+    assert.equal(recordings[0], '/assets/audio/Shir%20HaShirim.mp3');
+    assert.match(fs.readFileSync(path.join(root, 'js/vinyl.js'), 'utf8'), /\n    choose\(0\);/);
+    assert.equal(new Set(stories.map(row => row[2])).size, tracks.length);
+    assert.equal(new Set(recordings).size, tracks.length);
+    const occasions = ['wedding','wedding','henna','bar-mitzvah','bat-mitzvah','engagement'];
+    for (const [i, src] of recordings.entries()) {
+        assert.doesNotMatch(src, /-clip\.mp3$/);
+        assert.ok(fs.existsSync(path.join(root, decodeURIComponent(src))));
+        assert.ok(html.includes('href="' + src + '"'));
+        assert.equal(Boolean(stories[i][1]), i !== 0);
+        const url = new URL(stories[i][3].replaceAll('&amp;', '&'), 'https://lchaimlyrics.com');
+        assert.equal(url.pathname, '/builder.html');
+        assert.equal(url.searchParams.get('occasion'), occasions[i]);
+        if (!i) assert.equal(url.searchParams.get('moment_choice'), 'Chuppah');
+    }
     const disc = html.match(/<g id="label"[^>]*>\s*<image [^>]*href="([^"]+)"/);
     const jacket = html.match(/<g id="jacket"[^>]*>.*?<image [^>]*href="([^"]+)"/);
     assert.equal(disc?.[1], tracks[0][2]);
     assert.equal(jacket?.[1], disc[1]);
-    assert.equal(records.length, 6);
-    assert.equal(tracks.length, records.length);
     for (const column of [1, 2, 3]) assert.equal(new Set(tracks.map(t => t[column])).size, tracks.length);
     for (const [, id, cover, thumb] of tracks) {
         assert.ok(fs.existsSync(path.join(root, cover)));
         assert.ok(fs.existsSync(path.join(root, thumb)));
-        assert.equal(records.find(row => row[2] === id)?.[1], thumb);
+        assert.ok(html.includes('data-recording="' + id + '"'));
     }
 });
 
@@ -502,17 +526,18 @@ test('Every published blog article has a single card on the blog index', () => {
 test('Hebrew celebration demos have distinct recordings, previews and readable lyrics', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const builder = fs.readFileSync(path.join(root, 'js/builder.js'), 'utf8');
-    const records = html.match(/<article class="record">[\s\S]*?<\/article>/g);
+    const lyrics = [...html.matchAll(/<div id="text-([^"]+)" hidden>([\s\S]*?)<\/div>/g)];
+    assert.equal(lyrics.length, 3);
     const tracks = [...html.matchAll(/data-audio="([^"]+)" data-recording="([^"]+)"/g)].slice(3);
     const excerpts = [], songs = [];
     assert.equal(tracks.length, 3);
-    for (const [, preview, id] of tracks) {
-        const record = records.find(row => row.includes('data-sample-id="' + id + '"'));
+    for (const [, src, id] of tracks) {
+        assert.ok(html.includes('data-text="text-' + id + '"'));
+        const record = lyrics.find(row => row[1] === id)?.[2];
         assert.ok(record);
         assert.match(record, /lang="he" dir="rtl" translate="no">\s*<strong>[א-ת]/);
-        assert.equal(preview, '/assets/audio/' + id + '-clip.mp3');
+        const preview = '/assets/audio/' + id + '-clip.mp3';
         assert.ok(builder.includes(path.basename(preview)));
-        const src = record.match(/<audio [^>]*src="([^"]+)"/)[1];
         assert.equal(src, '/assets/audio/' + id + '.mp3');
         const clip = fs.readFileSync(path.join(root, preview));
         const full = fs.readFileSync(path.join(root, src));
