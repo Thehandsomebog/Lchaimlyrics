@@ -364,6 +364,13 @@ function initHomepageLanguageSwitcher() {
 
     // New homepage copy; keep language changes out of English service pages.
     const updatedCopy = [
+        ["Songs for Every", "Des chansons pour chaque", "Canciones para cada", "שירים לכל"],
+        ["Simcha", "Simcha", "Simjá", "שמחה"],
+        ["Choose a celebration to explore song ideas.", "Choisissez une fête pour trouver des idées de chansons.", "Elige una celebración para descubrir ideas de canciones.", "בחרו שמחה כדי לגלות רעיונות לשירים."],
+        ["Wedding ceremony", "Cérémonie de mariage", "Ceremonia de boda", "טקס החופה"],
+        ["Wedding reception", "Soirée de mariage", "Fiesta de boda", "מסיבת החתונה"],
+        ["Mitzvah montage", "Montage de mitsva", "Montaje de mitzvá", "מצגת מצווה"],
+        ["Mitzvah entrance", "Entrée de mitsva", "Entrada de mitzvá", "כניסת מצווה"],
         ["Shir HaShirim follows the slow walk to the chuppah, from the first step down the aisle to the moment the couple stands together.", "Pour leur marche vers la houppa, les mariés ont choisi le Cantique des Cantiques. Les dernières notes les réunissent.", "Shir HaShirim acompaña a la pareja desde el primer paso por el pasillo hasta el momento de reunirse bajo la jupá.", "שיר השירים מלווה את בני הזוג מהצעד הראשון בשביל ועד לרגע שבו הם עומדים יחד מתחת לחופה."],
         ["Mendi and Rivka’s song is for the hora, when the newlyweds take center stage and their friends pull one more person into the circle.", "La hora de Mendi et Rivka réunit les mariés au centre. Autour d’eux, les amis agrandissent le cercle, main dans la main.", "En la hora de Mendi y Rivka, los novios bailan en el centro y sus amigos abren el círculo para que entre uno más.", "בהורה של מנדי ורבקה הזוג רוקד במרכז, והחברים מפנים מקום לעוד יד במעגל."],
         ["The Cohens turned their Miami love story into a song for their henna. By the chorus, the whole family was singing along.", "Pour leur henné, les Cohen ont mis en chanson leur histoire d’amour à Miami. Au refrain, toute la famille chantait.", "Para su henna, los Cohen convirtieron su historia de amor en Miami en una canción que toda la familia cantó a coro.", "בני הזוג כהן הפכו את סיפור האהבה שלהם במיאמי לשיר לחינה. בפזמון כל המשפחה הצטרפה."],

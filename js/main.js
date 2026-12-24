@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initNavbarScroll();
     initHowItWorksMotion();
+    initCelebrationGallery();
     initMobileNav();
     initLanguageSwitcher();
     initLyricPreview();
@@ -263,6 +264,35 @@ function initNavbarScroll() {
             nav.style.boxShadow = 'none';
         }
     });
+}
+
+function initCelebrationGallery() {
+    const gallery = document.querySelector('.simcha-gallery');
+    if (!gallery) return;
+
+    const more = document.querySelector('.simcha-more');
+    if (more) {
+        document.addEventListener('click', event => {
+            if (more.open && !more.contains(event.target)) more.open = false;
+        });
+        more.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && more.open) {
+                more.open = false;
+                more.querySelector('summary').focus();
+            }
+        });
+    }
+
+    // Default to visible links, including when JavaScript or motion is disabled.
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('has-entered');
+            reveal.unobserve(entry.target);
+        }
+    });
+    for (const card of gallery.children) reveal.observe(card);
 }
 
 function initHowItWorksMotion() {

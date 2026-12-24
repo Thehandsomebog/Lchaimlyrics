@@ -552,3 +552,43 @@ test('Hebrew celebration demos have distinct recordings, previews and readable l
         }
     }
 });
+
+test('Simcha gallery has seven distinct illustrations and all 17 occasion destinations', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const section = html.match(/<section [^>]*id="celebrations"[\s\S]*?<\/section>/)[0];
+    const cards = [...section.matchAll(/<a class="simcha-card" href="([^"]+)">\s*<img src="([^"]+)"[^>]*loading="lazy"[^>]*>\s*<h3>([^<]+)<\/h3>/g)];
+    assert.equal(cards.length, 7);
+    assert.equal(cards[0][3], 'Weddings');
+    assert.equal(new Set(cards.map(card => card[2])).size, 7);
+    for (const [, dest, image] of cards) {
+        assert.ok(fs.existsSync(path.join(root, dest)));
+        assert.ok(fs.existsSync(path.join(root, image)));
+    }
+    assert.equal(new Set([...section.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1])).size, 17);
+    assert.match(section, /<summary>More occasions<\/summary>/);
+});
+
+test('Celebration cards enter once and work without animation when reduced motion is enabled', () => {
+    const seen = new Set(), pending = new Set();
+    const card = { classList: { add(name) { seen.add(name); } } };
+    let reveal;
+    class Observer {
+        constructor(fn) { reveal = fn; }
+        observe(element) { pending.add(element); }
+        unobserve(element) { pending.delete(element); }
+    }
+    const {context} = runtime({
+        document: {addEventListener() {}, querySelector: s => s === '.simcha-gallery' ? {children:[card]} : null},
+        window: {IntersectionObserver: Observer, matchMedia: () => ({matches:true})}, IntersectionObserver: Observer
+    });
+    context.initCelebrationGallery();
+    assert.equal(pending.size, 0);
+    context.window.matchMedia = () => ({matches:false});
+    context.initCelebrationGallery();
+    assert.ok(pending.has(card));
+    reveal([{target:card,isIntersecting:false}]);
+    assert.equal(seen.size, 0);
+    reveal([{target:card,isIntersecting:true}]);
+    assert.ok(seen.has('has-entered'));
+    assert.equal(pending.size, 0);
+});
