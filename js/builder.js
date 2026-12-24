@@ -289,9 +289,9 @@ function personStep() {
 function soundStep() {
     title.textContent=tr('Find a sound for |Un son pour |Un estilo para |צליל עבור ')+state.recipient;
     const demos={
-        Klezmer:['Into the Hora','bar-entrance.wav'],
-        Ballad:['After the Toast','after-the-toast.wav'],
-        Pop:['In Her Own Light','bat-entrance.wav']
+        Pop:['Ari · Grandpa’s Beat','ari-grandpas-beat-clip.mp3'],
+        Ballad:['Sara · The Blue Notebook','sara-blue-notebook-clip.mp3'],
+        Folk:['Yonel & Raquel · The Yellow Umbrella','yonel-raquel-yellow-umbrella-clip.mp3']
     };
     const samples=el('div',{class:'samples'});
     const selector=options('style',styles,labels.style,clearApproval);
@@ -309,7 +309,7 @@ function soundStep() {
         samples.append(el('div',{class:'sample-picker'},el('div',{},el('strong',{},name),audio),choose));
     }
     selector.addEventListener('change',()=>samples.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(state.style===b.dataset.style))));
-    fields.append(paragraph('Try a 20-second instrumental demo. Pick any style below.|Écoutez une démo instrumentale de 20 secondes et choisissez votre style.|Prueba una muestra instrumental de 20 segundos. Elige abajo tu estilo.|האזינו לדוגמה אינסטרומנטלית של 20 שניות ובחרו סגנון.'),samples,selector,
+    fields.append(paragraph('Hear 20 seconds of each Hebrew song. Choose a style below.|Écoutez 20 secondes de chaque chanson en hébreu, puis choisissez un style.|Escucha 20 segundos de cada canción en hebreo y elige un estilo.|האזינו ל־20 שניות מכל שיר בעברית ובחרו סגנון.'),samples,selector,
         options('vocalist',voices,labels.voice),input('language',labels.language,{example:'English + עברית'}));
 }
 function storyStep() {

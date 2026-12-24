@@ -493,3 +493,32 @@ test('Every published blog article has a single card on the blog index', () => {
     assert.deepEqual(cards.map(m => m[1]).sort(),articles.sort());
     assert.ok(index.includes('Showing ' + articles.length + ' of ' + articles.length + ' guides'));
 });
+
+test('Hebrew celebration demos have distinct recordings, previews and readable lyrics', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const builder = fs.readFileSync(path.join(root, 'js/builder.js'), 'utf8');
+    const records = html.match(/<article class="record">[\s\S]*?<\/article>/g);
+    const tracks = [...html.matchAll(/data-audio="([^"]+)" data-recording="([^"]+)"/g)].slice(3);
+    const excerpts = [], songs = [];
+    assert.equal(tracks.length, 3);
+    for (const [, preview, id] of tracks) {
+        const record = records.find(row => row.includes('data-sample-id="' + id + '"'));
+        assert.ok(record);
+        assert.match(record, /lang="he" dir="rtl" translate="no">\s*<strong>[א-ת]/);
+        assert.equal(preview, '/assets/audio/' + id + '-clip.mp3');
+        assert.ok(builder.includes(path.basename(preview)));
+        const src = record.match(/<audio [^>]*src="([^"]+)"/)[1];
+        assert.equal(src, '/assets/audio/' + id + '.mp3');
+        const clip = fs.readFileSync(path.join(root, preview));
+        const full = fs.readFileSync(path.join(root, src));
+        assert.ok(clip.length > 0 && full.length > clip.length);
+        // Compare the audio payload independently of variable artwork and ID3 tags.
+        for (const [data, seen] of [[clip, excerpts], [full, songs]]) {
+            const tag = data.toString('ascii', 0, 3) === 'ID3'
+                ? 10 + data.subarray(6, 10).reduce((n, x) => n * 128 + x, 0) : 0;
+            const payload = data.subarray(tag);
+            assert.ok(payload.length > 0 && !seen.some(other => other.equals(payload)));
+            seen.push(payload);
+        }
+    }
+});
