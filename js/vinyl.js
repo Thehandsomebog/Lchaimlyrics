@@ -7,6 +7,7 @@
     const layers = Object.fromEntries(Array.from(art.querySelectorAll('g[id]'), el => [el.id, el]));
     const cover = layers.jacket.querySelector('text');
     const sleeve = layers.jacket.querySelector('image');
+    const discArt = layers.label.querySelector('image');
     const pin = find('.lp-window');
     const intro = find('.lp-copy');
     const cue = find('.lp-down');
@@ -32,6 +33,7 @@
         return t*t*(3-2*t);
     }
     let selected = 0, frame = 0, started = performance.now(), last = started;
+    let fullTrack = null;
     let speed = 0, rotation = 0, dx = 0, dy = 0, aimX = 0, aimY = 0;
     let travel = 0, delay = 0, end = 0, compact = false, melodyStart = 0, melodyRange = 1;
     const melody = document.querySelector('.lp-melody path');
@@ -72,9 +74,10 @@
         const name = track.querySelector('span').textContent;
         title.textContent = cover.textContent = mini.querySelector('span').textContent = name;
         cover.setAttribute('font-size',name.length > 18 ? 28 : name.length > 15 ? 39 : 44);
-        if (sleeve.getAttribute('href') !== track.dataset.cover) {
-            sleeve.setAttribute('href',track.dataset.cover);
-            if (!reduced.matches) sleeve.animate?.([{opacity:.4},{opacity:1}],{duration:260});
+        for (const image of [sleeve,discArt]) {
+            if (image.getAttribute('href') === track.dataset.cover) continue;
+            image.setAttribute('href',track.dataset.cover);
+            if (!reduced.matches) image.animate?.([{opacity:.4},{opacity:1}],{duration:260});
         }
         type.textContent = track.lastElementChild.textContent;
         audio.dataset.sampleId = track.dataset.audio.split('/').pop().split('.')[0];
@@ -100,21 +103,36 @@
         audio.play().catch(error => { if (error.name !== 'AbortError') failed(); });
     }
     tracks.forEach((row,i) => row.addEventListener('click',() => play(i)));
-    sleeve.addEventListener('error',() => {
-        const thumbnail = tracks[selected].querySelector('img').getAttribute('src');
-        if (sleeve.getAttribute('href') === tracks[selected].dataset.cover) sleeve.setAttribute('href',thumbnail);
-    });
+    for (const image of [sleeve,discArt]) {
+        image.addEventListener('error',() => {
+            const track = tracks[selected];
+            if (image.getAttribute('href') === track.dataset.cover) {
+                image.setAttribute('href',track.querySelector('img').getAttribute('src'));
+            }
+        });
+    }
     document.querySelectorAll('.record audio').forEach(recording => {
         recording.addEventListener('play',() => {
             const index = tracks.findIndex(row => row.dataset.recording === recording.dataset.sampleId);
-            if (index >= 0 && index !== selected) choose(index);
+            if (index < 0) return;
+            if (index !== selected) choose(index);
+            fullTrack = recording;
+            wake();
+        });
+        recording.addEventListener('pause',() => {
+            if (fullTrack === recording) {
+                fullTrack = null;
+                wake();
+            }
         });
     });
     toggle.addEventListener('click',() => play());
     mini.addEventListener('click',() => audio.pause());
     find('#lp-prev').addEventListener('click',() => play((selected+tracks.length-1)%tracks.length));
     find('#lp-next').addEventListener('click',() => play((selected+1)%tracks.length));
-    for (const layer of [layers.jacket,layers.record]) layer.addEventListener('click',() => play());
+    for (const layer of [layers.jacket,layers.record]) {
+        layer.addEventListener('click',() => fullTrack && !fullTrack.paused ? fullTrack.pause() : play());
+    }
     seek.addEventListener('input',() => {
         if (audio.readyState === 0 && audio.networkState !== 2) audio.load();
         audio.currentTime = Math.min(19.95,Number(seek.value));
@@ -172,7 +190,10 @@
         const glide = 1-Math.exp(-dt*8);
         dx = still ? 0 : mix(dx,aimX,glide);
         dy = still ? 0 : mix(dy,aimY,glide);
-        speed = still ? 0 : mix(speed,Number(!audio.paused),glide);
+        const source = fullTrack && !fullTrack.paused ? fullTrack : audio;
+        const playing = !source.paused && !source.ended;
+        const progressOnDisc = source.duration ? clamp(source.currentTime / source.duration) : 0;
+        speed = still ? 0 : mix(speed,Number(playing),glide);
         rotation = (rotation + speed*Math.min(dt,.06)*111)%360;
         const night = smooth(.315,.727,p);
         const settle = smooth(.28,.83,p);
@@ -188,14 +209,14 @@
         move(layers.nightfall,rx,ry,0,night*(m?1500:2500)+.0001,night>0?1:0);
         pin.style.backgroundColor = night>.94 ? 'var(--ink)' : '';
         move(layers.record,rx,ry,0,mix(size,deckSize,settle));
-        move(layers.label,0,0,still?0:rotation+p*263);
+        move(layers.label,0,0,still?0:rotation+p*360);
         move(layers.jacket,left-eject*(m?287:713)+dx*10*free,top+dy*9*free-eject*(m?163:297),
             -6.5+dx*2*free-eject*19,size,1-smooth(.18,.43,p));
         layers.jacket.style.visibility = p>.43 ? 'hidden' : 'visible';
         move(layers.platter,deckX,deckY,0,deckSize*(.8+.2*settle),smooth(.5,.8,p));
         const arm = smooth(.68,.93,p);
         move(layers.arm,deckX+deckSize*222,deckY-deckSize*146,
-            -23+arm*(25+speed*(13+audio.currentTime*.4)),deckSize,arm);
+            -23+arm*(25+speed*(13+progressOnDisc*8)),deckSize,arm);
         layers.staff.style.transform = m ? 'translate(-228px,383px) scale(.46,.30)' : 'translate('+(-50*eject)+'px,'+(-113*eject)+'px)';
         layers.staff.style.opacity = 1-.88*night;
         layers.sparks.style.visibility = fade===1?'hidden':'visible';
@@ -209,7 +230,7 @@
         controls.style.left = m ? '5%' : (54-45*change)+'%';
         controls.style.top = (m ? 85.85-45*change : 81.25+6*change)+'%';
         show(controls,1-smooth(.15,.36,p)+smooth(.63,.84,p));
-        if (!still && (slide<1 || !audio.paused || speed>.002 ||
+        if (!still && (slide<1 || playing || speed>.002 ||
             Math.abs(aimX-dx)+Math.abs(aimY-dy)>.002)) wake();
     }
 

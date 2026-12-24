@@ -19,9 +19,10 @@ function runtime(overrides = {}) {
     return { context, events };
 }
 
-test('both JavaScript files parse without dependencies', () => {
+test('homepage scripts parse without dependencies', () => {
     new vm.Script(code);
     new vm.Script(fs.readFileSync(path.join(root, 'js/languages.js'), 'utf8'));
+    new vm.Script(fs.readFileSync(path.join(root, 'js/vinyl.js'), 'utf8'));
 });
 
 test('an arbitrary thank-you URL cannot report a purchase', () => {
@@ -420,6 +421,10 @@ test('Each song has its own sleeve and the same thumbnail in both players', () =
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const tracks = [...html.matchAll(/<button [^>]*data-recording="([^"]+)"[^>]*data-cover="([^"]+)"[^>]*><img [^>]*src="([^"]+)"/g)];
     const records = [...html.matchAll(/<div class="record-name"><img [^>]*src="([^"]+)"[^>]*>.*?<\/div>\s*<audio [^>]*data-sample-id="([^"]+)"/g)];
+    const disc = html.match(/<g id="label"[^>]*>\s*<image [^>]*href="([^"]+)"/);
+    const jacket = html.match(/<g id="jacket"[^>]*>.*?<image [^>]*href="([^"]+)"/);
+    assert.equal(disc?.[1], tracks[0][2]);
+    assert.equal(jacket?.[1], disc[1]);
     assert.equal(records.length, 6);
     assert.equal(tracks.length, records.length);
     for (const column of [1, 2, 3]) assert.equal(new Set(tracks.map(t => t[column])).size, tracks.length);
