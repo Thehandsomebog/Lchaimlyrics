@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbarScroll();
     initHowItWorksMotion();
     initCelebrationGallery();
+    initCardMotion(document.querySelector('.offers'));
     initMobileNav();
     initLanguageSwitcher();
     initLyricPreview();
@@ -283,7 +284,12 @@ function initCelebrationGallery() {
         });
     }
 
-    // Default to visible links, including when JavaScript or motion is disabled.
+    initCardMotion(gallery);
+}
+
+// Cards start visible. Animate only when they first reach the viewport.
+function initCardMotion(container) {
+    if (!container) return;
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const reveal = new IntersectionObserver(entries => {
         for (const entry of entries) {
@@ -292,7 +298,7 @@ function initCelebrationGallery() {
             reveal.unobserve(entry.target);
         }
     });
-    for (const card of gallery.children) reveal.observe(card);
+    for (const card of container.children) reveal.observe(card);
 }
 
 function initHowItWorksMotion() {

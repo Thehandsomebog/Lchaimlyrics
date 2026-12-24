@@ -92,19 +92,8 @@
 .home .process {background:var(--paper)}
 .home .process-steps li {padding:0 12px;text-align:center}
 .home .process-steps li::before {position:static;display:block;border:none;width:auto;height:auto;font:italic 30px var(--font-heading);content:counter(step,decimal-leading-zero);margin:0 auto 18px}
-.home .process-steps h3,.home .offer h3 {font-size:clamp(24px,2.1vw,34px);font-weight:400}
+.home .process-steps h3 {font-size:clamp(24px,2.1vw,34px);font-weight:400}
 .home h2 {font-size:clamp(36px,4.5vw,72px);font-weight:400;letter-spacing:-.035em}
-.home .compare {color:var(--paper);background:var(--ink)}
-.home .compare :is(h2,h3,.section-subtitle,.studio-link,.compare-note a,.payment-caption,.offer-use,small) {color:inherit}
-.home .offers {gap:0;margin:42px auto}
-.home .offer {text-align:center;border:0;border-block:1px solid #fdfbf74d;border-radius:0;padding:36px 14px}
-.home .offer:nth-child(2) {border:1px solid var(--foil);background:transparent}
-.home .offer-line {display:block}
-.home .offer strong {display:block;font-size:clamp(35px,3.2vw,54px);font-weight:400;margin-top:12px}
-.home .offer .btn {align-self:center;padding:12px 24px;background:none;border:1px solid var(--paper);color:var(--paper)}
-.home .offer:nth-child(2) .btn,.home .offer .btn:hover {background:var(--foil);color:var(--ink);border-color:var(--foil)}
-.home .order-notes>div {background:transparent;color:inherit;border-color:#fdfbf74d}
-.home .compare .payment-options li {background:transparent;color:inherit;border-color:#fdfbf74d}
 .home .faq .container {display:grid;grid-template-columns:35% 1fr;gap:6%}
 .home .faq h2 {text-align:start}
 .home .faq-grid {width:100%}
@@ -174,13 +163,9 @@ html:not([lang=en]) .lp-links {font-size:1.08cqw}
 .home .faq .container {align-items:start;row-gap:18px}
 .home .faq .section-subtitle {grid-area:2 / 1;text-align:start}
 .home .faq .container .faq-grid {grid-area:1 / 2 / span 3}
-.home .offer {display:flex}
-.home .offer small {margin:4px 0 20px}
-.home .offer .btn {margin:auto auto 0}
 .home .lp-benefits {padding-bottom:26px}
 @media(max-width:768px) {
     .home .faq .section-subtitle {text-align:center}
-    .home .offers {margin-inline:auto}
 }
 @media(max-width:460px) {
     html:not([lang=en]) .home .nav-cta {display:none}

@@ -592,3 +592,58 @@ test('Celebration cards enter once and work without animation when reduced motio
     assert.ok(seen.has('has-entered'));
     assert.equal(pending.size, 0);
 });
+
+test('Package illustrations, terms and order links agree across all eight comparisons', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'config/packages.json'), 'utf8'));
+    const files = ['index.html', ...fs.readdirSync(root).filter(name => name.endsWith('-song.html'))];
+    const comparisons = files.map(file => fs.readFileSync(path.join(root, file), 'utf8')
+        .match(/<section id="pricing"[^>]*>[\s\S]*?<\/section>/)?.[0]).filter(Boolean);
+    assert.equal(comparisons.length, 8);
+    const extras = comparisons[0].match(/<dl class="extras-menu">[\s\S]*?<\/dl>/)[0];
+    assert.equal((extras.match(/<dt>/g) || []).length, 5);
+    for (const section of comparisons) {
+        assert.ok(section.includes(extras));
+        assert.match(section, /<details>\s*<summary>Our 14-day guarantee<\/summary>/);
+        assert.match(section, /href="\/refund.html"/);
+        const cards = section.match(/<article class="offer">[\s\S]*?<\/article>/g);
+        assert.equal(cards.length, 3);
+        for (const [i, plan] of Object.keys(config.packages).entries()) {
+            const card = cards[i];
+            const image = '/assets/images/package-' + plan + '.webp';
+            assert.ok(fs.existsSync(path.join(root, image)));
+            assert.ok(card.includes('src="' + image + '"') && card.includes('loading="lazy"'));
+            assert.ok(card.includes('data-cost="' + plan + '">$' + config.packages[plan].price + '</strong>'));
+            assert.equal((card.match(/<li>/g) || []).length, 4);
+            const href = card.match(/<a href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+            assert.equal(new URL(href).searchParams.get('plan'), plan);
+        }
+    }
+});
+
+test('Package cards enter independently once and remain usable without an observer', () => {
+    const pending = new Set();
+    let run;
+    class Observer {
+        constructor(fn) { run = fn; }
+        observe(card) { pending.add(card); }
+        unobserve(card) { pending.delete(card); }
+    }
+    const {context} = runtime({window: {}, IntersectionObserver: Observer});
+    const cards = {children: Array.from({length: 3}, () => ({classList: new Set()}))};
+    context.initCardMotion(cards);
+    assert.equal(pending.size, 0);
+    context.window.IntersectionObserver = Observer;
+    context.window.matchMedia = () => ({matches:true});
+    context.initCardMotion(cards);
+    assert.equal(pending.size, 0);
+    context.window.matchMedia = () => ({matches:false});
+    context.initCardMotion(cards);
+    assert.equal(pending.size, 3);
+    cards.children.forEach((target, i) => {
+        run([{target, isIntersecting:false}]);
+        assert.equal(target.classList.size, 0);
+        run([{target, isIntersecting:true}]);
+        assert.ok(target.classList.has('has-entered'));
+        assert.equal(pending.size, 2-i);
+    });
+});
