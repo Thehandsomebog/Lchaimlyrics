@@ -19,6 +19,15 @@ const occasions = {
     memorial: 'In remembrance|En souvenir|En memoria|לזכרם',
     'just-because': 'Just because|Juste comme ça|Porque sí|סתם כך'
 };
+const occasionArt = {
+    wedding:'wedding', 'bar-mitzvah':'bar', 'bat-mitzvah':'bat', henna:'henna',
+    engagement:'engagement', anniversary:'anniversary', birthday:'birthday',
+    'milestone-birthday':'milestone', brit:'naming', 'baby-naming':'naming',
+    'jewish-holiday':'holiday', proposal:'proposal', memorial:'remembrance', 'just-because':'tuesday'
+};
+function artworkFor(id) {
+    return included(occasionArt,id) ? '/assets/images/simcha-'+occasionArt[id]+'.webp' : '/assets/images/builder-studio.webp';
+}
 const moments = {
     Entrance:'Entrance|Entrée|Entrada|כניסה', Montage:'Montage|Diaporama|Montaje|מצגת',
     Chuppah:'Chuppah|Houppa|Jupá|חופה', 'First dance':'First dance|Première danse|Primer baile|ריקוד ראשון',
@@ -138,7 +147,7 @@ function verse(s, lang, variant=0) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports={initialState,hostedUrl,verse,momentsFor,total,plans,extras};
+    module.exports={occasions,occasionArt,artworkFor,initialState,hostedUrl,verse,momentsFor,total,plans,extras};
     return;
 }
 
@@ -212,17 +221,26 @@ function options(key,items,caption,changed=()=>{}) {
     select.value=state[key];
     return el('label',{class:'builder-field'},el('span',{class:'label-text'},tr(caption)),select);
 }
+function thumbnail(occasion) {
+    return el('span',{class:'choice-art','aria-hidden':'true','data-art':occasion});
+}
+function packageImage(id) {
+    return el('img',{class:'package-art',src:'/assets/images/package-'+id+'.webp',width:100,height:76,alt:''});
+}
 function radio(key,id,text,changed,sub,price) {
     return el('label',{class:'pick'},el('input',{type:'radio',name:key,value:id,required:true,checked:state[key]===id,onchange:e=>{
         if (!e.target.checked) return;
         state[key]=id;changed();
-    }}),el('span',{},text,sub?el('small',{},sub):null),price?el('span',{class:'price-tag',dir:'ltr'},price):null);
+    }}),key==='occasion' ? thumbnail(id) : packageImage(id),
+        el('span',{class:'pick-copy'},text,sub?el('small',{},sub):null),price?el('span',{class:'price-tag',dir:'ltr'},price):null);
 }
 function clearApproval() {
     state.approved=false;
     if ($('song-approved')) $('song-approved').checked=false;
 }
 function showGift() {
+    const cover=$('cover-art'), src=artworkFor(state.occasion);
+    if (cover.getAttribute('src')!==src) cover.src=src;
     $('gift-caption').textContent=state.occasion?tr(occasions[state.occasion]):'L’Chaim Lyrics';
     $('gift-recipient').textContent=state.recipient || tr('Your song|Votre chanson|Tu canción|השיר שלכם');
     $('gift-from').textContent=state.name?tr('From |De |De |מאת ')+state.name:'';
@@ -306,7 +324,7 @@ function soundStep() {
         });
         choose.setAttribute('aria-pressed',String(state.style===id));
         choose.dataset.style=id;
-        samples.append(el('div',{class:'sample-picker'},el('div',{},el('strong',{},name),audio),choose));
+        samples.append(el('div',{class:'sample-picker'},el('div',{},el('strong',{class:'demo-name'},thumbnail({Pop:'bar-mitzvah',Ballad:'bat-mitzvah',Folk:'engagement'}[id]),name),audio),choose));
     }
     selector.addEventListener('change',()=>samples.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(state.style===b.dataset.style))));
     fields.append(paragraph('Hear 20 seconds of each Hebrew song. Choose a style below.|Écoutez 20 secondes de chaque chanson en hébreu, puis choisissez un style.|Escucha 20 segundos de cada canción en hebreo y elige un estilo.|האזינו ל־20 שניות מכל שיר בעברית ובחרו סגנון.'),samples,selector,
@@ -365,7 +383,7 @@ function draftStep() {
 }
 function packageStep() {
     title.textContent=tr('Choose your recording|Choisissez votre version|Elige tu grabación|בחרו חבילה');
-    const list=el('fieldset',{class:'stack','aria-labelledby':'question'});
+    const list=el('fieldset',{class:'stack plan-options','aria-labelledby':'question'});
     const amount=el('strong',{dir:'ltr'});
     const updateAmount=()=>{
         amount.textContent=state.voucherCode.trim()?tr('Gift code · Pending verification|Code à vérifier|Código por verificar|ממתין לאימות הקוד'):money(total(state.plan,state.addons));
@@ -469,6 +487,8 @@ function contactStep() {
     const preview=state.mode==='preview';
     title.textContent=tr(preview?'A sample for |Un extrait pour |Una muestra para |דוגמה עבור ':'Review your song for |Vérifiez la chanson pour |Revisa la canción para |בדיקת השיר עבור ')+state.recipient;
     if(preview)fields.append(paragraph('Private 30-second sample by email. No card or reservation.|Extrait privé de 30 secondes par e-mail, sans carte ni réservation.|Muestra privada de 30 segundos por correo. Sin tarjeta ni reserva.|דוגמה פרטית של 30 שניות במייל. ללא כרטיס וללא שמירת מועד.'));
+    if(!preview) fields.append(el('div',{class:'plan-review'},packageImage(state.plan),
+        el('div',{},el('strong',{},plans[state.plan][0]),el('small',{},tr(plans[state.plan][2])))));
     if(!config.checkout || manualGift() || (preview && config.preview==='pilot')) fallbackStep(preview);
     else {
         const details=el('details',{},el('summary',{},tr('Read your brief|Lire mes réponses|Ver mis respuestas|צפייה בפרטים')),

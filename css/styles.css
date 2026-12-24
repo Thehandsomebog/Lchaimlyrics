@@ -1286,6 +1286,24 @@ section {
     padding-bottom: var(--spacing-xl);
 }
 
+.thank-you-hero .studio-banner {
+    display: block;
+    width: min(100%, 600px);
+    height: clamp(135px, 21vw, 215px);
+    margin: 0 auto 1.5rem;
+    object-fit: cover;
+    object-position: 50% 54%;
+    border: 1px solid var(--color-accent);
+    border-radius: 18px;
+}
+.pricing-card .checkout-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.86;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+}
 .thank-you-kicker {
     display: inline-flex;
     align-items: center;
@@ -2917,7 +2935,10 @@ audio {width:100%;max-width:100%}
     border-radius: 16px 56px 16px 16px;
     background: rgba(253,251,247,.05);
 }
-.entrance-example p { margin: 12px 0 22px; }
+.entrance-example strong { display: block; }
+.entrance-example p { margin: 9px 0 20px; text-wrap: pretty; }
+.entrance-example em { font-style: italic; }
+.entrance-verse blockquote { margin: 9px 0 0; text-wrap: pretty; }
 .entrance-verse {
     padding-top: 20px;
     border-top: 1px solid rgba(253,251,247,.3);
@@ -2933,6 +2954,35 @@ audio {width:100%;max-width:100%}
 }
 .hero-landing .preview-jump { color: inherit; margin: 14px auto 0; }
 .sample-invite { padding: 18px; border-inline-start: 3px solid var(--color-accent); background: var(--color-background); }
+/* The thirteen illustrations are ordered left to right in builder-occasions.webp. */
+.choice-art, #start [data-occasion-option]::before {
+    flex: none;
+    background: var(--color-primary) url("/assets/images/builder-occasions.webp") var(--art-position) center / 1300% 100% no-repeat;
+    aspect-ratio: 1;
+}
+#start [data-occasion-option] {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 14px;
+    padding-inline-start: 4px;
+    text-align: start;
+}
+#start [data-occasion-option]::before { content: ""; width: 34px; border-radius: 50%; }
+[data-occasion-option="wedding"], .choice-art[data-art="wedding"] { --art-position: 0%; }
+[data-occasion-option="bar-mitzvah"], .choice-art[data-art="bar-mitzvah"] { --art-position: 8.33333%; }
+[data-occasion-option="bat-mitzvah"], .choice-art[data-art="bat-mitzvah"] { --art-position: 16.66667%; }
+[data-occasion-option="henna"], .choice-art[data-art="henna"] { --art-position: 25%; }
+[data-occasion-option="engagement"], .choice-art[data-art="engagement"] { --art-position: 33.33333%; }
+[data-occasion-option="anniversary"], .choice-art[data-art="anniversary"] { --art-position: 41.66667%; }
+[data-occasion-option="birthday"], .choice-art[data-art="birthday"] { --art-position: 50%; }
+[data-occasion-option="milestone-birthday"], .choice-art[data-art="milestone-birthday"] { --art-position: 58.33333%; }
+[data-occasion-option="brit"], .choice-art[data-art="brit"],
+[data-occasion-option="baby-naming"], .choice-art[data-art="baby-naming"] { --art-position: 66.66667%; }
+[data-occasion-option="jewish-holiday"], .choice-art[data-art="jewish-holiday"] { --art-position: 75%; }
+[data-occasion-option="proposal"], .choice-art[data-art="proposal"] { --art-position: 83.33333%; }
+[data-occasion-option="memorial"], .choice-art[data-art="memorial"] { --art-position: 91.66667%; }
+[data-occasion-option="just-because"], .choice-art[data-art="just-because"] { --art-position: 100%; }
 #start { scroll-margin-top: 100px; }
 #start .brief-chip { min-height: 44px; }
 #start .brief-chip:focus-visible, .preview-jump:focus-visible, .entrance-preview a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }

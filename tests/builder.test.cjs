@@ -64,3 +64,19 @@ test('voucher redemption accepts only private fragments and always uses Essentia
     assert.equal(initialState('','#code=bad').invalidCode,true);
     assert(!hostedUrl(s,false).includes(s.voucherCode));
 });
+
+test('every occasion has a thumbnail and a local cover, unknown choices use the studio', () => {
+    const {occasions,occasionArt,artworkFor} = require('../js/builder.js');
+    const {existsSync,readFileSync} = require('node:fs');
+    const root=__dirname+'/..';
+    const css=readFileSync(root+'/css/styles.css','utf8');
+    assert.deepEqual(Object.keys(occasionArt).sort(), Object.keys(occasions).sort());
+    for (const id of Object.keys(occasions)) {
+        assert.ok(existsSync(root+artworkFor(id)),id);
+        assert.ok(css.includes('.choice-art[data-art="'+id+'"]'),id);
+    }
+    for (const unknown of ['', 'toString', '../file']) assert.equal(artworkFor(unknown),'/assets/images/builder-studio.webp');
+    assert.ok(existsSync(root+artworkFor('')));
+    assert.ok(existsSync(root+'/assets/images/builder-occasions.webp'));
+    for (const id of Object.keys(plans)) assert.ok(existsSync(root+'/assets/images/package-'+id+'.webp'));
+});
