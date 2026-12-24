@@ -1,0 +1,151 @@
+/* The same five lines as the home page gallery, behind each illustration. */
+.occasion-layout, .info-opening, .song-intro {
+    --staff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 95'%3E%3Cpath fill='none' stroke='%23D4AF37' d='M-5 22C140 -32 205 69 360 60M-5 35C140 -19 205 76 360 66M-5 48C140 -6 205 83 360 72M-5 61C140 7 205 90 360 78M-5 74C140 20 205 97 360 84'/%3E%3C/svg%3E");
+    --frame: 20px;
+}
+.occasion-art, .info-opening .info-sheet, .song-intro figure {
+    position: relative;
+    isolation: isolate;
+}
+.occasion-art::before, .info-opening .info-sheet::before, .song-intro figure::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -2;
+    inset: 16% -6% auto;
+    aspect-ratio: 360 / 95;
+    background: var(--staff) center / contain no-repeat;
+    opacity: .8;
+}
+.occasion-art > img, .info-sheet > img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--frame);
+    outline: 1px solid #D4AF3799;
+    outline-offset: -7px;
+}
+
+/* Celebration gallery destinations */
+.breadcrumb, .occasion-hero {
+    color: var(--color-background);
+    background: var(--color-primary);
+}
+.breadcrumb { padding: 22px 0 0; border: 0; }
+.breadcrumb span, .breadcrumb a { color: inherit; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.occasion-layout, .breadcrumb .container {
+    width: min(1160px, 89%);
+    margin-inline: auto;
+    padding: 0;
+}
+.occasion-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 7%;
+    padding-block: clamp(30px, 3.2vw, 52px) clamp(48px, 5vw, 78px);
+}
+.occasion-copy h1 {
+    color: inherit;
+    font-size: clamp(2.55rem, 5vw, 4.6rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    margin-bottom: 22px;
+}
+.occasion-copy h1 em { font-weight: 400; color: var(--color-accent); }
+.occasion-copy .hero-subtitle {
+    color: inherit;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.55;
+    margin-bottom: 24px;
+    text-wrap: pretty;
+}
+.occasion-details .btn, .info-opening .btn { border-radius: 99px; padding: 12px 26px; }
+.occasion-details .btn:hover, .info-opening .btn:hover {
+    background: var(--color-background);
+    border-color: var(--color-accent);
+}
+.occasion-details .preview-jump {
+    display: inline-block;
+    color: inherit;
+    margin: 14px 0;
+    margin-inline-start: 18px;
+}
+.occasion-details > small { display: block; margin-block-start: 7px; font-size: .88rem; }
+.occasion-details .hero-next-step, .occasion-details .studio-link { color: inherit; }
+.occasion-details .studio-link, .occasion-details .preview-jump { text-decoration-color: var(--color-accent); }
+.occasion-hero a:focus-visible, .breadcrumb a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+.occasion-art > img { aspect-ratio: 1.15; object-position: 50% 25%; }
+.occasion-art:has(.cue) > img {
+    aspect-ratio: 1.65;
+    object-position: 50% 6%;
+    border-radius: var(--frame) var(--frame) 0 0;
+    outline: none;
+}
+.occasion-art .cue {
+    max-width: none;
+    margin: 0;
+    border-radius: 0 0 var(--frame) var(--frame);
+    border: 0;
+    border-top: 2px solid var(--color-accent);
+    padding: 16px 22px 20px;
+}
+.occasion-art .cue strong { font: 600 1.35rem/1.35 var(--font-heading); }
+.occasion-art audio { display: block; width: 100%; margin-block: 8px; }
+
+/* Story illustrations and record covers */
+.info-opening .info-sheet {
+    padding: 0;
+    border-radius: var(--frame);
+    box-shadow: 0 12px 32px #0A24631A;
+}
+.info-sheet > img { border-radius: var(--frame) var(--frame) 0 0; outline: none; }
+.occasion-story { padding: clamp(22px, 2.3vw, 32px); border-top: 2px solid var(--color-accent); }
+.occasion-story p:last-child { margin-bottom: 0; }
+.song-intro .song-jacket img:last-child {
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    outline: 1px solid #D4AF37B3;
+    outline-offset: -7px;
+}
+.song-intro figure::before { inset-block-start: 24%; }
+@media (prefers-reduced-motion: no-preference) {
+    .occasion-art, .info-opening .info-sheet, .song-intro figure {
+        animation: illustration-in .55s cubic-bezier(.22, 1, .36, 1);
+    }
+    @keyframes illustration-in { from { opacity: .3; transform: translateY(14px); } }
+}
+@media (max-width: 1080px) {
+    .occasion-details .preview-jump { display: block; margin: 15px 0 0; }
+}
+@media (max-width: 810px) {
+    .occasion-layout, .breadcrumb .container { width: min(90%, 570px); }
+    .breadcrumb { padding-top: 12px; font-size: .83rem; }
+    .occasion-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 19px;
+        text-align: center;
+        padding-block: 22px 36px;
+    }
+    .occasion-copy, .occasion-art { display: contents; }
+    .occasion-art::before { display: none; }
+    .occasion-copy h1 { margin: 0; font-size: clamp(2.1rem, 9vw, 3.35rem); }
+    .occasion-details { order: 1; }
+    .occasion-copy .hero-subtitle { font-size: 1rem; margin-bottom: 18px; }
+    .occasion-art .cue { order: 2; width: 100%; border-radius: 16px; padding: 16px; }
+    .occasion-art > img, .occasion-art:has(.cue) > img {
+        aspect-ratio: 1.9;
+        border-radius: 16px;
+        outline: 1px solid #D4AF3799;
+    }
+    .occasion-art > img[src*="simcha-wedding"] { object-position: 50% 18%; }
+    .info-opening .info-sheet::before { inset-inline: -4%; }
+}

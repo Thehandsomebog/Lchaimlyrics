@@ -3,17 +3,6 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ND48VMKB6V"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      if (['lchaimlyrics.com', 'www.lchaimlyrics.com'].includes(location.hostname)) {
-        gtag('config', 'G-ND48VMKB6V');
-      }
-    </script>
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Create a custom anniversary song about your love story, from your first date to the life you share today. Give your partner a personal musical keepsake.">
     <meta name="author" content="L'Chaim Lyrics">
@@ -151,7 +140,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css?v=self-hosted-lang">
@@ -160,6 +149,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/occasion.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -225,14 +215,21 @@
     </div>
 
     <!-- Hero Section -->
-    <header class="hero hero-landing" id="hero">
-        <div class="hero-content">
-            <h1>Custom Anniversary Songs</h1>
-            <p class="hero-subtitle">Celebrate your love story with a personalized song that captures every chapter of your journey together. The perfect anniversary gift they'll treasure forever.</p>
-            <a href="https://tally.so/r/QK7l77?source=lchaimlyrics&amp;occasion=anniversary&amp;occasion_choice=Anniversary" class="btn btn-primary">Start My Song</a>
-            <a class="preview-jump" href="https://tally.so/r/Eq17lA?occasion=anniversary&amp;occasion_choice=Anniversary">Request a free 30-second sample</a>
-            <small>Ten requests across all occasions · One per email · No card</small>
-        <p class="hero-next-step"><a class="studio-link" href="#pricing">Compare packages from <span data-cost="essential">$199.18</span></a> · Pay after the brief</p>
+    <header class="occasion-hero" id="hero">
+        <div class="occasion-layout">
+            <div class="occasion-copy">
+                <h1>Custom Anniversary <em>Songs</em></h1>
+                <div class="occasion-details">
+                    <p class="hero-subtitle">Celebrate your love story with a personalized song that captures every chapter of your journey together. The perfect anniversary gift they'll treasure forever.</p>
+                    <a href="https://tally.so/r/QK7l77?source=lchaimlyrics&amp;occasion=anniversary&amp;occasion_choice=Anniversary" class="btn btn-primary">Start My Song</a>
+                    <a class="preview-jump" href="https://tally.so/r/Eq17lA?occasion=anniversary&amp;occasion_choice=Anniversary">Request a free 30-second sample</a>
+                    <small>Ten requests across all occasions · One per email · No card</small>
+                    <p class="hero-next-step"><a class="studio-link" href="#pricing">Compare packages from <span data-cost="essential">$199.18</span></a> · Pay after the brief</p>
+                </div>
+            </div>
+            <div class="occasion-art">
+                <img src="/assets/images/simcha-anniversary.webp" width="640" height="560" alt="A couple sitting close together on a bench at sunset" fetchpriority="high">
+            </div>
         </div>
     </header>
 
