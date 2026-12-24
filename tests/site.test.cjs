@@ -647,3 +647,20 @@ test('Package cards enter independently once and remain usable without an observ
         assert.equal(pending.size, 2-i);
     });
 });
+
+test('Homepage FAQ opens the free sample answer and matches the published FAQPage data', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const faq = html.match(/<section [^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const questions = schema['@graph'].find(item => item['@type'] === 'FAQPage').mainEntity;
+    const rows = [...faq.matchAll(/<details name="studio-faq"( open)?>\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>/gs)];
+    assert.equal(rows.length, questions.length);
+    assert.equal(rows[0][2], 'How does the free sample work?');
+    rows.forEach(([, open, title, answer], index) => {
+        assert.equal(Boolean(open), index === 0);
+        assert.equal(title, questions[index].name);
+        assert.equal(answer.replace(/<[^>]+>/g, ''), questions[index].acceptedAnswer.text);
+    });
+    assert.match(faq, /href="mailto:hello@lchaimlyrics\.com">Ask the studio/);
+    assert.ok(fs.existsSync(path.join(root, faq.match(/<img src="([^"]+)"/)[1])));
+});

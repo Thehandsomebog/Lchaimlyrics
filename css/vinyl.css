@@ -94,10 +94,6 @@
 .home .process-steps li::before {position:static;display:block;border:none;width:auto;height:auto;font:italic 30px var(--font-heading);content:counter(step,decimal-leading-zero);margin:0 auto 18px}
 .home .process-steps h3 {font-size:clamp(24px,2.1vw,34px);font-weight:400}
 .home h2 {font-size:clamp(36px,4.5vw,72px);font-weight:400;letter-spacing:-.035em}
-.home .faq .container {display:grid;grid-template-columns:35% 1fr;gap:6%}
-.home .faq h2 {text-align:start}
-.home .faq-grid {width:100%}
-.home .faq .container>:nth-child(n+3) {grid-column:1/-1}
 html:not([lang=en]) .lp-copy h1 {font-size:6.35cqw}
 html:not([lang=en]) .lp-links {font-size:1.08cqw}
 [dir=rtl] :is(.lp-copy,.lp-room) {direction:rtl}
@@ -121,8 +117,6 @@ html:not([lang=en]) .lp-links {font-size:1.08cqw}
     .home .nav-cta {display:block;padding:9px 12px;font-size:13px}
     .home .language-chevron,.home .language-code {display:none}
     .home .nav-toggle {width:38px}
-    .home .faq .container {display:block}
-    .home .faq h2 {text-align:center;margin-bottom:24px}
 }
 @media(max-width:365px) { .home .nav-cta {display:none} }
 @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:1/1) {
@@ -160,13 +154,7 @@ html:not([lang=en]) .lp-links {font-size:1.08cqw}
     #sparks {animation:none}
     html {scroll-behavior:auto}
 }
-.home .faq .container {align-items:start;row-gap:18px}
-.home .faq .section-subtitle {grid-area:2 / 1;text-align:start}
-.home .faq .container .faq-grid {grid-area:1 / 2 / span 3}
 .home .lp-benefits {padding-bottom:26px}
-@media(max-width:768px) {
-    .home .faq .section-subtitle {text-align:center}
-}
 @media(max-width:460px) {
     html:not([lang=en]) .home .nav-cta {display:none}
     .home .nav-actions {margin-inline-start:auto}
@@ -236,4 +224,137 @@ body:has(#songbook[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference) {
     .song-story {animation:storyIn .28s ease-out}
     @keyframes storyIn {from{opacity:.35;transform:translateY(3px)}}
+}
+
+/* Illustrated homepage FAQ. Keep the native disclosure controls usable without JS. */
+.home .faq { padding-block: clamp(24px, 2.25vw, 36px) clamp(40px, 4vw, 64px); }
+.home .faq .container {
+    width: min(95.6%, 1470px);
+    max-width: none;
+    padding: 0;
+    container-type: inline-size;
+}
+.home .faq h2 {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2%;
+    margin: 0 0 .58em;
+    font: 600 clamp(38px, 5.05cqw, 76px)/1.1 var(--font-heading);
+    text-align: center;
+    letter-spacing: -.036em;
+    text-wrap: balance;
+}
+.home .faq h2 em {
+    font-weight: 400;
+    color: var(--foil);
+    color: color-mix(in srgb, var(--foil) 78%, var(--ink));
+}
+.home .faq h2::before, .home .faq h2::after {
+    content: "";
+    aspect-ratio: 320 / 80;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80' fill='%23D4AF37'%3E%3Cpath stroke='%23D4AF37' fill='none' d='M0 34Q72 -9 164 23T320 37M0 45Q72 2 164 34T320 44M0 56Q72 13 164 45T320 51M0 67Q72 24 164 56T320 58'/%3E%3Cpath d='M231 5Q232 14 241 15Q232 16 231 25Q230 16 221 15Q230 14 231 5M177 1l-4 23c-10-5-17 5-10 7q10 2 12-6l2-15q8 4 5 10q10-6-5-19M274 34l-3 18c-8-3-13 5-7 6q8 1 9-6l2-10q6 3 4 8q7-6-5-16'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 17% 87%, transparent);
+}
+.home .faq h2::after { transform: scaleX(-1); }
+[dir=rtl] .home .faq h2::before { transform: scaleX(-1); }
+[dir=rtl] .home .faq h2::after { transform: none; }
+.faq-layout {
+    display: grid;
+    grid-template-columns: 38.5% minmax(0, 1fr);
+    grid-template-areas: "contact questions";
+    align-items: start;
+    gap: 2.5%;
+}
+.faq-list { grid-area: questions; }
+.faq-list details { border-bottom: 1px solid var(--foil); }
+.faq-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65em;
+    min-height: 48px;
+    padding: .42em .36em;
+    font-size: clamp(18px, 1.95cqw, 29px);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.24;
+    list-style: none;
+    cursor: pointer;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+    content: "";
+    flex: none;
+    width: .8em;
+    height: .8em;
+    background: linear-gradient(var(--foil) 0 0) center / 100% .105em no-repeat,
+                linear-gradient(var(--foil) 0 0) center / .105em 100% no-repeat;
+}
+.faq-list details[open] summary::after { background-size: 100% .105em, 0 0; }
+.faq-list summary:focus-visible { outline-offset: -2px; }
+.faq-list summary:hover { background: rgba(212,175,55,.09); }
+.faq-list p {
+    padding: .1em .45em 1em;
+    margin: 0;
+    font-size: clamp(16px, 1.6cqw, 24px);
+    line-height: 1.43;
+    text-wrap: pretty;
+}
+.faq-list a { text-decoration: underline; text-underline-offset: .16em; }
+.faq-contact {
+    grid-area: contact;
+    overflow: hidden;
+    border: 2px solid var(--foil);
+    border-radius: clamp(18px, 1.65cqw, 25px);
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    padding-bottom: 6%;
+}
+.faq-contact img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(black 91%, transparent);
+}
+.faq-contact h3 {
+    margin: .14em .35em .5em;
+    color: inherit;
+    font-size: clamp(25px, 3.13cqw, 47px);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+.faq-contact .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    width: 80%;
+    gap: .4em;
+    font-size: clamp(18px, 2.28cqw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    padding: .35em .65em;
+}
+.faq-contact .btn:hover { background: var(--paper); border-color: var(--paper); }
+.faq-contact .btn:focus-visible { outline-color: var(--paper); }
+[dir=rtl] .faq-contact .btn span { transform: scaleX(-1); }
+@media (forced-colors: active) {
+    .faq-list summary::after { content: "+"; height: auto; }
+    .faq-list details[open] summary::after { content: "−"; }
+}
+@media (max-width: 799px) {
+    .home .faq .container { width: min(91%, 610px); }
+    .home .faq h2 { display: block; font-size: clamp(32px, 10.4cqw, 48px); }
+    .home .faq h2::before, .home .faq h2::after { content: none; }
+    .faq-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "questions" "contact"; gap: 28px; }
+    .faq-list summary { padding: .78em .15em; }
+    .faq-list p { padding-inline: .18em; }
+    .faq-contact { width: min(100%, 420px); margin-inline: auto; padding-bottom: 24px; }
+    .faq-contact img { aspect-ratio: 1.6; object-fit: cover; object-position: 50% 50%; mask-image: linear-gradient(black 75%, transparent); }
+    .faq-contact h3 { margin-block: .28em .58em; font-size: clamp(23px, 7.8cqw, 34px); }
+    .faq-contact .btn { font-size: clamp(18px, 5.4cqw, 23px); }
 }
