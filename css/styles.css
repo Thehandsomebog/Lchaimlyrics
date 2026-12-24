@@ -2993,6 +2993,22 @@ audio {width:100%;max-width:100%}
     .entrance-preview h2 { font-size: 1.85rem; }
     .entrance-example { border-start-end-radius: 36px; }
     #start .brief-chip { padding: 8px 12px; font-size: .86rem; }
+    #start .brief-chip[data-occasion-option] {
+        flex: 0 0 calc(50% - .25rem);
+        min-width: 0;
+        gap: 7px;
+        padding: 6px;
+        padding-inline-end: 9px;
+        border-radius: 13px;
+        line-height: 1.22;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+    }
+    #start [data-occasion-option]::before { width: 32px; border-radius: 8px; }
+}
+@media (max-width: 359px) {
+    #start .brief-chip[data-occasion-option] { flex-direction: column; justify-content: center; text-align: center; padding: 7px; }
+
 }
 
 /* Homepage review, package details and additional occasions. */

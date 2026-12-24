@@ -81,7 +81,7 @@
 #tracker progress::-moz-progress-bar { background: var(--color-accent); }
 #question { font-size: clamp(2rem,3.8vw,3rem); margin: 24px 0 14px; outline: none; }
 #fields, #complete, #alternatives { display: grid; gap: 18px; }
-.builder .intro-note, .builder small, .builder .helper { color: var(--muted); }
+.builder .intro-note, .builder small, .builder .helper { color: var(--muted); text-wrap: pretty; }
 .builder small, .builder .helper { display: block; line-height:1.5; font-size: .91rem; }
 .builder .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .builder fieldset { border: none; }
