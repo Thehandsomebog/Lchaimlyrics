@@ -2958,7 +2958,7 @@ audio {width:100%;max-width:100%}
 section.compare {
     background: var(--color-background);
     color: var(--color-primary);
-    padding: clamp(28px, 3vw, 52px) 0 24px;
+    padding: 28px 0 24px;
 }
 .compare .container {
     max-width: 1470px;
@@ -3064,7 +3064,11 @@ section.compare h2 {
 }
 .offer .btn::after { content: '↗'; font-family: var(--font-body); }
 [dir=rtl] .offer .btn::after { transform: scaleX(-1); }
-.offer .btn-primary:hover { background: var(--color-background); border-color: var(--color-background); }
+.offer .btn-primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-background);
+}
 .compare :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
 .offer:nth-child(2) :focus-visible { outline-color: var(--color-background); }
 .compare summary { cursor: pointer; list-style: none; display: flex; align-items: center; min-height: 46px; }
@@ -3109,9 +3113,16 @@ section.compare h2 {
     text-wrap: balance;
 }
 .payment-info svg { flex: none; color: var(--color-accent); width: 1em; height: 1.2em; }
-@media (min-width: 800px) and (max-height: 820px) {
-    .compare .container { max-width: clamp(960px, 145vh, 1200px); }
-    section.compare { padding-top: 24px; }
+/* Fit the order buttons below the fixed navigation on laptop displays. */
+@media (min-width: 800px) {
+    section.compare { padding-top: clamp(14px, 2svh, 36px); }
+    .compare .container { max-width: clamp(880px, 168svh - 230px, 1470px); }
+    .offer:nth-child(2) { --delay: 75ms; }
+    .offer:nth-child(3) { --delay: 150ms; }
+}
+@media (min-width: 800px) and (max-height: 740px) {
+    .compare .section-subtitle { margin-block: .25em .85em; }
+    .offer-features { margin-bottom: .75em; }
 }
 @media (max-width: 799px) {
     .compare .container { width: min(91%, 460px); }
@@ -3128,10 +3139,6 @@ section.compare h2 {
     .offer.has-entered { animation: package-enter .52s var(--ease-out) var(--delay, 0ms) backwards; }
     .offer.has-entered:focus-within { animation-delay: -1s; }
     @keyframes package-enter { from { opacity: 0; transform: translateY(18px); } }
-}
-@media (min-width: 800px) {
-    .offer:nth-child(2) { --delay: 75ms; }
-    .offer:nth-child(3) { --delay: 150ms; }
 }
 .payment-options {
     display: flex;
